@@ -1,0 +1,149 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import SanityImage from '@/components/ui/SanityImage.astro';
+import {
+  buildWhatsAppUrl,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import { buildImageUrl, hasSanityImage } from '@/lib/image';
+import type {
+  Locale,
+  MediaGalleryItem,
+  SanityImageField,
+  SiteSettings,
+} from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  photos: MediaGalleryItem[];
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, photos = [], siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const videosHref = STATIC_HUB_ROUTES.videos[lang];
+const pageTitle =
+  lang === 'es' ? 'Galería de Fotos de Nuestros Viajes' : 'India Travel Photo Gallery';
+
+const whatsappHref = buildWhatsAppUrl({
+  phone: siteSettings?.whatsappNumber,
+  lang,
+  pageTitle,
+});
+
+interface PreparedPhoto {
+  _id: string;
+  image: SanityImageField;
+  href: string;
+  width: number;
+  height: number;
+  title: string;
+  caption?: string;
+  locationTag?: string;
+}
+
+const validPhotos: PreparedPhoto[] = photos
+  .filter((item) => item.mediaType === 'photo' && hasSanityImage(item.image))
+  .map((item, idx): PreparedPhoto | null => {
+    const img = item.image as SanityImageField;
+    const dims = img.asset?.metadata?.dimensions;
+    const rawW = dims?.width || 1200;
+    const ratio = dims?.aspectRatio && dims.aspectRatio > 0 ? dims.aspectRatio : 1.5;
+    const targetW = Math.min(rawW, 1600);
+    const targetH = Math.round(targetW / ratio);
+    const href = buildImageUrl(img, { width: targetW, fit: 'max' });
+    if (!href) return null;
+
+    return {
+      _id: item._id,
+      image: img,
+      href,
+      width: targetW,
+      height: targetH,
+      title: item.title || `India Travel Photo ${idx + 1}`,
+      caption: item.caption?.trim(),
+      locationTag: item.locationTag?.trim(),
+    };
+  })
+  .filter((entry): entry is PreparedPhoto => entry !== null);
+---
+
+<section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.gallery },
+      ]}
+    />
+
+    <div class="mt-5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+          {validPhotos.length} {lang === 'es' ? 'fotografías de viajes reales' : 'curated moments'}
+        </p>
+        <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+          {pageTitle}
+        </h1>
+        <p class="mt-4 text-body-lg leading-relaxed text-ink-muted">
+          {lang === 'es'
+            ? 'Pulsa sobre cualquier imagen para verla a pantalla completa. Momentos reales en el Triángulo Dorado, Rajastán, Kerala y safaris con nuestros viajeros.'
+            : 'Click any photograph to open our fullscreen gallery viewer—highlighting private journeys across Rajasthan, the Golden Triangle, Varanasi, and Kerala.'}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href={videosHref} class="btn-secondary">{t.videos}</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust">
+          {t.whatsappUs}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-border-subtle bg-surface-muted/50 py-12 lg:py-16">
+  <div class="container">
+    {validPhotos.length > 0 ? (
+      <div class="pswp-gallery grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {validPhotos.map((item) => (
+          <figure class="card-surface overflow-hidden">
+            <a
+              href={item.href}
+              data-pswp-width={String(item.width)}
+              data-pswp-height={String(item.height)}
+              class="group block overflow-hidden bg-surface-muted"
+              aria-label={item.caption || item.title}
+            >
+              <SanityImage
+                image={item.image}
+                alt={item.caption || item.title}
+                ratio="4:3"
+                widths={[400, 760]}
+                defaultWidth={640}
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 100vw"
+                imgClass="transition-transform duration-300 group-hover:scale-105"
+              />
+            </a>
+            {(item.title || item.locationTag || item.caption) && (
+              <figcaption class="px-4 py-3 text-xs">
+                <p class="font-semibold text-ink-primary line-clamp-1">
+                  {item.caption || item.title}
+                </p>
+                {item.locationTag && (
+                  <p class="mt-0.5 text-brand-primary">{item.locationTag}</p>
+                )}
+              </figcaption>
+            )}
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-card border border-border-subtle bg-surface-card p-8 text-center">
+        <p class="text-base text-ink-muted">{t.emptyStaticPageNotice}</p>
+      </div>
+    )}
+  </div>
+</section>

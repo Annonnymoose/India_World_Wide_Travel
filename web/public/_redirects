@@ -1,0 +1,23 @@
+# Cloudflare Pages 301 Redirects
+# Preserved legacy slugs are served directly as static routes in Astro.
+# Note: Cloudflare Pages requires comments on their own lines (no inline # comments)
+# and does not match query strings (?page=1 is ignored and routes directly to /blog).
+# Exact/static rules are placed before wildcard rules.
+
+# Legacy Laravel front-controller & home aliases
+/index.php    /        301
+/index.php/*  /:splat  301
+/home         /        301
+/es/home      /es      301
+
+# Author & Spanish about-us external backlink safety redirects
+/author/bhagwan-soni  /page/about-us            301
+/author/*             /page/about-us            301
+/es/author/*          /es/pagina/sobre-nosotros 301
+/es/sobre-nosotros    /es/pagina/sobre-nosotros 301
+
+# Redirect clean typo variants onto the preserved legacy slugs in Sanity (prevents 404s)
+# If those slugs are renamed in Sanity Studio later, invert these 3 rules to 301 redirect old -> new.
+/package/south-india-luxury-private-tour  /package/south-lndia-luxury-private-tour  301
+/package/snow-leopard-safari-tour-in-ladakh  /package/snow-leopard-safari-your-in-ladakh  301
+/yoga-and-meditation-destinations-in-india  /yoga-and-meditation-destinations-ini-ndia  301

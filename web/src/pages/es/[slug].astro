@@ -1,0 +1,105 @@
+---
+import GuideDetailTemplate from '@/components/templates/GuideDetailTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDocumentPath, isReservedEsSlug } from '@/lib/i18n';
+import {
+  getFeaturedTours,
+  getGuidePosts,
+  getSiteSettings,
+  getTourCategories,
+} from '@/lib/queries';
+import {
+  buildArticleJsonLd,
+  buildCanonicalUrl,
+  buildFaqPageJsonLd,
+} from '@/lib/seo';
+import type {
+  GuidePost,
+  SiteSettings,
+  TourCategory,
+  TourPackage,
+} from '@/types/sanity';
+
+export interface Props {
+  guide: GuidePost;
+  fallbackTours: TourPackage[];
+  categories: TourCategory[];
+  siteSettings: SiteSettings | null;
+}
+
+export async function getStaticPaths() {
+  const lang = 'es' as const;
+  const [siteSettings, categories, allGuides, fallbackTours] = await Promise.all([
+    getSiteSettings(lang),
+    getTourCategories(lang),
+    getGuidePosts(lang),
+    getFeaturedTours(lang, 4),
+  ]);
+
+  const seenSlugs = new Set<string>();
+
+  return allGuides
+    .filter((guide) => {
+      const slug = typeof guide.slug === 'string' ? guide.slug.trim() : '';
+      if (!slug) return false;
+      if (isReservedEsSlug(slug)) {
+        console.warn(
+          `[route-guard] Skipped ES guidePost slug "${slug}" because it collides with a reserved Spanish route.`
+        );
+        return false;
+      }
+      const lower = slug.toLowerCase();
+      if (seenSlugs.has(lower)) {
+        console.warn(`[route-guard] Skipped duplicate ES guidePost slug "${slug}".`);
+        return false;
+      }
+      seenSlugs.add(lower);
+      return true;
+    })
+    .map((guide) => ({
+      params: { slug: guide.slug.trim() },
+      props: {
+        guide,
+        fallbackTours,
+        categories,
+        siteSettings,
+      },
+    }));
+}
+
+const lang = 'es' as const;
+const { guide, fallbackTours, categories, siteSettings } = Astro.props;
+const pageUrl = buildCanonicalUrl(getDocumentPath('guidePost', guide.slug, lang));
+const combinedFaqs = [...(guide.faqs || []), ...(guide.inlineFaqs || [])];
+const faqJsonLd = buildFaqPageJsonLd(combinedFaqs);
+const jsonLd = [
+  buildArticleJsonLd({
+    guide,
+    lang,
+    pageUrl,
+    brandName: siteSettings?.brandName,
+  }),
+  ...(faqJsonLd ? [faqJsonLd] : []),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={guide.title}
+  description={guide.excerpt}
+  seo={guide.seo}
+  fallbackImage={guide.heroImage}
+  translations={guide.translations}
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry={guide.title}
+  jsonLd={jsonLd}
+>
+  <GuideDetailTemplate
+    lang={lang}
+    guide={guide}
+    fallbackTours={fallbackTours}
+    siteSettings={siteSettings}
+  />
+</BaseLayout>

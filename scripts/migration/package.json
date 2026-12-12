@@ -1,0 +1,32 @@
+{
+  "name": "iwwt-migration",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "discover": "tsx src/discover.ts",
+    "scrape": "tsx src/scrape.ts",
+    "transform": "tsx src/transform.ts",
+    "validate": "tsx src/validate.ts",
+    "migrate:sample": "tsx src/index.ts --mode=sample",
+    "migrate:full": "tsx src/index.ts --mode=full",
+    "check:sanity": "tsx src/checkSanity.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@portabletext/block-tools": "^6.0.9",
+    "@sanity/client": "^6.24.0",
+    "@sanity/schema": "^3.68.0",
+    "@sanity/uuid": "^3.0.3",
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "jsdom": "^25.0.1",
+    "p-limit": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^22.10.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

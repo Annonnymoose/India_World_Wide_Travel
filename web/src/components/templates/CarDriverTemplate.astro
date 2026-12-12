@@ -1,0 +1,244 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import SanityImage from '@/components/ui/SanityImage.astro';
+import {
+  buildWhatsAppUrl,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import type { FleetVehicle, Locale, SiteSettings } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  vehicles: FleetVehicle[];
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, vehicles = [], siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const packagesHubHref = STATIC_HUB_ROUTES.categoryHub[lang];
+const customizeHref = STATIC_HUB_ROUTES.customizedTour[lang];
+const pageTitle =
+  lang === 'es'
+    ? 'Alquiler de Coche Privado con Chófer en la India'
+    : 'Private Car & Driver Services in India';
+
+const whatsappHref = buildWhatsAppUrl({
+  phone: siteSettings?.whatsappNumber,
+  lang,
+  pageTitle,
+});
+
+const highlights =
+  lang === 'es'
+    ? [
+        {
+          title: 'Chóferes Experimentados y Cercanos',
+          desc: 'Conductores locales seleccionados, con amplia experiencia en carreteras de la India y atención cálida a familias y parejas.',
+        },
+        {
+          title: 'Vehículos Modernos con Aire Acondicionado',
+          desc: 'Sedanes, SUVs Toyota Innova Crysta, Force Urbania y minibuses revisados antes de cada salida, con agua fría y botiquín.',
+        },
+        {
+          title: 'Tarifa Clara Sin Sorpresas',
+          desc: 'Presupuestos directos desde Jaipur con combustible, peajes, aparcamientos e impuestos estatales explicados con total claridad.',
+        },
+      ]
+    : [
+        {
+          title: 'Trusted Local Chauffeurs',
+          desc: 'Polite, vetted career drivers who know mountain roads, heritage cities, and quiet rest stops—giving families genuine peace of mind.',
+        },
+        {
+          title: 'Well-Maintained AC Fleet',
+          desc: 'From private sedans and Toyota Innova Crysta SUVs to luxury Force Urbania vans, inspected before every departure.',
+        },
+        {
+          title: 'All-Inclusive Clarity',
+          desc: 'Direct Jaipur pricing covering fuel, state border taxes, highway tolls, parking, and driver allowances with zero hidden extras.',
+        },
+      ];
+---
+
+<section class="bg-surface-canvas pb-10 pt-8 lg:pb-14 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.carAndDriver },
+      ]}
+    />
+
+    <div class="mt-5 grid items-end gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+          {t.privateCarBadge} · {vehicles.length} {lang === 'es' ? 'opciones de flota' : 'vehicle options'}
+        </p>
+        <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+          {pageTitle}
+        </h1>
+        <p class="mt-4 max-w-2xl text-body-lg leading-relaxed text-ink-muted">
+          {lang === 'es'
+            ? 'Elige el vehículo ideal para tu grupo y disfruta de la India con total flexibilidad, paradas panorámicas y respaldo 24/7 desde nuestras oficinas en Jaipur, Delhi y Kerala.'
+            : 'Choose the right vehicle size for your luggage and travelers, and explore India at your own pace with 24/7 local backing from Jaipur, Delhi, and Kerala.'}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 lg:col-span-4 lg:justify-end">
+        <button
+          type="button"
+          class="btn-primary"
+          data-enquiry-title={pageTitle}
+          @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+        >
+          {t.enquireNow}
+        </button>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-trust"
+        >
+          {t.whatsappUs}
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {highlights.map((item) => (
+        <div class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm">
+          <h2 class="font-serif text-lg font-semibold text-ink-primary">{item.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-border-subtle bg-surface-muted/50 py-14 lg:py-20">
+  <div class="container">
+    <div class="max-w-2xl">
+      <h2 class="font-serif text-display-lg leading-tight text-ink-primary">
+        {lang === 'es' ? 'Nuestra Flota Privada Disponible' : 'Our Chauffeur-Driven Fleet'}
+      </h2>
+      <p class="mt-2 text-sm text-ink-muted">
+        {lang === 'es'
+          ? '¿Dudas sobre espacio para maletas o sillas infantiles? Pregúntanos por el modelo que más te guste.'
+          : 'Unsure which car fits your luggage or family? Click any vehicle below for a quick recommendation and custom quote.'}
+      </p>
+    </div>
+
+    <div class="mt-9 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+      {vehicles.map((vehicle) => {
+        const vehicleInquiryTitle =
+          lang === 'es' ? `Alquiler con chófer: ${vehicle.name}` : `Car & Driver: ${vehicle.name}`;
+        const vehicleWhatsapp = buildWhatsAppUrl({
+          phone: siteSettings?.whatsappNumber,
+          lang,
+          pageTitle: vehicleInquiryTitle,
+        });
+        return (
+          <article class="card-surface flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-warm-md">
+            <div class="relative overflow-hidden bg-surface-muted">
+              <SanityImage
+                image={vehicle.image}
+                alt={vehicle.name}
+                ratio="4:3"
+                widths={[400, 720]}
+                defaultWidth={680}
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 100vw"
+                placeholderLabel={vehicle.name}
+              />
+              {vehicle.categoryTag && (
+                <span class="absolute left-3 top-3 rounded-pill bg-surface-canvas/95 px-3 py-1 text-xs font-semibold text-ink-primary shadow-warm-sm">
+                  {vehicle.categoryTag}
+                </span>
+              )}
+            </div>
+
+            <div class="flex flex-1 flex-col justify-between p-6">
+              <div>
+                <h3 class="font-serif text-xl font-semibold text-ink-primary">{vehicle.name}</h3>
+
+                {(vehicle.seatingCapacity || vehicle.recommendedPax) && (
+                  <p class="mt-1.5 text-xs font-semibold text-brand-primary">
+                    {[vehicle.seatingCapacity, vehicle.recommendedPax].filter(Boolean).join(' · ')}
+                  </p>
+                )}
+
+                {vehicle.luggageCapacity && (
+                  <p class="mt-1 text-xs text-ink-muted">{vehicle.luggageCapacity}</p>
+                )}
+
+                {vehicle.priceRangeNote && (
+                  <p class="mt-2 inline-block rounded-pill bg-surface-muted px-3 py-1 text-xs font-medium text-ink-primary">
+                    {vehicle.priceRangeNote}
+                  </p>
+                )}
+
+                {vehicle.features && vehicle.features.length > 0 && (
+                  <ul class="mt-4 space-y-1.5 border-t border-border-subtle pt-4 text-xs leading-relaxed text-ink-muted">
+                    {vehicle.features.slice(0, 5).map((feat) => (
+                      <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-trust" aria-hidden="true" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+
+              <div class="mt-6 flex items-center gap-2.5 border-t border-border-subtle pt-4">
+                <button
+                  type="button"
+                  data-enquiry-title={vehicleInquiryTitle}
+                  @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+                  class="btn-primary flex-1 px-4 py-2.5 text-xs"
+                >
+                  {t.enquireForVehicle}
+                </button>
+                <a
+                  href={vehicleWhatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.whatsappUs}: ${vehicle.name}`}
+                  class="btn-trust px-3.5 py-2.5 text-xs"
+                >
+                  {t.whatsappUs}
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="mt-14 rounded-hero bg-surface-dark p-7 text-ink-inverse shadow-warm-md sm:p-10" data-reveal>
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div>
+          <h2 class="font-serif text-heading-md text-ink-inverse sm:text-2xl">
+            {lang === 'es'
+              ? '¿Prefieres coche con chófer + hoteles incluidos?'
+              : 'Looking for a complete route with hotels and sightseeing?'}
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-inverse/80">
+            {lang === 'es'
+              ? 'Compara nuestros circuitos listos por región o cuéntanos tu ruta ideal en nuestro planificador personalizado.'
+              : 'Explore our curated region-by-region itineraries or sketch your own custom schedule from Delhi, Jaipur, Mumbai, or Kerala.'}
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href={packagesHubHref} class="btn-primary">{t.allPackages}</a>
+          <a
+            href={customizeHref}
+            class="inline-flex items-center justify-center rounded-pill border border-white/25 px-5 py-3 text-sm font-semibold text-ink-inverse transition-colors hover:border-brand-accent hover:text-brand-accent"
+          >
+            {t.customizeTrip}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

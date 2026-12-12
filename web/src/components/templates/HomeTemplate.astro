@@ -1,0 +1,555 @@
+---
+import CategoryCard from '@/components/cards/CategoryCard.astro';
+import TourCard from '@/components/cards/TourCard.astro';
+import PortableTextRenderer from '@/components/ui/PortableTextRenderer.astro';
+import SanityImage from '@/components/ui/SanityImage.astro';
+import {
+  buildWhatsAppUrl,
+  getDocumentPath,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import type {
+  FleetVehicle,
+  Locale,
+  SiteSettings,
+  Testimonial,
+  TourCategory,
+  TourPackage,
+} from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  siteSettings?: SiteSettings | null;
+  categories: TourCategory[];
+  featuredTours: TourPackage[];
+  fleet: FleetVehicle[];
+  testimonials: Testimonial[];
+}
+
+const {
+  lang,
+  siteSettings,
+  categories = [],
+  featuredTours = [],
+  fleet = [],
+  testimonials = [],
+} = Astro.props;
+
+const t = UI_STRINGS[lang];
+const brandName = siteSettings?.brandName || 'India World Wide Travel';
+
+const heroEyebrow =
+  lang === 'es'
+    ? 'Jaipur · Delhi · Kerala · Más de 30 Años de Experiencia'
+    : 'Jaipur · Delhi · Kerala · 30+ Years Private Touring';
+
+const heroHeadline =
+  siteSettings?.heroHeadline?.trim() ||
+  (lang === 'es'
+    ? 'Descubre la India a tu Ritmo en Coche Privado con Chófer'
+    : 'Experience India Warmly by Private Car & Trusted Driver');
+
+const heroSubheadline =
+  siteSettings?.heroSubheadline?.trim() ||
+  (lang === 'es'
+    ? 'Itinerarios diseñados con cariño para familias y parejas, con vehículos confortables, chóferes de confianza y atención cercana en español e inglés liderada por Bhagwan Soni.'
+    : 'Thoughtfully paced journeys crafted for families and couples—combining comfortable private vehicles, attentive local chauffeurs, and personal hosting from Bhagwan Soni.');
+
+const defaultTrustStats =
+  lang === 'es'
+    ? [
+        { value: '30+ Años', label: 'Hospitalidad y experiencia desde Jaipur' },
+        { value: '200+ Reseñas', label: 'Valoraciones 5 estrellas en TripAdvisor y Google' },
+        { value: '100% Privado', label: 'Coche moderno con A/C y chófer bilingüe' },
+        { value: '3 Oficinas', label: 'Soporte directo en Jaipur, Delhi y Kerala' },
+      ]
+    : [
+        { value: '30+ Years', label: 'Private touring experience from Jaipur' },
+        { value: '200+ Reviews', label: '5-Star TripAdvisor & Google guest ratings' },
+        { value: '100% Private', label: 'Modern AC cars with English & Spanish team' },
+        { value: '3 Offices', label: 'On-ground teams in Jaipur, Delhi & Kerala' },
+      ];
+
+const trustStats =
+  siteSettings?.trustStats && siteSettings.trustStats.length > 0
+    ? siteSettings.trustStats.slice(0, 4)
+    : defaultTrustStats;
+
+const featuredCategories = categories.slice(0, 8);
+const popularTours = featuredTours.slice(0, 6);
+const previewFleet = fleet.slice(0, 4);
+const featuredReviews = testimonials.slice(0, 3);
+
+const packagesHubHref = STATIC_HUB_ROUTES.categoryHub[lang];
+const carDriverHref = STATIC_HUB_ROUTES.carAndDriver[lang];
+const testimonialsHref = STATIC_HUB_ROUTES.testimonial[lang];
+const customizeHref = STATIC_HUB_ROUTES.customizedTour[lang];
+const aboutHref = getDocumentPath(
+  'staticPage',
+  lang === 'es' ? 'sobre-nosotros' : 'about-us',
+  lang
+);
+const whatsappHref = buildWhatsAppUrl({
+  phone: siteSettings?.whatsappNumber,
+  lang,
+  pageTitle: heroHeadline,
+});
+
+const heroPlaceholderLabel =
+  lang === 'es'
+    ? 'Fotografía Editorial Principal (16:9)'
+    : 'Editorial Family & Couple Hero Slot (16:9)';
+
+const heroInsetPlaceholderLabel =
+  lang === 'es' ? 'Detalle del Viaje (4:3)' : 'Warm Chauffeur Welcome (4:3)';
+
+const hostPlaceholderLabel =
+  lang === 'es' ? 'Retrato de Bhagwan Soni (1:1)' : 'Bhagwan Soni Portrait Slot (1:1)';
+
+const founderName = siteSettings?.founderName?.trim() || 'Bhagwan Soni';
+const founderTitle =
+  siteSettings?.founderTitle?.trim() ||
+  (lang === 'es'
+    ? 'Fundador y Anfitrión Principal · India World Wide Travel'
+    : 'Founder & Lead Host · India World Wide Travel');
+
+const fallbackBioParagraph =
+  lang === 'es'
+    ? 'Desde nuestra sede familiar en Jaipur, acompañamos a familias y parejas de todo el mundo para que recorran la India con total tranquilidad, hoteles cuidadosamente seleccionados y chóferes de confianza que conocen cada ruta como la palma de su mano.'
+    : 'From our family-run office in Jaipur, we personally look after families and couples visiting India—pairing handpicked heritage stays with warm, experienced drivers who treat every guest like visiting family.';
+
+const inquiryTitle =
+  lang === 'es'
+    ? 'Consulta General — Viaje Privado a India'
+    : 'General Private India Tour Enquiry';
+---
+
+<!-- 1. Editorial Hero (NEVER use data-reveal above the fold) -->
+<section class="relative overflow-hidden bg-surface-canvas pb-14 pt-8 lg:pb-20 lg:pt-14">
+  <div class="container">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Hero Copy Column -->
+      <div class="lg:col-span-5">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-pill border border-border-subtle bg-surface-card px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-primary shadow-warm-sm">
+          <span class="h-2 w-2 rounded-full bg-brand-trust" aria-hidden="true"></span>
+          {heroEyebrow}
+        </div>
+
+        <h1 class="font-serif text-display-lg leading-[1.1] tracking-tight text-ink-primary sm:text-display-xl">
+          {heroHeadline}
+        </h1>
+
+        <p class="mt-5 max-w-xl text-body-lg leading-relaxed text-ink-muted">
+          {heroSubheadline}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <button
+            type="button"
+            class="btn-primary px-7 py-3.5 text-base"
+            data-enquiry-title={inquiryTitle}
+            @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+          >
+            {t.enquireNow}
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+
+          <a href={packagesHubHref} class="btn-secondary px-7 py-3.5 text-base">
+            {t.allPackages}
+          </a>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border-subtle pt-5 text-sm text-ink-muted">
+          <span class="inline-flex items-center gap-2 font-medium text-ink-primary">
+            <svg class="h-4 w-4 text-brand-trust" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            {t.privateCarBadge}
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <svg class="h-4 w-4 text-brand-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            {lang === 'es' ? '4.9/5 en TripAdvisor y Google' : '4.9/5 on TripAdvisor & Google'}
+          </span>
+        </div>
+      </div>
+
+      <!-- Hero Layered Photo Composition (16:9 main + subtle 4:3 inset) -->
+      <div class="relative lg:col-span-7">
+        <div class="relative overflow-hidden rounded-hero border border-border-subtle bg-surface-muted shadow-warm-lg">
+          <SanityImage
+            image={siteSettings?.heroMainImage}
+            alt={brandName}
+            ratio="16:9"
+            eager={true}
+            widths={[600, 1000, 1400, 1800]}
+            defaultWidth={1400}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            placeholderLabel={heroPlaceholderLabel}
+          />
+        </div>
+
+        <div class="hidden w-52 overflow-hidden rounded-card border-4 border-surface-canvas bg-surface-card shadow-warm-lg sm:block sm:-mt-16 sm:ml-6 lg:-mt-20 lg:ml-8 lg:w-64 relative z-10">
+          <SanityImage
+            image={siteSettings?.heroInsetImage}
+            alt={founderName}
+            ratio="4:3"
+            widths={[320, 560]}
+            defaultWidth={560}
+            sizes="256px"
+            placeholderLabel={heroInsetPlaceholderLabel}
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Dark Espresso Trust Bar (Wix 4401 Impact Strip) -->
+<section class="bg-surface-dark py-8 text-ink-inverse">
+  <div class="container">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        trustStats.map((stat, idx) => (
+          <div
+            class:list={[
+              'flex flex-col justify-center',
+              idx > 0 ? 'lg:border-l lg:border-white/15 lg:pl-6' : '',
+            ]}
+          >
+            <p class="font-serif text-2xl font-semibold text-brand-accent sm:text-3xl">
+              {stat.value}
+            </p>
+            <p class="mt-1 text-sm leading-snug text-ink-inverse/85">{stat.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 3. Featured Tour Categories (4:3 Card Grid) -->
+{
+  featuredCategories.length > 0 && (
+    <section class="py-16 lg:py-24" data-reveal>
+      <div class="container">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+              {lang === 'es' ? 'Rutas Curadas por Nuestro Equipo' : 'Curated Regional Collections'}
+            </p>
+            <h2 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary">
+              {t.featuredCategories}
+            </h2>
+          </div>
+          <a href={packagesHubHref} class="btn-secondary shrink-0 self-start sm:self-auto">
+            {t.allCategoriesCta}
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredCategories.map((category) => (
+            <CategoryCard category={category} lang={lang} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- 4. Handpicked Popular Tours (16:10 Card Grid) -->
+{
+  popularTours.length > 0 && (
+    <section class="bg-surface-muted/70 py-16 lg:py-24" data-reveal>
+      <div class="container">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+              {lang === 'es' ? 'Itinerarios Favoritos' : 'Guest Favorites'}
+            </p>
+            <h2 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary">
+              {t.popularTours}
+            </h2>
+            <p class="mt-2 text-base text-ink-muted">
+              {lang === 'es'
+                ? 'Cada ruta incluye coche privado con aire acondicionado, chófer experimentado y flexibilidad total para parar cuando quieras.'
+                : 'Every itinerary includes your dedicated air-conditioned vehicle, trusted local chauffeur, and unhurried pacing tailored to you.'}
+            </p>
+          </div>
+          <a href={customizeHref} class="btn-secondary shrink-0 self-start sm:self-auto">
+            {t.customizeTrip}
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {popularTours.map((tour) => (
+            <TourCard tour={tour} lang={lang} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- 5. Personal Host Story — Bhagwan Soni (wh-1061 / 5087 Warm Split) -->
+<section class="py-16 lg:py-24" data-reveal>
+  <div class="container">
+    <div class="grid items-center gap-10 rounded-hero border border-border-subtle bg-surface-card p-7 shadow-warm-md sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
+      <div class="lg:col-span-5">
+        <div class="mx-auto max-w-md overflow-hidden rounded-hero border border-border-subtle bg-surface-muted shadow-warm-sm">
+          <SanityImage
+            image={siteSettings?.founderPhoto || siteSettings?.aboutSectionImage}
+            alt={founderName}
+            ratio="1:1"
+            widths={[400, 720]}
+            defaultWidth={720}
+            sizes="(min-width: 1024px) 36vw, 90vw"
+            placeholderLabel={hostPlaceholderLabel}
+          />
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+          {t.hostSectionEyebrow}
+        </p>
+        <h2 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary">
+          {founderName}
+        </h2>
+        <p class="mt-1 text-base font-medium text-brand-accent">{founderTitle}</p>
+
+        <div class="mt-6">
+          {
+            siteSettings?.founderBio && siteSettings.founderBio.length > 0 ? (
+              <PortableTextRenderer value={siteSettings.founderBio} proseSize="base" />
+            ) : (
+              <p class="text-base leading-relaxed text-ink-muted">{fallbackBioParagraph}</p>
+            )
+          }
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a href={aboutHref} class="btn-secondary">
+            {t.aboutUs}
+          </a>
+          <button
+            type="button"
+            class="btn-primary"
+            data-enquiry-title={lang === 'es' ? `Mensaje para ${founderName}` : `Note for ${founderName}`}
+            @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+          >
+            {lang === 'es' ? 'Hablar con Nuestro Equipo' : 'Plan With Our Team'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Private Fleet Preview Strip -->
+{
+  previewFleet.length > 0 && (
+    <section class="bg-surface-muted/60 py-16 lg:py-20" data-reveal>
+      <div class="container">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+              {t.carAndDriver}
+            </p>
+            <h2 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary">
+              {t.fleetPreviewHeading}
+            </h2>
+          </div>
+          <a href={carDriverHref} class="btn-secondary shrink-0 self-start sm:self-auto">
+            {lang === 'es' ? 'Ver Toda la Flota' : 'View Full Fleet & Rates'}
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {previewFleet.map((vehicle) => (
+            <article class="card-surface flex flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-warm-md">
+              <div class="overflow-hidden bg-surface-muted">
+                <SanityImage
+                  image={vehicle.image}
+                  alt={vehicle.name}
+                  ratio="4:3"
+                  widths={[360, 640]}
+                  defaultWidth={640}
+                  sizes="(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+                />
+              </div>
+
+              <div class="flex flex-1 flex-col p-5">
+                {vehicle.categoryTag && (
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-primary">
+                    {vehicle.categoryTag}
+                  </p>
+                )}
+                <h3 class="mt-1 font-serif text-lg font-semibold text-ink-primary">
+                  {vehicle.name}
+                </h3>
+                {vehicle.seatingCapacity && (
+                  <p class="mt-1 text-xs font-medium text-ink-muted">{vehicle.seatingCapacity}</p>
+                )}
+
+                {vehicle.features && vehicle.features.length > 0 && (
+                  <ul class="mt-3 space-y-1 border-t border-border-subtle/70 pt-3 text-xs text-ink-muted">
+                    {vehicle.features.slice(0, 3).map((feat) => (
+                      <li class="flex items-start gap-1.5">
+                        <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent" aria-hidden="true" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- 7. Guest Reviews Strip (Wix 1845 / wh-1061 Quotes) -->
+{
+  featuredReviews.length > 0 && (
+    <section class="py-16 lg:py-24" data-reveal>
+      <div class="container">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+              TripAdvisor &amp; Google Reviews
+            </p>
+            <h2 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary">
+              {t.reviewsHeading}
+            </h2>
+          </div>
+          <a href={testimonialsHref} class="btn-secondary shrink-0 self-start sm:self-auto">
+            {t.testimonials}
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          {featuredReviews.map((review) => {
+            const stars = Math.min(5, Math.max(1, Math.round(review.rating || 5)));
+            return (
+              <blockquote class="card-surface flex flex-col justify-between p-6 lg:p-7">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-0.5 text-brand-accent" aria-label={`${stars} out of 5 stars`}>
+                      {Array.from({ length: stars }).map(() => (
+                        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                    {review.source && (
+                      <span class="rounded-pill bg-surface-muted px-2.5 py-0.5 text-[11px] font-medium capitalize text-ink-muted">
+                        {review.source}
+                      </span>
+                    )}
+                  </div>
+
+                  {review.headline && (
+                    <h3 class="mt-4 font-serif text-lg font-semibold text-ink-primary">
+                      “{review.headline}”
+                    </h3>
+                  )}
+
+                  <p class="mt-3 line-clamp-5 text-sm leading-relaxed text-ink-muted">
+                    {review.quote}
+                  </p>
+                </div>
+
+                <footer class="mt-6 border-t border-border-subtle/70 pt-4 text-sm">
+                  <p class="font-semibold text-ink-primary">{review.guestName}</p>
+                  {(review.guestOrigin || review.visitDate) && (
+                    <p class="text-xs text-ink-muted">
+                      {[review.guestOrigin, review.visitDate].filter(Boolean).join(' · ')}
+                    </p>
+                  )}
+                </footer>
+              </blockquote>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- 8. Warm Dark Conversion Banner -->
+<section class="pb-16 lg:pb-24" data-reveal>
+  <div class="container">
+    <div class="rounded-hero bg-surface-dark px-7 py-12 text-ink-inverse shadow-warm-lg sm:px-12 lg:px-16 lg:py-16">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+          {lang === 'es' ? 'Atención Personal en Español e Inglés' : 'Direct Jaipur Specialist Desk'}
+        </p>
+        <h2 class="mt-3 font-serif text-display-lg leading-tight text-ink-inverse">
+          {lang === 'es'
+            ? '¿Listo para diseñar tu circuito privado en la India?'
+            : 'Ready to plan a private, unhurried trip across India?'}
+        </h2>
+        <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-inverse/80">
+          {lang === 'es'
+            ? 'Cuéntanos cuántas personas viajan, qué ciudades sueñas conocer y tus fechas aproximadas. Recibirás una propuesta clara en menos de 24 horas.'
+            : 'Share your travel dates, group size, and wishlist cities. Bhagwan Soni and our local specialists will prepare a tailored route with transparent private-car pricing.'}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <button
+            type="button"
+            class="btn-primary px-7 py-3.5 text-base"
+            data-enquiry-title={inquiryTitle}
+            @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+          >
+            {t.enquireNow}
+          </button>
+
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-trust px-7 py-3.5 text-base"
+          >
+            {t.whatsappUs}
+          </a>
+
+          <a
+            href={customizeHref}
+            class="inline-flex items-center justify-center rounded-pill border border-white/25 px-6 py-3.5 text-sm font-semibold text-ink-inverse transition-colors hover:border-brand-accent hover:text-brand-accent"
+          >
+            {t.customizeTrip}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Optional Editorial Summary (cleanly formatted if present in Sanity) -->
+{
+  siteSettings?.homeSeoContent && siteSettings.homeSeoContent.length > 0 && (
+    <section class="border-t border-border-subtle bg-surface-muted/40 py-14" data-reveal>
+      <div class="container">
+        <div class="mx-auto max-w-4xl rounded-card border border-border-subtle bg-surface-card p-7 shadow-warm-sm sm:p-10">
+          <PortableTextRenderer value={siteSettings.homeSeoContent} proseSize="sm" />
+        </div>
+      </div>
+    </section>
+  )
+}

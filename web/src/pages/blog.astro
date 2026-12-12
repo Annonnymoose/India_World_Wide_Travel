@@ -1,0 +1,35 @@
+---
+import BlogHubTemplate from '@/components/templates/BlogHubTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getGuidePosts,
+  getSiteSettings,
+  getTourCategories,
+} from '@/lib/queries';
+import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
+
+const lang = 'en' as const;
+
+const [siteSettings, categories, guides] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getGuidePosts(lang),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.blogHub.en);
+const jsonLd = buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl });
+---
+
+<BaseLayout
+  lang={lang}
+  title="India Travel Guides, Destination Tips & Private Fleet Advice"
+  description="Browse in-depth destination guides, Force Urbania & car rental pricing articles, and seasonal travel tips written by our Jaipur specialists."
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="India Travel Guides Blog"
+  jsonLd={jsonLd}
+>
+  <BlogHubTemplate lang={lang} guides={guides} siteSettings={siteSettings} />
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import CategoryArchiveTemplate from '@/components/templates/CategoryArchiveTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDocumentPath } from '@/lib/i18n';
+import {
+  getSiteSettings,
+  getTourCategories,
+  getTourPackages,
+} from '@/lib/queries';
+import {
+  buildCanonicalUrl,
+  buildFaqPageJsonLd,
+  buildLocalBusinessJsonLd,
+} from '@/lib/seo';
+import type { SiteSettings, TourCategory, TourPackage } from '@/types/sanity';
+
+export interface Props {
+  category: TourCategory;
+  tours: TourPackage[];
+  allCategories: TourCategory[];
+  siteSettings: SiteSettings | null;
+}
+
+export async function getStaticPaths() {
+  const lang = 'es' as const;
+  const [siteSettings, allCategories, allTours] = await Promise.all([
+    getSiteSettings(lang),
+    getTourCategories(lang),
+    getTourPackages(lang),
+  ]);
+
+  return allCategories
+    .filter((cat) => typeof cat.slug === 'string' && cat.slug.trim().length > 0)
+    .map((category) => {
+      const tours = allTours.filter((tour) =>
+        tour.categories?.some((ref) => ref?._id === category._id || ref?.slug === category.slug)
+      );
+
+      return {
+        params: { slug: category.slug },
+        props: {
+          category,
+          tours,
+          allCategories,
+          siteSettings,
+        },
+      };
+    });
+}
+
+const lang = 'es' as const;
+const { category, tours, allCategories, siteSettings } = Astro.props;
+const pageUrl = buildCanonicalUrl(getDocumentPath('tourCategory', category.slug, lang));
+const combinedFaqs = [...(category.faqs || []), ...(category.inlineFaqs || [])];
+const faqJsonLd = buildFaqPageJsonLd(combinedFaqs);
+const jsonLd = [
+  buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl }),
+  ...(faqJsonLd ? [faqJsonLd] : []),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={category.title}
+  description={category.shortTagline}
+  seo={category.seo}
+  fallbackImage={category.heroImage || category.cardImage}
+  translations={category.translations}
+  siteSettings={siteSettings}
+  categories={allCategories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry={category.title}
+  jsonLd={jsonLd}
+>
+  <CategoryArchiveTemplate
+    lang={lang}
+    category={category}
+    tours={tours}
+    allCategories={allCategories}
+    siteSettings={siteSettings}
+  />
+</BaseLayout>

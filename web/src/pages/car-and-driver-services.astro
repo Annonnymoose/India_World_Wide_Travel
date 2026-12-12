@@ -1,0 +1,35 @@
+---
+import CarDriverTemplate from '@/components/templates/CarDriverTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getFleetVehicles,
+  getSiteSettings,
+  getTourCategories,
+} from '@/lib/queries';
+import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
+
+const lang = 'en' as const;
+
+const [siteSettings, categories, vehicles] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getFleetVehicles(lang),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.carAndDriver.en);
+const jsonLd = buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl });
+---
+
+<BaseLayout
+  lang={lang}
+  title="Private Car & Driver Services in India — Vetted Chauffeurs & Fleet"
+  description="Hire a comfortable air-conditioned private car, Toyota Innova Crysta, or Force Urbania with an experienced local chauffeur across North & South India."
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="Private Car & Driver Services in India"
+  jsonLd={jsonLd}
+>
+  <CarDriverTemplate lang={lang} vehicles={vehicles} siteSettings={siteSettings} />
+</BaseLayout>

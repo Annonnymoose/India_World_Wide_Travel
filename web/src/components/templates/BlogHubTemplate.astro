@@ -1,0 +1,238 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import SanityImage from '@/components/ui/SanityImage.astro';
+import {
+  getDocumentPath,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import { hasSanityImage } from '@/lib/image';
+import type { GuidePost, Locale, SiteSettings } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  guides: GuidePost[];
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, guides = [], siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const pageTitle =
+  lang === 'es' ? 'Guías de Viaje y Consejos para India' : 'India Travel Guides, Cities & Fleet Advice';
+
+const TYPE_LABELS: Record<Locale, Record<string, string>> = {
+  en: {
+    destination: 'Destination Guides',
+    fleet: 'Private Fleet & Cars',
+    country: 'Country Visitor Guides',
+    planning: 'Travel Planning & Culture',
+  },
+  es: {
+    destination: 'Guías de Destinos',
+    fleet: 'Flota Privada y Coches',
+    country: 'Guías por País',
+    planning: 'Planificación y Consejos',
+  },
+};
+
+const TYPE_BADGE: Record<Locale, Record<string, string>> = {
+  en: {
+    destination: 'Destination Guide',
+    fleet: 'Fleet & Chauffeur',
+    country: 'Country Guide',
+    planning: 'Planning Guide',
+  },
+  es: {
+    destination: 'Guía de Destino',
+    fleet: 'Flota y Chófer',
+    country: 'Guía por País',
+    planning: 'Planificación',
+  },
+};
+
+const presentTypes = Array.from(
+  new Set(guides.map((g) => (g.guideType || 'planning').toLowerCase()))
+);
+---
+
+<section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.blog },
+      ]}
+    />
+
+    <div class="mt-5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+          {siteSettings?.brandName || 'India World Wide Travel'} · {guides.length}{' '}
+          {lang === 'es' ? 'guías publicadas' : 'in-depth articles'}
+        </p>
+        <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+          {pageTitle}
+        </h1>
+        <p class="mt-4 text-body-lg leading-relaxed text-ink-muted">
+          {lang === 'es'
+            ? 'Artículos prácticos redactados por nuestro equipo local en Jaipur sobre rutas, mejores épocas, vehículos privados y cultura de la India.'
+            : 'Destination deep-dives, Force Urbania & vehicle rental breakdowns, cultural etiquette, and practical trip-planning guides written by our Jaipur hosts.'}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="btn-primary shrink-0 self-start lg:self-auto"
+        data-enquiry-title={pageTitle}
+        @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+      >
+        {t.enquireNow}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-border-subtle bg-surface-muted/50 py-12 lg:py-16" x-data="blogExplorer">
+  <div class="container">
+    <!-- Filter & Search Bar -->
+    <div class="rounded-card border border-border-subtle bg-surface-card p-5 shadow-warm-sm">
+      <div class="grid gap-4 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <label for="blog-search-input" class="sr-only">{t.blogSearchPlaceholder}</label>
+          <input
+            id="blog-search-input"
+            type="search"
+            x-model="searchQuery"
+            @input="visibleLimit = pageSize; applyFilters()"
+            placeholder={t.blogSearchPlaceholder}
+            class="w-full rounded-pill border border-border-subtle bg-surface-canvas px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 focus:border-brand-primary focus:outline-none"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 lg:col-span-5">
+          <button
+            type="button"
+            @click="activeType = 'all'; visibleLimit = pageSize; applyFilters()"
+            :class="activeType === 'all' ? 'bg-brand-primary text-white border-brand-primary' : 'bg-surface-canvas text-ink-muted border-border-subtle hover:border-brand-primary hover:text-brand-primary'"
+            class="rounded-pill border px-3 py-1.5 text-xs font-semibold transition-colors"
+          >
+            {t.allTopics}
+          </button>
+
+          {presentTypes.map((typeKey) => (
+            <button
+              type="button"
+              @click={`activeType = '${typeKey}'; visibleLimit = pageSize; applyFilters()`}
+              :class={`activeType === '${typeKey}' ? 'bg-brand-primary text-white border-brand-primary' : 'bg-surface-canvas text-ink-muted border-border-subtle hover:border-brand-primary hover:text-brand-primary'`}
+              class="rounded-pill border px-3 py-1.5 text-xs font-semibold transition-colors"
+            >
+              {TYPE_LABELS[lang][typeKey] || typeKey}
+            </button>
+          ))}
+        </div>
+
+        <div class="text-xs font-medium text-ink-muted lg:col-span-2 lg:text-right">
+          <span class="font-semibold text-ink-primary" x-text="shownCount">{Math.min(guides.length, 18)}</span>
+          {' '}{t.ofLabel}{' '}
+          <span class="font-semibold text-ink-primary" x-text="filteredCount">{guides.length}</span>
+          {' '}{t.guidesShownLabel}
+        </div>
+      </div>
+    </div>
+
+    <!-- Guides Grid (First 18 visible initially, client-side pagination reveals more) -->
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {guides.map((guide, idx) => {
+        const href = getDocumentPath('guidePost', guide.slug, lang);
+        const typeKey = (guide.guideType || 'planning').toLowerCase();
+        const badgeLabel = TYPE_BADGE[lang][typeKey] || TYPE_BADGE[lang].planning;
+        const hasThumb = hasSanityImage(guide.heroImage);
+        const searchHaystack = `${guide.title} ${guide.excerpt || ''} ${badgeLabel} ${guide.slug}`.toLowerCase();
+
+        return (
+          <article
+            data-guide-card=""
+            data-guide-type={typeKey}
+            data-search={searchHaystack}
+            class:list={[
+              'group card-surface flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/50 hover:shadow-warm-md',
+              idx >= 18 ? 'hidden' : '',
+            ]}
+          >
+            {hasThumb ? (
+              <a href={href} class="block overflow-hidden bg-surface-muted">
+                <SanityImage
+                  image={guide.heroImage}
+                  alt={guide.title}
+                  ratio="16:9"
+                  widths={[360, 640]}
+                  defaultWidth={560}
+                  sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 100vw"
+                  imgClass="transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </a>
+            ) : (
+              <div class="flex items-center justify-between border-b border-border-subtle/70 bg-surface-muted/60 px-5 py-3">
+                <span class="rounded-pill bg-brand-primary/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-brand-primary">
+                  {badgeLabel}
+                </span>
+                <span class="text-xs text-ink-muted" aria-hidden="true">✦</span>
+              </div>
+            )}
+
+            <div class="flex flex-1 flex-col justify-between p-5">
+              <div>
+                {hasThumb && (
+                  <p class="mb-2 text-[11px] font-semibold uppercase tracking-wider text-brand-primary">
+                    {badgeLabel}
+                  </p>
+                )}
+
+                <h2 class="font-serif text-lg font-semibold leading-snug text-ink-primary transition-colors group-hover:text-brand-primary">
+                  <a href={href}>{guide.title}</a>
+                </h2>
+
+                {guide.excerpt && (
+                  <p class="mt-2.5 line-clamp-3 text-sm leading-relaxed text-ink-muted">
+                    {guide.excerpt}
+                  </p>
+                )}
+              </div>
+
+              <div class="mt-5 flex items-center justify-between border-t border-border-subtle/80 pt-3.5 text-xs">
+                <span class="text-ink-muted">{guide.authorName || siteSettings?.founderName || 'Bhagwan Soni'}</span>
+                <a
+                  href={href}
+                  class="inline-flex items-center gap-1 font-semibold uppercase tracking-wider text-brand-primary hover:underline"
+                >
+                  <span>{t.readGuide}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Load More Button -->
+    <div x-show="hasMore" x-cloak class="mt-10 text-center">
+      <button type="button" @click="loadMore()" class="btn-secondary px-8 py-3.5">
+        {t.loadMoreGuides}
+      </button>
+    </div>
+
+    <!-- Empty Filter State -->
+    <div
+      x-show="filteredCount === 0"
+      x-cloak
+      class="mt-10 rounded-card border border-border-subtle bg-surface-card p-8 text-center"
+    >
+      <p class="text-base text-ink-primary">{t.noMatchingGuides}</p>
+      <button type="button" @click="resetFilters()" class="btn-primary mt-4">
+        {t.resetSearch}
+      </button>
+    </div>
+  </div>
+</section>

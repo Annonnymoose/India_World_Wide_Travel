@@ -1,0 +1,43 @@
+---
+import FaqPageTemplate from '@/components/templates/FaqPageTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getFaqItems,
+  getSiteSettings,
+  getTourCategories,
+} from '@/lib/queries';
+import {
+  buildCanonicalUrl,
+  buildFaqPageJsonLd,
+  buildLocalBusinessJsonLd,
+} from '@/lib/seo';
+
+const lang = 'en' as const;
+
+const [siteSettings, categories, faqs] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getFaqItems(lang),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.faq.en);
+const faqJsonLd = buildFaqPageJsonLd(faqs);
+const jsonLd = [
+  buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl }),
+  ...(faqJsonLd ? [faqJsonLd] : []),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title="Frequently Asked Questions — India Private Car Tours"
+  description="Find clear answers on India tourist e-visas, private chauffeurs, tipping, hotels, currency, and safety from our Jaipur operations team."
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="India Travel FAQ"
+  jsonLd={jsonLd}
+>
+  <FaqPageTemplate lang={lang} faqs={faqs} siteSettings={siteSettings} />
+</BaseLayout>

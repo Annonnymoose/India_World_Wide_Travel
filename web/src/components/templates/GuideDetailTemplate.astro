@@ -1,0 +1,364 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import FaqAccordion from '@/components/ui/FaqAccordion.astro';
+import PortableTextRenderer from '@/components/ui/PortableTextRenderer.astro';
+import SanityImage from '@/components/ui/SanityImage.astro';
+import {
+  buildWhatsAppUrl,
+  getDocumentPath,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import { hasSanityImage } from '@/lib/image';
+import type {
+  GuidePost,
+  Locale,
+  PortableTextContent,
+  SanityImageField,
+  SiteSettings,
+  TourPackage,
+} from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  guide: GuidePost;
+  fallbackTours?: TourPackage[];
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, guide, fallbackTours = [], siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const blogHref = STATIC_HUB_ROUTES.blogHub[lang];
+const packagesHubHref = STATIC_HUB_ROUTES.categoryHub[lang];
+const customizeHref = STATIC_HUB_ROUTES.customizedTour[lang];
+const whatsappHref = buildWhatsAppUrl({
+  phone: siteSettings?.whatsappNumber,
+  lang,
+  pageTitle: guide.title,
+});
+
+function estimateReadingMinutes(body: PortableTextContent | null | undefined): number | null {
+  if (!Array.isArray(body) || body.length === 0) return null;
+  const text = body
+    .map((block) =>
+      Array.isArray(block?.children)
+        ? block.children.map((span) => span?.text || '').join(' ')
+        : ''
+    )
+    .join(' ')
+    .trim();
+  if (!text) return null;
+  const words = text.split(/\s+/).filter(Boolean).length;
+  if (words === 0) return null;
+  return Math.max(1, Math.round(words / 200));
+}
+
+function getGuideTypeLabel(guideType: string | undefined, locale: Locale): string {
+  const key = (guideType || '').toLowerCase();
+  if (locale === 'es') {
+    if (key.includes('fleet') || key.includes('vehicle') || key.includes('car')) {
+      return 'Guía de Flota Privada';
+    }
+    if (key.includes('country')) return 'Guía por País';
+    if (key.includes('destination') || key.includes('city')) return 'Guía de Destino';
+    return 'Guía de Viaje';
+  }
+  if (key.includes('fleet') || key.includes('vehicle') || key.includes('car')) {
+    return 'Private Fleet Guide';
+  }
+  if (key.includes('country')) return 'Country Travel Guide';
+  if (key.includes('destination') || key.includes('city')) return 'Destination Guide';
+  return 'India Travel Guide';
+}
+
+const readingMinutes = estimateReadingMinutes(guide.body);
+const hasArticleBody =
+  Boolean(readingMinutes && readingMinutes > 0) ||
+  Boolean(Array.isArray(guide.body) && guide.body.some((b) => b?._type && b._type !== 'block'));
+
+const hasHero = hasSanityImage(guide.heroImage);
+const guideTypeLabel = getGuideTypeLabel(guide.guideType, lang);
+const authorName = guide.authorName?.trim() || siteSettings?.founderName || 'Bhagwan Soni';
+
+let formattedDate: string | null = null;
+if (guide.publishedAt) {
+  const parsed = new Date(guide.publishedAt);
+  if (!Number.isNaN(parsed.getTime())) {
+    formattedDate = parsed.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  }
+}
+
+interface SidebarTourItem {
+  _id: string;
+  title: string;
+  slug: string;
+  durationLabel?: string;
+  cardImage?: SanityImageField | null;
+}
+
+const validRelatedTours = (guide.relatedTours || []).filter(
+  (rt) => Boolean(rt && typeof rt.slug === 'string' && rt.slug.trim().length > 0)
+);
+
+const sidebarTours: SidebarTourItem[] =
+  validRelatedTours.length > 0
+    ? validRelatedTours.slice(0, 4)
+    : fallbackTours
+        .filter((tour) => Boolean(tour && typeof tour.slug === 'string' && tour.slug.trim().length > 0))
+        .slice(0, 4)
+        .map((tour) => ({
+          _id: tour._id,
+          title: tour.title,
+          slug: tour.slug,
+          durationLabel: tour.durationLabel,
+          cardImage: tour.cardImage || tour.heroImage,
+        }));
+
+const combinedFaqs = [...(guide.faqs || []), ...(guide.inlineFaqs || [])];
+---
+
+<!-- Editorial Article Header (NO data-reveal above the fold) -->
+<section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.blog, href: blogHref },
+        { label: guide.title },
+      ]}
+    />
+
+    <div class="mt-6 max-w-4xl">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="rounded-pill bg-brand-primary/10 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-brand-primary">
+          {guideTypeLabel}
+        </span>
+        {readingMinutes && (
+          <span class="rounded-pill border border-border-subtle bg-surface-card px-3 py-1 text-xs font-medium text-ink-muted">
+            {readingMinutes} {t.readingTimeSuffix}
+          </span>
+        )}
+      </div>
+
+      <h1 class="mt-4 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+        {guide.title}
+      </h1>
+
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-muted">
+        <span>
+          {lang === 'es' ? 'Por' : 'By'}{' '}
+          <strong class="font-semibold text-ink-primary">{authorName}</strong>
+        </span>
+        {formattedDate && (
+          <>
+            <span aria-hidden="true">·</span>
+            <time datetime={guide.publishedAt}>{formattedDate}</time>
+          </>
+        )}
+      </div>
+
+      {guide.excerpt && (
+        <p class="mt-5 text-body-lg leading-relaxed text-ink-muted">
+          {guide.excerpt}
+        </p>
+      )}
+    </div>
+
+    {
+      hasHero && (
+        <div class="mt-8 max-w-5xl overflow-hidden rounded-hero border border-border-subtle bg-surface-muted shadow-warm-md">
+          <SanityImage
+            image={guide.heroImage}
+            alt={guide.title}
+            ratio="16:9"
+            eager={true}
+            widths={[600, 1000, 1400]}
+            defaultWidth={1200}
+            sizes="(min-width: 1024px) 960px, 100vw"
+          />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<!-- Main Two-Column Article + Sticky Tour Sidebar -->
+<section class="border-t border-border-subtle bg-surface-canvas pb-16 pt-10 lg:pb-24 lg:pt-12">
+  <div class="container">
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <!-- Article Body (8 cols) -->
+      <article class="space-y-10 lg:col-span-8">
+        {
+          hasArticleBody ? (
+            <div class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm sm:p-10">
+              <PortableTextRenderer value={guide.body} proseSize="base" />
+            </div>
+          ) : (
+            <div class="rounded-card border border-border-subtle bg-surface-muted/60 p-7 sm:p-10">
+              <p class="font-serif text-xl font-semibold text-ink-primary">
+                {guide.title}
+              </p>
+              <p class="mt-3 text-base leading-relaxed text-ink-muted">
+                {t.emptyGuideNotice}
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  class="btn-primary"
+                  data-enquiry-title={guide.title}
+                  @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+                >
+                  {t.enquireNow}
+                </button>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-trust"
+                >
+                  {t.whatsappUs}
+                </a>
+              </div>
+            </div>
+          )
+        }
+
+        {
+          combinedFaqs.length > 0 && (
+            <div data-reveal>
+              <FaqAccordion items={combinedFaqs} heading={t.faqHeading} />
+            </div>
+          )
+        }
+
+        <!-- End-of-article Warm Conversion Box -->
+        <div class="rounded-hero bg-surface-dark p-7 text-ink-inverse shadow-warm-md sm:p-9" data-reveal>
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+            {t.privateCarBadge}
+          </p>
+          <h2 class="mt-2 font-serif text-heading-md text-ink-inverse sm:text-2xl">
+            {lang === 'es'
+              ? '¿Te gustaría incluir este destino en tu ruta?'
+              : 'Would you like to include this destination in your India itinerary?'}
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-inverse/80">
+            {lang === 'es'
+              ? 'Nuestro equipo en Jaipur diseña recorridos privados a medida para familias y parejas con coche moderno y chófer de confianza.'
+              : 'Our Jaipur specialists craft unhurried private-car itineraries for families and couples with vetted drivers and transparent pricing.'}
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button
+              type="button"
+              class="btn-primary"
+              data-enquiry-title={guide.title}
+              @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+            >
+              {t.enquireNow}
+            </button>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-trust"
+            >
+              {t.whatsappUs}
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Sticky Right Sidebar (4 cols) -->
+      <aside class="space-y-6 lg:col-span-4 lg:sticky lg:top-24">
+        <div class="rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-md">
+          <h2 class="font-serif text-lg font-semibold text-ink-primary">
+            {lang === 'es' ? 'Asesoría Personal Gratuita' : 'Free Local Route Advice'}
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            {lang === 'es'
+              ? 'Pregúntanos sobre mejores épocas, tiempos en carretera o hoteles recomendados.'
+              : 'Ask Bhagwan Soni & team about driving times, seasonal weather, or family-friendly hotel options.'}
+          </p>
+          <div class="mt-5 space-y-2.5">
+            <button
+              type="button"
+              class="btn-primary w-full"
+              data-enquiry-title={guide.title}
+              @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+            >
+              {t.enquireNow}
+            </button>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-trust w-full"
+            >
+              {t.whatsappUs}
+            </a>
+            <a href={customizeHref} class="btn-secondary w-full text-xs">
+              {t.customizeTrip}
+            </a>
+          </div>
+        </div>
+
+        {
+          sidebarTours.length > 0 && (
+            <div class="rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-sm">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-serif text-lg font-semibold text-ink-primary">
+                  {t.relatedToursHeading}
+                </h2>
+              </div>
+
+              <div class="mt-4 space-y-4">
+                {sidebarTours.map((rt) => {
+                  const tourHref = getDocumentPath('tourPackage', rt.slug, lang);
+                  return (
+                    <a
+                      href={tourHref}
+                      class="group flex items-start gap-3.5 rounded-card border border-border-subtle/70 bg-surface-canvas/50 p-2.5 transition-colors hover:border-brand-primary/50 hover:bg-surface-muted/50"
+                    >
+                      <div class="w-24 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
+                        <SanityImage
+                          image={rt.cardImage}
+                          alt={rt.title}
+                          ratio="16:10"
+                          widths={[240, 360]}
+                          defaultWidth={240}
+                          sizes="96px"
+                        />
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        {rt.durationLabel && (
+                          <p class="text-[11px] font-semibold uppercase tracking-wider text-brand-primary">
+                            {rt.durationLabel}
+                          </p>
+                        )}
+                        <h3 class="mt-0.5 line-clamp-2 font-serif text-sm font-semibold leading-snug text-ink-primary group-hover:text-brand-primary">
+                          {rt.title}
+                        </h3>
+                      </div>
+                    </a>
+                  );
+                })}
+              </div>
+
+              <a
+                href={packagesHubHref}
+                class="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-primary hover:underline"
+              >
+                {t.allPackages}
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import SanityImage from '@/components/ui/SanityImage.astro';
+import { getDocumentPath, UI_STRINGS } from '@/lib/i18n';
+import type { Locale, TourCategory } from '@/types/sanity';
+
+export interface Props {
+  category: TourCategory;
+  lang: Locale;
+}
+
+const { category, lang } = Astro.props;
+const t = UI_STRINGS[lang];
+const href = getDocumentPath('tourCategory', category.slug, lang);
+const countLabel =
+  typeof category.tourCount === 'number' && category.tourCount > 0
+    ? `${category.tourCount} ${lang === 'es' ? 'circuitos' : 'tours'}`
+    : null;
+---
+
+<a
+  href={href}
+  class="group card-surface flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/60 hover:shadow-warm-md"
+>
+  <div class="relative overflow-hidden">
+    <SanityImage
+      image={category.cardImage || category.heroImage}
+      alt={category.title}
+      ratio="4:3"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+      imgClass="transition-transform duration-500 group-hover:scale-[1.03]"
+      placeholderLabel={category.title}
+    />
+    {countLabel && (
+      <span class="absolute right-3 top-3 rounded-pill bg-ink-primary/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+        {countLabel}
+      </span>
+    )}
+  </div>
+
+  <div class="flex flex-1 flex-col justify-between p-5">
+    <div>
+      <h3 class="font-serif text-lg font-semibold text-ink-primary transition-colors group-hover:text-brand-primary">
+        {category.title}
+      </h3>
+      {category.shortTagline && (
+        <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-ink-muted">
+          {category.shortTagline}
+        </p>
+      )}
+    </div>
+
+    <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-primary">
+      <span>{t.exploreCategory}</span>
+      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
+    </div>
+  </div>
+</a>

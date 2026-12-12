@@ -1,0 +1,25 @@
+{
+  "name": "india-world-wide-travel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "India World Wide Travel — Sanity v3 Studio, Full-Site Migration Pipeline, and Astro SSG Platform",
+  "workspaces": [
+    "studio",
+    "scripts/migration",
+    "web"
+  ],
+  "scripts": {
+    "studio:dev": "npm --workspace=studio run dev",
+    "studio:build": "npm --workspace=studio run build",
+    "studio:typecheck": "npm --workspace=studio run typecheck",
+    "migrate:discover": "npm --workspace=scripts/migration run discover",
+    "migrate:sample": "npm --workspace=scripts/migration run migrate:sample",
+    "migrate:full": "npm --workspace=scripts/migration run migrate:full",
+    "migrate:validate": "npm --workspace=scripts/migration run validate",
+    "web:dev": "npm --workspace=web run dev",
+    "web:build": "npm --workspace=web run build",
+    "web:preview": "npm --workspace=web run preview",
+    "web:check": "npm --workspace=web run check",
+    "typecheck": "npm run studio:typecheck && npm --workspace=scripts/migration run typecheck && npm run web:check"
+  }
+}

@@ -1,0 +1,486 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import PortableTextRenderer from '@/components/ui/PortableTextRenderer.astro';
+import {
+  buildWhatsAppUrl,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import type { FleetVehicle, Locale, SiteSettings, StaticPage } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  siteSettings?: SiteSettings | null;
+  staticPage?: StaticPage | null;
+  fleet?: FleetVehicle[];
+}
+
+const { lang, siteSettings, staticPage, fleet = [] } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const packagesHubHref = STATIC_HUB_ROUTES.categoryHub[lang];
+const pageTitle =
+  staticPage?.title?.trim() ||
+  (lang === 'es' ? 'Diseña tu Circuito Privado a India' : 'Customize Your Private India Tour');
+
+const accessKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  import.meta.env.PUBLIC_WEB3FORMS_KEY ||
+  '';
+const phone = siteSettings?.whatsappNumber || siteSettings?.phone || '+91-9413901196';
+const email = siteSettings?.email || 'info@indiaworldwidetravel.com';
+const whatsappHref = buildWhatsAppUrl({
+  phone,
+  lang,
+  pageTitle,
+});
+
+const arrivalOptions =
+  lang === 'es'
+    ? [
+        'Nueva Delhi (DEL)',
+        'Bombay / Mumbai (BOM)',
+        'Jaipur (JAI)',
+        'Kochi / Kerala (COK)',
+        'Varanasi (VNS)',
+        'Chennai / Sur de India (MAA)',
+        'Bengaluru (BLR)',
+        'Aún por decidir',
+      ]
+    : [
+        'New Delhi (DEL)',
+        'Mumbai (BOM)',
+        'Jaipur (JAI)',
+        'Kochi / Kerala (COK)',
+        'Varanasi (VNS)',
+        'Chennai (MAA)',
+        'Bengaluru (BLR)',
+        'Flexible / Need Advice',
+      ];
+
+const hotelOptions =
+  siteSettings?.customizedTourOptions?.hotelCategories &&
+  siteSettings.customizedTourOptions.hotelCategories.length > 0
+    ? siteSettings.customizedTourOptions.hotelCategories
+    : lang === 'es'
+      ? [
+          'Lujo 5 Estrellas / Palacios',
+          'Hoteles Boutique / Heritage',
+          '4 Estrellas Confort',
+          '3 Estrellas Seleccionados',
+          'Solo Coche con Chófer (Sin Hoteles)',
+        ]
+      : [
+          'Five Star Luxury',
+          'Five Star Heritage & Palaces',
+          '4 Star Boutique Comfort',
+          '3 Star Clean & Family-Friendly',
+          'Private Car Only (Hotels Not Required)',
+        ];
+
+const interestOptions =
+  siteSettings?.customizedTourOptions?.interestOptions &&
+  siteSettings.customizedTourOptions.interestOptions.length > 0
+    ? siteSettings.customizedTourOptions.interestOptions
+    : lang === 'es'
+      ? [
+          'Monumentos y Patrimonio',
+          'Cultura y Vida Local',
+          'Safaris y Vida Salvaje',
+          'Senderismo / Himalayas',
+          'Gastronomía y Clases de Cocina',
+          'Festivales (Holi / Diwali)',
+          'Espiritualidad y Yoga',
+          'Relax y Playas / Kerala',
+        ]
+      : [
+          'Monuments',
+          'Cultural',
+          'Wildlife',
+          'Trekking',
+          'Culinary',
+          'Festivals',
+          'City/Shopping',
+          'Safari',
+          'Wellness & Ayurveda',
+        ];
+
+const vehicleOptions =
+  fleet.length > 0
+    ? fleet.map((v) =>
+        v.seatingCapacity ? `${v.name} (${v.seatingCapacity})` : v.name
+      )
+    : siteSettings?.customizedTourOptions?.vehicleOptions &&
+        siteSettings.customizedTourOptions.vehicleOptions.length > 0
+      ? siteSettings.customizedTourOptions.vehicleOptions
+      : ['Sedan AC (1–2 pax)', 'Toyota Innova Crysta (2–5 pax)', 'Force Urbania Luxury Van', 'Tempo Traveller'];
+---
+
+<section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.customizeTrip },
+      ]}
+    />
+
+    <div class="mt-5 max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+        {t.privateCarBadge} · {siteSettings?.founderName || 'Bhagwan Soni'}
+      </p>
+      <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+        {pageTitle}
+      </h1>
+      <p class="mt-4 text-body-lg leading-relaxed text-ink-muted">
+        {lang === 'es'
+          ? 'Cuéntanos tu ritmo ideal, aeropuerto de llegada y estilo de alojamiento. Preparamos un itinerario privado a tu medida en menos de 24 horas.'
+          : 'Tell us where you arrive, how many days you have, and what excites your family most. We craft a tailored day-by-day route and transparent quote within 24 hours.'}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-border-subtle bg-surface-muted/50 py-12 lg:py-16">
+  <div class="container">
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <!-- Single-Page Trip Builder Form (8 cols) -->
+      <div
+        class="rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-md sm:p-9 lg:col-span-8"
+        x-data="customTourForm"
+        data-access-key={accessKey}
+        data-lang={lang}
+        data-whatsapp={phone}
+        data-email={email}
+      >
+        <div
+          x-show="status === 'success'"
+          x-cloak
+          class="rounded-card border border-brand-trust/30 bg-brand-trust/10 p-7 text-center"
+        >
+          <p class="font-serif text-2xl font-semibold text-ink-primary">{t.formSuccessTitle}</p>
+          <p class="mt-2 text-sm text-ink-muted">{t.formSuccessBody}</p>
+          <button type="button" @click="status = 'idle'" class="btn-secondary mt-5">
+            {lang === 'es' ? 'Enviar otra solicitud' : 'Plan Another Trip'}
+          </button>
+        </div>
+
+        <div
+          x-show="status === 'no-key' || status === 'error'"
+          x-cloak
+          class="mb-6 space-y-4 rounded-card border border-brand-accent/40 bg-surface-muted p-6"
+        >
+          <div>
+            <p class="font-serif text-lg font-semibold text-ink-primary">
+              <span x-show="status === 'no-key'">{t.formNoKeyTitle}</span>
+              <span x-show="status === 'error'">{t.customizeTrip}</span>
+            </p>
+            <p class="mt-1 text-sm text-ink-muted">
+              <span x-show="status === 'no-key'">{t.formNoKeyBody}</span>
+              <span x-show="status === 'error'">{t.formErrorBody}</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a :href="fallbackWhatsAppUrl" target="_blank" rel="noopener noreferrer" class="btn-trust">
+              {t.whatsappUs}
+            </a>
+            <a :href="fallbackMailtoUrl" class="btn-secondary">{email}</a>
+          </div>
+        </div>
+
+        <form
+          x-show="status === 'idle' || status === 'submitting'"
+          @submit.prevent="submitForm()"
+          class="space-y-8"
+        >
+          <input type="checkbox" x-model="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+          <!-- Block A: Trip Essentials -->
+          <div>
+            <h2 class="font-serif text-xl font-semibold text-ink-primary">
+              {lang === 'es' ? '1. Detalles del Viaje' : '1. Journey Essentials'}
+            </h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="ct-arrival" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.arrivalPlaceLabel} *
+                </label>
+                <select
+                  id="ct-arrival"
+                  required
+                  x-model="arrivalPlace"
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                >
+                  <option value="">{t.selectPlaceholder}</option>
+                  {arrivalOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label for="ct-dates" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formArrivalDate}
+                </label>
+                <input
+                  id="ct-dates"
+                  type="text"
+                  x-model="travelDates"
+                  placeholder={lang === 'es' ? 'Ej. 10–22 Noviembre 2026' : 'e.g. Nov 10–22, 2026'}
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                />
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 sm:col-span-2">
+                <div>
+                  <label for="ct-days" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                    {t.formDays} *
+                  </label>
+                  <input
+                    id="ct-days"
+                    type="number"
+                    min="1"
+                    max="60"
+                    required
+                    x-model="days"
+                    class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="ct-adults" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                    {t.formAdults} *
+                  </label>
+                  <input
+                    id="ct-adults"
+                    type="number"
+                    min="1"
+                    max="50"
+                    required
+                    x-model="adults"
+                    class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="ct-children" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                    {t.formChildren}
+                  </label>
+                  <input
+                    id="ct-children"
+                    type="number"
+                    min="0"
+                    max="30"
+                    x-model="children"
+                    class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="ct-hotel" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formHotelCategory}
+                </label>
+                <select
+                  id="ct-hotel"
+                  x-model="hotelCategory"
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                >
+                  <option value="">{t.selectPlaceholder}</option>
+                  {hotelOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label for="ct-vehicle" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formVehiclePreference}
+                </label>
+                <select
+                  id="ct-vehicle"
+                  x-model="vehiclePreference"
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                >
+                  <option value="">{t.selectPlaceholder}</option>
+                  {vehicleOptions.map((opt) => (
+                    <option value={opt}>{opt}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Block B: Sightseeing Interests -->
+          <div class="border-t border-border-subtle pt-6">
+            <h2 class="font-serif text-xl font-semibold text-ink-primary">
+              2. {t.interestsLabel}
+            </h2>
+            <div class="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+              {interestOptions.map((interest) => (
+                <label class="flex cursor-pointer items-center gap-2.5 rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary transition-colors hover:border-brand-primary/60">
+                  <input
+                    type="checkbox"
+                    value={interest}
+                    x-model="interests"
+                    class="h-4 w-4 rounded border-border-subtle text-brand-primary focus:ring-brand-primary"
+                  />
+                  <span>{interest}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <!-- Block C: Traveler Contact Info -->
+          <div class="border-t border-border-subtle pt-6">
+            <h2 class="font-serif text-xl font-semibold text-ink-primary">
+              {lang === 'es' ? '3. Tus Datos de Contacto' : '3. Your Contact Details'}
+            </h2>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="ct-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formName} *
+                </label>
+                <input
+                  id="ct-name"
+                  type="text"
+                  required
+                  x-model="name"
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="ct-email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formEmail} *
+                </label>
+                <input
+                  id="ct-email"
+                  type="email"
+                  required
+                  x-model="email"
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="ct-country" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formCountry}
+                </label>
+                <input
+                  id="ct-country"
+                  type="text"
+                  x-model="country"
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label for="ct-phone" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formPhone}
+                </label>
+                <input
+                  id="ct-phone"
+                  type="tel"
+                  x-model="phone"
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                />
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="ct-message" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                  {t.formMessage}
+                </label>
+                <textarea
+                  id="ct-message"
+                  rows={4}
+                  x-model="message"
+                  placeholder={lang === 'es'
+                    ? 'Ciudades deseadas, ritmo tranquilo con niños, necesidades especiales o presupuesto aproximado…'
+                    : 'Wishlist cities (Taj Mahal, Jaipur, Varanasi, Kerala), family pacing preferences, or budget notes…'}
+                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3.5 border-t border-border-subtle pt-5">
+            <button
+              type="submit"
+              :disabled="status === 'submitting'"
+              class="btn-primary px-7 py-3.5 text-base disabled:opacity-60"
+            >
+              <span x-show="status !== 'submitting'">{t.customPlannerSubmit}</span>
+              <span x-show="status === 'submitting'" x-cloak>{t.formSending}</span>
+            </button>
+
+            <a
+              :href="fallbackWhatsAppUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-trust px-6 py-3.5"
+            >
+              {lang === 'es' ? 'Enviar Resumen por WhatsApp' : 'Send Summary via WhatsApp'}
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Planning Reassurance Sidebar (4 cols) -->
+      <aside class="space-y-6 lg:col-span-4 lg:sticky lg:top-24">
+        <div class="rounded-hero bg-surface-dark p-6 text-ink-inverse shadow-warm-md sm:p-7">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+            {lang === 'es' ? 'Cómo Trabajamos' : 'How Custom Planning Works'}
+          </p>
+          <h2 class="mt-2 font-serif text-xl font-semibold">
+            {lang === 'es' ? 'Diseñado sin Prisas ni Compromisos' : 'Personal Route Craft From Jaipur'}
+          </h2>
+          <ol class="mt-5 space-y-3.5 text-sm text-ink-inverse/85">
+            <li class="flex gap-3">
+              <span class="font-serif font-bold text-brand-accent">01</span>
+              <span>
+                {lang === 'es'
+                  ? 'Revisamos tus fechas, tiempos reales de carretera y aeropuerto de entrada.'
+                  : 'We check real driving times and seasonal weather for your exact arrival dates.'}
+              </span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-serif font-bold text-brand-accent">02</span>
+              <span>
+                {lang === 'es'
+                  ? 'Te enviamos un itinerario día por día con desglose transparente del coche, chófer y hoteles.'
+                  : 'You receive a clear day-by-day plan and transparent private-car pricing within 24 hours.'}
+              </span>
+            </li>
+            <li class="flex gap-3">
+              <span class="font-serif font-bold text-brand-accent">03</span>
+              <span>
+                {lang === 'es'
+                  ? 'Ajustamos cada etapa juntos hasta que el ritmo sea perfecto para ti.'
+                  : 'We refine hotels, guides, and rest days together until the pace feels effortless.'}
+              </span>
+            </li>
+          </ol>
+
+          <div class="mt-6 border-t border-white/15 pt-5 space-y-2.5">
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust w-full">
+              {t.whatsappUs}: {phone}
+            </a>
+            <a
+              href={packagesHubHref}
+              class="inline-flex w-full items-center justify-center rounded-pill border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-inverse transition-colors hover:border-brand-accent hover:text-brand-accent"
+            >
+              {t.allPackages}
+            </a>
+          </div>
+        </div>
+
+        {staticPage?.body && staticPage.body.length > 0 && (
+          <div class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm">
+            <PortableTextRenderer value={staticPage.body} proseSize="sm" />
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</section>

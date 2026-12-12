@@ -1,0 +1,68 @@
+---
+import StaticPageTemplate from '@/components/templates/StaticPageTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDocumentPath, STATIC_PAGE_DEDICATED_HUB_SLUGS } from '@/lib/i18n';
+import {
+  getSiteSettings,
+  getStaticPages,
+  getTourCategories,
+} from '@/lib/queries';
+import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
+import type { SiteSettings, StaticPage, TourCategory } from '@/types/sanity';
+
+export interface Props {
+  page: StaticPage;
+  siblingPages: StaticPage[];
+  categories: TourCategory[];
+  siteSettings: SiteSettings | null;
+}
+
+export async function getStaticPaths() {
+  const lang = 'es' as const;
+  const [siteSettings, categories, allPages] = await Promise.all([
+    getSiteSettings(lang),
+    getTourCategories(lang),
+    getStaticPages(lang),
+  ]);
+
+  const utilityPages = allPages.filter((page) => {
+    const slug = typeof page.slug === 'string' ? page.slug.trim() : '';
+    return slug.length > 0 && !STATIC_PAGE_DEDICATED_HUB_SLUGS.has(slug.toLowerCase());
+  });
+
+  return utilityPages.map((page) => ({
+    params: { slug: page.slug.trim() },
+    props: {
+      page,
+      siblingPages: utilityPages,
+      categories,
+      siteSettings,
+    },
+  }));
+}
+
+const lang = 'es' as const;
+const { page, siblingPages, categories, siteSettings } = Astro.props;
+const pageUrl = buildCanonicalUrl(getDocumentPath('staticPage', page.slug, lang));
+const jsonLd = buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl });
+---
+
+<BaseLayout
+  lang={lang}
+  title={page.title}
+  seo={page.seo}
+  fallbackImage={page.heroImage}
+  translations={page.translations}
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry={page.title}
+  jsonLd={jsonLd}
+>
+  <StaticPageTemplate
+    lang={lang}
+    page={page}
+    siblingPages={siblingPages}
+    siteSettings={siteSettings}
+  />
+</BaseLayout>

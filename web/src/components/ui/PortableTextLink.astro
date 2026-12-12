@@ -1,0 +1,31 @@
+---
+import type { MarkProps } from '@portabletext/astro/types';
+import { resolveLegacyPortableTextHref } from '@/lib/portableTextLinks';
+import type { Locale } from '@/types/sanity';
+
+type LinkMarkDef = {
+  _type: 'link';
+  href?: string;
+  blank?: boolean;
+};
+
+export type Props = MarkProps<LinkMarkDef>;
+
+const { node } = Astro.props;
+const activeLang: Locale =
+  Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/') ? 'es' : 'en';
+
+const resolved = resolveLegacyPortableTextHref(node.markDef?.href, activeLang);
+const href = resolved.action === 'unwrap' ? '#' : resolved.href;
+const isExternal = resolved.action === 'keep' && resolved.isExternal;
+const openInNewTab =
+  resolved.action !== 'email' && (Boolean(node.markDef?.blank) || isExternal);
+---
+
+<a
+  href={href}
+  target={openInNewTab ? '_blank' : undefined}
+  rel={openInNewTab ? 'noopener noreferrer' : undefined}
+>
+  <slot />
+</a>

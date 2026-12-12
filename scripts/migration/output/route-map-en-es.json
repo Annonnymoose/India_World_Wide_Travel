@@ -1,0 +1,1492 @@
+[
+  {
+    "key": "home",
+    "template": "home",
+    "enPath": "/",
+    "esPath": "/es",
+    "enDocId": "iwwt-siteSettings-en",
+    "esDocId": "iwwt-siteSettings-es"
+  },
+  {
+    "key": "category-hub",
+    "template": "categoryHub",
+    "enPath": "/india-tour-packages",
+    "esPath": "/es/paquetes-turisticos-india"
+  },
+  {
+    "key": "customized-tour",
+    "template": "customizedTour",
+    "enPath": "/customized-tour",
+    "esPath": "/es/tour-personalizado-india",
+    "enDocId": "iwwt-staticPage-en-customized-tour-b1fb0189",
+    "esDocId": "iwwt-staticPage-es-tour-personalizado-india-a6ef597f"
+  },
+  {
+    "key": "car-driver",
+    "template": "carAndDriver",
+    "enPath": "/car-and-driver-services",
+    "esPath": "/es/alquiler-de-coche-con-chofer-india"
+  },
+  {
+    "key": "testimonial",
+    "template": "testimonial",
+    "enPath": "/testimonial",
+    "esPath": "/es/opiniones"
+  },
+  {
+    "key": "faq",
+    "template": "faq",
+    "enPath": "/faq",
+    "esPath": "/es/preguntas-frecuentes"
+  },
+  {
+    "key": "blog",
+    "template": "blogHub",
+    "enPath": "/blog",
+    "esPath": "/es/blog"
+  },
+  {
+    "key": "photo-gallery",
+    "template": "photoGallery",
+    "enPath": "/photo-gallery",
+    "esPath": "/es/galeria-de-fotos"
+  },
+  {
+    "key": "videos",
+    "template": "videos",
+    "enPath": "/videos",
+    "esPath": "/es/videos"
+  },
+  {
+    "key": "contact",
+    "template": "contact",
+    "enPath": "/contact-us",
+    "esPath": "/es/contacto",
+    "enDocId": "iwwt-staticPage-en-contact-us-1c37e4dd",
+    "esDocId": "iwwt-staticPage-es-contacto-02119620"
+  },
+  {
+    "key": "about-us",
+    "template": "staticPage",
+    "enPath": "/page/about-us",
+    "esPath": "/es/pagina/sobre-nosotros",
+    "enDocId": "iwwt-staticPage-en-about-us-d816af32",
+    "esDocId": "iwwt-staticPage-es-sobre-nosotros-35635bae"
+  },
+  {
+    "key": "confidence-safety",
+    "template": "staticPage",
+    "enPath": "/page/confidence-safety",
+    "esPath": "/es/pagina/confianza-y-seguridad",
+    "enDocId": "iwwt-staticPage-en-confidence-safety-ad99c6eb",
+    "esDocId": "iwwt-staticPage-es-confianza-y-seguridad-308f4c68"
+  },
+  {
+    "key": "visa-information",
+    "template": "staticPage",
+    "enPath": "/page/visa-information",
+    "esPath": "/es/pagina/informacion-de-visa",
+    "enDocId": "iwwt-staticPage-en-visa-information-4e775fa6",
+    "esDocId": "iwwt-staticPage-es-informacion-de-visa-f864c02d"
+  },
+  {
+    "key": "india-travel-insurance",
+    "template": "staticPage",
+    "enPath": "/page/india-travel-insurance",
+    "esPath": "/es/pagina/seguro-de-viaje-india",
+    "enDocId": "iwwt-staticPage-en-india-travel-insurance-9d3cb1d0",
+    "esDocId": "iwwt-staticPage-es-seguro-de-viaje-india-fdfb8251"
+  },
+  {
+    "key": "terms-conditions",
+    "template": "staticPage",
+    "enPath": "/page/terms-conditions",
+    "esPath": "/es/pagina/terminos-y-condiciones",
+    "enDocId": "iwwt-staticPage-en-terms-conditions-042fe503",
+    "esDocId": "iwwt-staticPage-es-terminos-y-condiciones-164ed3b1"
+  },
+  {
+    "key": "privacy-policy",
+    "template": "staticPage",
+    "enPath": "/page/privacy-policy",
+    "esPath": "/es/pagina/politica-de-privacidad",
+    "enDocId": "iwwt-staticPage-en-privacy-policy-d699f72d",
+    "esDocId": "iwwt-staticPage-es-politica-de-privacidad-ef26051f"
+  },
+  {
+    "key": "disclaimer",
+    "template": "staticPage",
+    "enPath": "/page/disclaimer",
+    "esPath": "/es/pagina/descargo-de-responsabilidad",
+    "enDocId": "iwwt-staticPage-en-disclaimer-253707b2",
+    "esDocId": "iwwt-staticPage-es-descargo-de-responsabilidad-f09590f5"
+  },
+  {
+    "key": "leh-ladakh-tour-packages",
+    "template": "categoryArchive",
+    "enPath": "/packages/leh-ladakh-tour-packages",
+    "esPath": "/es/circuitos/tours-leh-ladakh",
+    "enDocId": "iwwt-tourCategory-en-leh-ladakh-tour-packages-c02b58ea",
+    "esDocId": "iwwt-tourCategory-es-tours-leh-ladakh-278b71b9"
+  },
+  {
+    "key": "nature-and-beach-tour",
+    "template": "categoryArchive",
+    "enPath": "/packages/nature-and-beach-tour",
+    "esPath": "/es/circuitos/tours-naturaleza-y-playa-india",
+    "enDocId": "iwwt-tourCategory-en-nature-and-beach-tour-cf37bb8c",
+    "esDocId": "iwwt-tourCategory-es-tours-naturaleza-y-playa-india-2fe8c4de"
+  },
+  {
+    "key": "same-day-tours",
+    "template": "categoryArchive",
+    "enPath": "/packages/same-day-tours",
+    "esPath": "/es/circuitos/tours-de-un-dia",
+    "enDocId": "iwwt-tourCategory-en-same-day-tours-7b774b09",
+    "esDocId": "iwwt-tourCategory-es-tours-de-un-dia-7d3d8be9"
+  },
+  {
+    "key": "south-india-tours",
+    "template": "categoryArchive",
+    "enPath": "/packages/south-india-tours",
+    "esPath": "/es/circuitos/tours-sur-de-la-india",
+    "enDocId": "iwwt-tourCategory-en-south-india-tours-3cc0501b",
+    "esDocId": "iwwt-tourCategory-es-tours-sur-de-la-india-94751de0"
+  },
+  {
+    "key": "wildlife-india-tours",
+    "template": "categoryArchive",
+    "enPath": "/packages/wildlife-india-tours",
+    "esPath": "/es/circuitos/safaris-vida-salvaje-india",
+    "enDocId": "iwwt-tourCategory-en-wildlife-india-tours-6ff6d8b1",
+    "esDocId": "iwwt-tourCategory-es-safaris-vida-salvaje-india-3e2b19f3"
+  },
+  {
+    "key": "honeymoon-tour-packages",
+    "template": "categoryArchive",
+    "enPath": "/packages/honeymoon-tour-packages",
+    "esPath": "/es/circuitos/luna-de-miel-en-india",
+    "enDocId": "iwwt-tourCategory-en-honeymoon-tour-packages-c6c520b2",
+    "esDocId": "iwwt-tourCategory-es-luna-de-miel-en-india-0f5a6592"
+  },
+  {
+    "key": "indian-festival-tours",
+    "template": "categoryArchive",
+    "enPath": "/packages/indian-festival-tours",
+    "esPath": "/es/circuitos/tours-festivales-india",
+    "enDocId": "iwwt-tourCategory-en-indian-festival-tours-b3f66f21",
+    "esDocId": "iwwt-tourCategory-es-tours-festivales-india-913306d8"
+  },
+  {
+    "key": "best-selling-india-tour",
+    "template": "categoryArchive",
+    "enPath": "/packages/best-selling-india-tour",
+    "esPath": "/es/circuitos/tour-mas-vendidos-india",
+    "enDocId": "iwwt-tourCategory-en-best-selling-india-tour-0b673229",
+    "esDocId": "iwwt-tourCategory-es-tour-mas-vendidos-india-5a10d3ae"
+  },
+  {
+    "key": "north-india-tour-packages",
+    "template": "categoryArchive",
+    "enPath": "/packages/north-india-tour-packages",
+    "esPath": "/es/circuitos/tours-norte-de-india",
+    "enDocId": "iwwt-tourCategory-en-north-india-tour-packages-9100c743",
+    "esDocId": "iwwt-tourCategory-es-tours-norte-de-india-6dec95d3"
+  },
+  {
+    "key": "rajasthan-tours",
+    "template": "categoryArchive",
+    "enPath": "/packages/rajasthan-tours",
+    "esPath": "/es/circuitos/tours-rajastan",
+    "enDocId": "iwwt-tourCategory-en-rajasthan-tours-a14537b8",
+    "esDocId": "iwwt-tourCategory-es-tours-rajastan-5734db5d"
+  },
+  {
+    "key": "golden-triangle-tours",
+    "template": "categoryArchive",
+    "enPath": "/packages/golden-triangle-tours",
+    "esPath": "/es/circuitos/tours-triangulo-dorado",
+    "enDocId": "iwwt-tourCategory-en-golden-triangle-tours-2e29d6db",
+    "esDocId": "iwwt-tourCategory-es-tours-triangulo-dorado-53010a7c"
+  },
+  {
+    "key": "luxury-india-tours",
+    "template": "categoryArchive",
+    "enPath": "/packages/luxury-india-tours",
+    "esPath": "/es/circuitos/tours-de-lujo-india",
+    "enDocId": "iwwt-tourCategory-en-luxury-india-tours-c59b7ecf",
+    "esDocId": "iwwt-tourCategory-es-tours-de-lujo-india-f6b14b70"
+  },
+  {
+    "key": "golden-triangle-tour-with-udaipur",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-udaipur",
+    "esPath": "/es/circuito/triangulo-dorado-con-udaipur",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-udaipur-f7ac52cf",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-udaipur-a81c8363"
+  },
+  {
+    "key": "golden-triangle-with-amritsar-tour",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-with-amritsar-tour",
+    "esPath": "/es/circuito/triangulo-dorado-con-amritsar",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-with-amritsar-tour-9d18fb77",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-amritsar-73296ab2"
+  },
+  {
+    "key": "exotic-rajasthan-tour",
+    "template": "tourPackage",
+    "enPath": "/package/exotic-rajasthan-tour",
+    "esPath": "/es/circuito/tour-exotico-rajastan",
+    "enDocId": "iwwt-tourPackage-en-exotic-rajasthan-tour-1872b040",
+    "esDocId": "iwwt-tourPackage-es-tour-exotico-rajastan-dbcbb755"
+  },
+  {
+    "key": "golden-triangle-with-ranthambore-tigers",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-with-ranthambore-tigers",
+    "esPath": "/es/circuito/triangulo-dorado-con-tigres-de-ranthambore",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-with-ranthambore-tigers-58783a69",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-tigres-de-ranthambore-470eb48a"
+  },
+  {
+    "key": "luxury-heritage-rajasthan-tour",
+    "template": "tourPackage",
+    "enPath": "/package/luxury-heritage-rajasthan-tour",
+    "esPath": "/es/circuito/tour-rajastan-patrimonio-de-lujo",
+    "enDocId": "iwwt-tourPackage-en-luxury-heritage-rajasthan-tour-f5e288af",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-patrimonio-de-lujo-e134ba4f"
+  },
+  {
+    "key": "leh-ladakh-tour-packages",
+    "template": "tourPackage",
+    "enPath": "/package/leh-ladakh-tour-packages",
+    "esPath": "/es/circuito/viaje-leh-ladakh",
+    "enDocId": "iwwt-tourPackage-en-leh-ladakh-tour-packages-914bf4f0",
+    "esDocId": "iwwt-tourPackage-es-viaje-leh-ladakh-c1e6f22e"
+  },
+  {
+    "key": "rural-rajasthan-tour-package",
+    "template": "tourPackage",
+    "enPath": "/package/rural-rajasthan-tour-package",
+    "esPath": "/es/circuito/tour-rajastan-rural",
+    "enDocId": "iwwt-tourPackage-en-rural-rajasthan-tour-package-2eed577e",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-rural-9f37537a"
+  },
+  {
+    "key": "kashmir-and-ladakh-tour",
+    "template": "tourPackage",
+    "enPath": "/package/kashmir-and-ladakh-tour",
+    "esPath": "/es/circuito/gran-tour-cachemira-y-ladakh",
+    "enDocId": "iwwt-tourPackage-en-kashmir-and-ladakh-tour-f4875e83",
+    "esDocId": "iwwt-tourPackage-es-gran-tour-cachemira-y-ladakh-42a9da59"
+  },
+  {
+    "key": "classic-rajasthan-tour",
+    "template": "tourPackage",
+    "enPath": "/package/classic-rajasthan-tour",
+    "esPath": "/es/circuito/tour-clasico-rajastan",
+    "enDocId": "iwwt-tourPackage-en-classic-rajasthan-tour-0edba004",
+    "esDocId": "iwwt-tourPackage-es-tour-clasico-rajastan-a602bd34"
+  },
+  {
+    "key": "indian-himalaya-tour-package",
+    "template": "tourPackage",
+    "enPath": "/package/indian-himalaya-tour-package",
+    "esPath": "/es/circuito/tour-himalaya-indio",
+    "enDocId": "iwwt-tourPackage-en-indian-himalaya-tour-package-1822ec99",
+    "esDocId": "iwwt-tourPackage-es-tour-himalaya-indio-1494c4d6"
+  },
+  {
+    "key": "exotic-south-india-tour",
+    "template": "tourPackage",
+    "enPath": "/package/exotic-south-india-tour",
+    "esPath": "/es/circuito/tour-exotico-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-exotic-south-india-tour-f40c4a8e",
+    "esDocId": "iwwt-tourPackage-es-tour-exotico-sur-de-india-091a26cf"
+  },
+  {
+    "key": "same-day-delhi-sightseeing",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-delhi-sightseeing",
+    "esPath": "/es/circuito/tour-de-un-dia-por-delhi",
+    "enDocId": "iwwt-tourPackage-en-same-day-delhi-sightseeing-5b08cb26",
+    "esDocId": "iwwt-tourPackage-es-tour-de-un-dia-por-delhi-be8b2649"
+  },
+  {
+    "key": "same-day-delhi-to-agra-tour",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-delhi-to-agra-tour",
+    "esPath": "/es/circuito/excursion-de-un-dia-delhi-agra",
+    "enDocId": "iwwt-tourPackage-en-same-day-delhi-to-agra-tour-14793184",
+    "esDocId": "iwwt-tourPackage-es-excursion-de-un-dia-delhi-agra-1fb3350b"
+  },
+  {
+    "key": "jewels-of-south-india-tour",
+    "template": "tourPackage",
+    "enPath": "/package/jewels-of-south-india-tour",
+    "esPath": "/es/circuito/joyas-del-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-jewels-of-south-india-tour-3b63c265",
+    "esDocId": "iwwt-tourPackage-es-joyas-del-sur-de-india-99895de2"
+  },
+  {
+    "key": "premium-kerala-tour-package",
+    "template": "tourPackage",
+    "enPath": "/package/premium-kerala-tour-package",
+    "esPath": "/es/circuito/tour-kerala-premium",
+    "enDocId": "iwwt-tourPackage-en-premium-kerala-tour-package-6525421b",
+    "esDocId": "iwwt-tourPackage-es-tour-kerala-premium-ffc4cdf3"
+  },
+  {
+    "key": "south-india-luxury-tour-packages",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-luxury-tour-packages",
+    "esPath": "/es/circuito/tour-de-lujo-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-south-india-luxury-tour-packages-df4a9f10",
+    "esDocId": "iwwt-tourPackage-es-tour-de-lujo-sur-de-india-5a16daa7"
+  },
+  {
+    "key": "golden-triangle-india-tour",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-india-tour",
+    "esPath": "/es/circuito/tour-triangulo-dorado-delhi-agra-jaipur",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-india-tour-d029f05c",
+    "esDocId": "iwwt-tourPackage-es-tour-triangulo-dorado-delhi-agra-jaipur-5e6fd980"
+  },
+  {
+    "key": "golden-triangle-tour-with-diwali",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-diwali",
+    "esPath": "/es/circuito/triangulo-dorado-con-festival-diwali",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-diwali-d28aa55b",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-festival-diwali-c1605c40"
+  },
+  {
+    "key": "golden-triangle-tour-with-goa-and-mumbai",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-goa-and-mumbai",
+    "esPath": "/es/circuito/triangulo-dorado-con-goa-y-mumbai",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-goa-and-mumbai-e8879f43",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-goa-y-mumbai-31a8c6da"
+  },
+  {
+    "key": "golden-triangle-tour-with-holi-festival",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-holi-festival",
+    "esPath": "/es/circuito/triangulo-dorado-con-festival-holi",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-holi-festival-f7628795",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-festival-holi-28481d06"
+  },
+  {
+    "key": "golden-triangle-tour-with-jodhpur",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-jodhpur",
+    "esPath": "/es/circuito/triangulo-dorado-con-jodhpur",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-jodhpur-403ba645",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-jodhpur-e222ee10"
+  },
+  {
+    "key": "3-days-golden-triangle-tour",
+    "template": "tourPackage",
+    "enPath": "/package/3-days-golden-triangle-tour",
+    "esPath": "/es/circuito/triangulo-dorado-3-dias",
+    "enDocId": "iwwt-tourPackage-en-3-days-golden-triangle-tour-abc02f46",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-3-dias-a528e98a"
+  },
+  {
+    "key": "4-days-golden-triangle-tour",
+    "template": "tourPackage",
+    "enPath": "/package/4-days-golden-triangle-tour",
+    "esPath": "/es/circuito/triangulo-dorado-4-dias",
+    "enDocId": "iwwt-tourPackage-en-4-days-golden-triangle-tour-7bd3b39c",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-4-dias-526aaa6c"
+  },
+  {
+    "key": "5-days-golden-triangle-tour",
+    "template": "tourPackage",
+    "enPath": "/package/5-days-golden-triangle-tour",
+    "esPath": "/es/circuito/triangulo-dorado-5-dias",
+    "enDocId": "iwwt-tourPackage-en-5-days-golden-triangle-tour-1b8cdfcd",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-5-dias-cd7932e3"
+  },
+  {
+    "key": "6-days-golden-triangle-tour",
+    "template": "tourPackage",
+    "enPath": "/package/6-days-golden-triangle-tour",
+    "esPath": "/es/circuito/triangulo-dorado-6-dias",
+    "enDocId": "iwwt-tourPackage-en-6-days-golden-triangle-tour-5d5990a9",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-6-dias-f2e769b2"
+  },
+  {
+    "key": "golden-triangle-tour-with-oberoi-hotels-6-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-oberoi-hotels-6-days",
+    "esPath": "/es/circuito/triangulo-dorado-hoteles-oberoi-6-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-oberoi-hotels-6-days-aae8c10b",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-hoteles-oberoi-6-dias-f20573ed"
+  },
+  {
+    "key": "golden-triangle-tour-with-taj-leela-hotels-7-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-taj-leela-hotels-7-days",
+    "esPath": "/es/circuito/triangulo-dorado-hoteles-taj-y-leela-7-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-taj-leela-hotels-7-days-dd639b68",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-hoteles-taj-y-leela-7-dias-f3f15328"
+  },
+  {
+    "key": "golden-triangle-tour-with-top-heritage-hotels-7-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-top-heritage-hotels-7-days",
+    "esPath": "/es/circuito/triangulo-dorado-hoteles-historicos-7-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-top-heritage-hotels-7-days-c372822f",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-hoteles-historicos-7-dias-45a9722c"
+  },
+  {
+    "key": "golden-triangle-tour-with-ayodhya-8-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-ayodhya-8-days",
+    "esPath": "/es/circuito/triangulo-dorado-con-ayodhya-8-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-ayodhya-8-days-79879df3",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-ayodhya-8-dias-e45793d2"
+  },
+  {
+    "key": "golden-triangle-tour-with-udaipur-jaisalmer-10-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-udaipur-jaisalmer-10-days",
+    "esPath": "/es/circuito/triangulo-dorado-con-udaipur-y-jaisalmer-10-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-udaipur-jaisalmer-10-days-0bbb782c",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-udaipur-y-jaisalmer-10-dias-4af892e4"
+  },
+  {
+    "key": "golden-triangle-tour-with-nepal-kathmandu-9-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-nepal-kathmandu-9-days",
+    "esPath": "/es/circuito/triangulo-dorado-con-nepal-katmandu-9-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-nepal-kathmandu-9-days-dc9188cf",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-nepal-katmandu-9-dias-b0829407"
+  },
+  {
+    "key": "golden-triangle-tour-for-senior-citizens-7-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-for-senior-citizens-7-days",
+    "esPath": "/es/circuito/triangulo-dorado-para-mayores-7-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-for-senior-citizens-7-days-4002519b",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-para-mayores-7-dias-63c62987"
+  },
+  {
+    "key": "golden-triangle-tour-for-solo-women-travellers-6-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-for-solo-women-travellers-6-days",
+    "esPath": "/es/circuito/triangulo-dorado-mujeres-que-viajan-solas-6-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-for-solo-women-travellers-6-day-b118cdaf",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-mujeres-que-viajan-solas-6-dias-a3e134ff"
+  },
+  {
+    "key": "golden-triangle-tour-for-lgbt-community-7-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-for-lgbt-community-7-days",
+    "esPath": "/es/circuito/triangulo-dorado-lgbt-7-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-for-lgbt-community-7-days-9631189c",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-lgbt-7-dias-bc6f0389"
+  },
+  {
+    "key": "golden-triangle-tour-for-gay-travellers-6-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-for-gay-travellers-6-days",
+    "esPath": "/es/circuito/triangulo-dorado-viajeros-gay-6-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-for-gay-travellers-6-days-b83b0557",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-viajeros-gay-6-dias-68e5a483"
+  },
+  {
+    "key": "golden-triangle-honeymoon-tour-with-udaipur-8-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-honeymoon-tour-with-udaipur-8-days",
+    "esPath": "/es/circuito/luna-de-miel-triangulo-dorado-con-udaipur-8-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-honeymoon-tour-with-udaipur-8-days-8f954b10",
+    "esDocId": "iwwt-tourPackage-es-luna-de-miel-triangulo-dorado-con-udaipur-8-dias-bfa36530"
+  },
+  {
+    "key": "golden-triangle-first-time-india-visitor-tour-7-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-first-time-india-visitor-tour-7-days",
+    "esPath": "/es/circuito/triangulo-dorado-primer-viaje-a-india-7-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-first-time-india-visitor-tour-7-days-ce733965",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-primer-viaje-a-india-7-dias-133dd786"
+  },
+  {
+    "key": "golden-triangle-tour-with-kerala-10-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-kerala-10-days",
+    "esPath": "/es/circuito/triangulo-dorado-con-kerala-10-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-kerala-10-days-1b96a4d7",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-kerala-10-dias-b8ad4d77"
+  },
+  {
+    "key": "golden-triangle-photography-tour-8-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-photography-tour-8-days",
+    "esPath": "/es/circuito/tour-fotografico-triangulo-dorado-8-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-photography-tour-8-days-be4b1e9e",
+    "esDocId": "iwwt-tourPackage-es-tour-fotografico-triangulo-dorado-8-dias-0779c261"
+  },
+  {
+    "key": "golden-triangle-tour-with-private-driver-india-9-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-private-driver-india-9-days",
+    "esPath": "/es/circuito/triangulo-dorado-con-chofer-privado-9-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-private-driver-india-9-day-7e5c0342",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-chofer-privado-9-dias-9d51808d"
+  },
+  {
+    "key": "golden-triangle-tour-with-leh-ladakh-10-days",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-leh-ladakh-10-days",
+    "esPath": "/es/circuito/triangulo-dorado-con-leh-ladakh-10-dias",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-leh-ladakh-10-days-c10c538f",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-leh-ladakh-10-dias-4306d389"
+  },
+  {
+    "key": "same-day-jaipur-sightseeing",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-jaipur-sightseeing",
+    "esPath": "/es/circuito/tour-de-un-dia-por-jaipur",
+    "enDocId": "iwwt-tourPackage-en-same-day-jaipur-sightseeing-417964b7",
+    "esDocId": "iwwt-tourPackage-es-tour-de-un-dia-por-jaipur-bbcf542e"
+  },
+  {
+    "key": "same-day-jaipur-to-agra-tour",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-jaipur-to-agra-tour",
+    "esPath": "/es/circuito/excursion-de-un-dia-jaipur-agra",
+    "enDocId": "iwwt-tourPackage-en-same-day-jaipur-to-agra-tour-107299e2",
+    "esDocId": "iwwt-tourPackage-es-excursion-de-un-dia-jaipur-agra-e419a4a6"
+  },
+  {
+    "key": "same-day-jaipur-ranthambore-tour",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-jaipur-ranthambore-tour",
+    "esPath": "/es/circuito/excursion-de-un-dia-jaipur-ranthambore",
+    "enDocId": "iwwt-tourPackage-en-same-day-jaipur-ranthambore-tour-477c868a",
+    "esDocId": "iwwt-tourPackage-es-excursion-de-un-dia-jaipur-ranthambore-df976580"
+  },
+  {
+    "key": "royal-rajasthan-private-tour",
+    "template": "tourPackage",
+    "enPath": "/package/royal-rajasthan-private-tour",
+    "esPath": "/es/circuito/tour-privado-rajastan-real",
+    "enDocId": "iwwt-tourPackage-en-royal-rajasthan-private-tour-d5856236",
+    "esDocId": "iwwt-tourPackage-es-tour-privado-rajastan-real-21aa29a5"
+  },
+  {
+    "key": "india-golden-triangle-and-udaipur-tour",
+    "template": "tourPackage",
+    "enPath": "/package/india-golden-triangle-and-udaipur-tour",
+    "esPath": "/es/circuito/triangulo-dorado-y-udaipur-de-lujo",
+    "enDocId": "iwwt-tourPackage-en-india-golden-triangle-and-udaipur-tour-b9d2cdc3",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-y-udaipur-de-lujo-dba298a7"
+  },
+  {
+    "key": "rajasthan-luxury-heritage-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-luxury-heritage-tour",
+    "esPath": "/es/circuito/rajastan-de-lujo-tour-privado",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-luxury-heritage-tour-7737a3d8",
+    "esDocId": "iwwt-tourPackage-es-rajastan-de-lujo-tour-privado-242f3223"
+  },
+  {
+    "key": "jewels-of-rajasthan-luxury-tour",
+    "template": "tourPackage",
+    "enPath": "/package/jewels-of-rajasthan-luxury-tour",
+    "esPath": "/es/circuito/joyas-de-rajastan-tour-de-lujo",
+    "enDocId": "iwwt-tourPackage-en-jewels-of-rajasthan-luxury-tour-7418efde",
+    "esDocId": "iwwt-tourPackage-es-joyas-de-rajastan-tour-de-lujo-a1ee8795"
+  },
+  {
+    "key": "golden-triangle-tour-with-khajuraho-and-varanasi",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-khajuraho-and-varanasi",
+    "esPath": "/es/circuito/triangulo-dorado-con-khajuraho-y-varanasi",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-khajuraho-and-varanasi-766b720b",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-khajuraho-y-varanasi-6ab4f7b6"
+  },
+  {
+    "key": "golden-triangle-tour-with-pushkar",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-pushkar",
+    "esPath": "/es/circuito/triangulo-dorado-con-pushkar",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-pushkar-99ba2f08",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-pushkar-e5624e18"
+  },
+  {
+    "key": "south-lndia-luxury-private-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-lndia-luxury-private-tour",
+    "esPath": "/es/circuito/tour-privado-de-lujo-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-south-lndia-luxury-private-tour-b2319c39",
+    "esDocId": "iwwt-tourPackage-es-tour-privado-de-lujo-sur-de-india-6e809138"
+  },
+  {
+    "key": "golden-triangle-tour-with-south-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-south-india",
+    "esPath": "/es/circuito/triangulo-dorado-con-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-south-india-89b30c40",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-sur-de-india-952d28e9"
+  },
+  {
+    "key": "golden-triangle-with-mandawa",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-with-mandawa",
+    "esPath": "/es/circuito/triangulo-dorado-con-mandawa",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-with-mandawa-cd5d002c",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-mandawa-19e47db0"
+  },
+  {
+    "key": "golden-triangle-with-shimla-manali",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-with-shimla-manali",
+    "esPath": "/es/circuito/triangulo-dorado-con-shimla-y-manali",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-with-shimla-manali-19debd2e",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-shimla-y-manali-834bc8fa"
+  },
+  {
+    "key": "golden-triangle-with-varanasi",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-with-varanasi",
+    "esPath": "/es/circuito/triangulo-dorado-con-varanasi",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-with-varanasi-4a1de8ed",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-varanasi-ed1c0832"
+  },
+  {
+    "key": "beautiful-kashmir-tour",
+    "template": "tourPackage",
+    "enPath": "/package/beautiful-kashmir-tour",
+    "esPath": "/es/circuito/tour-cachemira",
+    "enDocId": "iwwt-tourPackage-en-beautiful-kashmir-tour-95ae496c",
+    "esDocId": "iwwt-tourPackage-es-tour-cachemira-149e58ed"
+  },
+  {
+    "key": "luxury-jewels-of-rajasthan",
+    "template": "tourPackage",
+    "enPath": "/package/luxury-jewels-of-rajasthan",
+    "esPath": "/es/circuito/joyas-de-rajastan-de-lujo",
+    "enDocId": "iwwt-tourPackage-en-luxury-jewels-of-rajasthan-656f5b31",
+    "esDocId": "iwwt-tourPackage-es-joyas-de-rajastan-de-lujo-1af11b43"
+  },
+  {
+    "key": "north-south-india-luxury-tour",
+    "template": "tourPackage",
+    "enPath": "/package/north-south-india-luxury-tour",
+    "esPath": "/es/circuito/tour-de-lujo-norte-y-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-north-south-india-luxury-tour-b31e8e38",
+    "esDocId": "iwwt-tourPackage-es-tour-de-lujo-norte-y-sur-de-india-13fc9a05"
+  },
+  {
+    "key": "essence-of-rajasthan-tour",
+    "template": "tourPackage",
+    "enPath": "/package/essence-of-rajasthan-tour",
+    "esPath": "/es/circuito/esencia-de-rajastan",
+    "enDocId": "iwwt-tourPackage-en-essence-of-rajasthan-tour-96444dac",
+    "esDocId": "iwwt-tourPackage-es-esencia-de-rajastan-70614c7a"
+  },
+  {
+    "key": "essence-of-rajasthan-with-varanasi",
+    "template": "tourPackage",
+    "enPath": "/package/essence-of-rajasthan-with-varanasi",
+    "esPath": "/es/circuito/esencia-de-rajastan-con-varanasi",
+    "enDocId": "iwwt-tourPackage-en-essence-of-rajasthan-with-varanasi-3577e6f0",
+    "esDocId": "iwwt-tourPackage-es-esencia-de-rajastan-con-varanasi-c4368880"
+  },
+  {
+    "key": "great-royal-india-tour-with-south",
+    "template": "tourPackage",
+    "enPath": "/package/great-royal-india-tour-with-south",
+    "esPath": "/es/circuito/gran-tour-india-real-con-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-great-royal-india-tour-with-south-03b382c4",
+    "esDocId": "iwwt-tourPackage-es-gran-tour-india-real-con-sur-de-india-0c4ef3ae"
+  },
+  {
+    "key": "heritage-rajasthan",
+    "template": "tourPackage",
+    "enPath": "/package/heritage-rajasthan",
+    "esPath": "/es/circuito/rajastan-historico",
+    "enDocId": "iwwt-tourPackage-en-heritage-rajasthan-8a163906",
+    "esDocId": "iwwt-tourPackage-es-rajastan-historico-28ad1926"
+  },
+  {
+    "key": "luxury-rajasthan-tour-with-south-india",
+    "template": "tourPackage",
+    "enPath": "/package/luxury-rajasthan-tour-with-south-india",
+    "esPath": "/es/circuito/tour-de-lujo-rajastan-y-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-luxury-rajasthan-tour-with-south-india-c4258fd5",
+    "esDocId": "iwwt-tourPackage-es-tour-de-lujo-rajastan-y-sur-de-india-ca2db012"
+  },
+  {
+    "key": "north-india-spiritual-ganges-tour",
+    "template": "tourPackage",
+    "enPath": "/package/north-india-spiritual-ganges-tour",
+    "esPath": "/es/circuito/norte-de-india-espiritual-y-ganges",
+    "enDocId": "iwwt-tourPackage-en-north-india-spiritual-ganges-tour-b0148dbf",
+    "esDocId": "iwwt-tourPackage-es-norte-de-india-espiritual-y-ganges-70b79b78"
+  },
+  {
+    "key": "best-of-ladakh-adventure-tour",
+    "template": "tourPackage",
+    "enPath": "/package/best-of-ladakh-adventure-tour",
+    "esPath": "/es/circuito/ladakh-aventura",
+    "enDocId": "iwwt-tourPackage-en-best-of-ladakh-adventure-tour-1587fe92",
+    "esDocId": "iwwt-tourPackage-es-ladakh-aventura-885c092c"
+  },
+  {
+    "key": "north-india-himalayan-monasteries-tour",
+    "template": "tourPackage",
+    "enPath": "/package/north-india-himalayan-monasteries-tour",
+    "esPath": "/es/circuito/monasterios-del-himalaya",
+    "enDocId": "iwwt-tourPackage-en-north-india-himalayan-monasteries-tour-e1bafc24",
+    "esDocId": "iwwt-tourPackage-es-monasterios-del-himalaya-bb3fe365"
+  },
+  {
+    "key": "mystical-north-india-himalaya-tour",
+    "template": "tourPackage",
+    "enPath": "/package/mystical-north-india-himalaya-tour",
+    "esPath": "/es/circuito/norte-de-india-mistico-e-himalaya",
+    "enDocId": "iwwt-tourPackage-en-mystical-north-india-himalaya-tour-4325c4ec",
+    "esDocId": "iwwt-tourPackage-es-norte-de-india-mistico-e-himalaya-4f2fb72c"
+  },
+  {
+    "key": "spiritual-ganges-himalayan-foothills-tour",
+    "template": "tourPackage",
+    "enPath": "/package/spiritual-ganges-himalayan-foothills-tour",
+    "esPath": "/es/circuito/ganges-espiritual-y-faldas-del-himalaya",
+    "enDocId": "iwwt-tourPackage-en-spiritual-ganges-himalayan-foothills-tour-9808793a",
+    "esDocId": "iwwt-tourPackage-es-ganges-espiritual-y-faldas-del-himalaya-bd41e6af"
+  },
+  {
+    "key": "india-sacred-cities-ancient-wonder-tour",
+    "template": "tourPackage",
+    "enPath": "/package/india-sacred-cities-ancient-wonder-tour",
+    "esPath": "/es/circuito/ciudades-sagradas-de-india",
+    "enDocId": "iwwt-tourPackage-en-india-sacred-cities-ancient-wonder-tour-2c8cb8ae",
+    "esDocId": "iwwt-tourPackage-es-ciudades-sagradas-de-india-ce164d0d"
+  },
+  {
+    "key": "himalayan-nature-lakes-meadows-tour",
+    "template": "tourPackage",
+    "enPath": "/package/himalayan-nature-lakes-meadows-tour",
+    "esPath": "/es/circuito/himalaya-lagos-y-praderas",
+    "enDocId": "iwwt-tourPackage-en-himalayan-nature-lakes-meadows-tour-a173c97b",
+    "esDocId": "iwwt-tourPackage-es-himalaya-lagos-y-praderas-6d5bd668"
+  },
+  {
+    "key": "south-india-heritage-temple-trail",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-heritage-temple-trail",
+    "esPath": "/es/circuito/ruta-de-templos-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-south-india-heritage-temple-trail-7f000e4e",
+    "esDocId": "iwwt-tourPackage-es-ruta-de-templos-sur-de-india-c99a00b5"
+  },
+  {
+    "key": "kerala-hills-backwaters-escape",
+    "template": "tourPackage",
+    "enPath": "/package/kerala-hills-backwaters-escape",
+    "esPath": "/es/circuito/kerala-montanas-y-backwaters",
+    "enDocId": "iwwt-tourPackage-en-kerala-hills-backwaters-escape-025fcc5b",
+    "esDocId": "iwwt-tourPackage-es-kerala-montanas-y-backwaters-f37ce5e8"
+  },
+  {
+    "key": "kerala-ayurveda-wellness-retreat",
+    "template": "tourPackage",
+    "enPath": "/package/kerala-ayurveda-wellness-retreat",
+    "esPath": "/es/circuito/retiro-ayurveda-kerala",
+    "enDocId": "iwwt-tourPackage-en-kerala-ayurveda-wellness-retreat-44c35fb5",
+    "esDocId": "iwwt-tourPackage-es-retiro-ayurveda-kerala-6d2444b5"
+  },
+  {
+    "key": "south-india-coffee-plantation-experience",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-coffee-plantation-experience",
+    "esPath": "/es/circuito/plantaciones-de-cafe-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-south-india-coffee-plantation-experience-04acf618",
+    "esDocId": "iwwt-tourPackage-es-plantaciones-de-cafe-sur-de-india-76645b77"
+  },
+  {
+    "key": "tamil-nadu-temple-spiritual-circuit",
+    "template": "tourPackage",
+    "enPath": "/package/tamil-nadu-temple-spiritual-circuit",
+    "esPath": "/es/circuito/tamil-nadu-templos-y-espiritualidad",
+    "enDocId": "iwwt-tourPackage-en-tamil-nadu-temple-spiritual-circuit-f565d53f",
+    "esDocId": "iwwt-tourPackage-es-tamil-nadu-templos-y-espiritualidad-69bcf10c"
+  },
+  {
+    "key": "scenic-kerala-karnataka-nature-tour",
+    "template": "tourPackage",
+    "enPath": "/package/scenic-kerala-karnataka-nature-tour",
+    "esPath": "/es/circuito/kerala-y-karnataka-naturaleza",
+    "enDocId": "iwwt-tourPackage-en-scenic-kerala-karnataka-nature-tour-188818de",
+    "esDocId": "iwwt-tourPackage-es-kerala-y-karnataka-naturaleza-1d546b44"
+  },
+  {
+    "key": "south-india-unesco-world-heritage-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-unesco-world-heritage-tour",
+    "esPath": "/es/circuito/sur-de-india-patrimonio-unesco",
+    "enDocId": "iwwt-tourPackage-en-south-india-unesco-world-heritage-tour-22e459eb",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-patrimonio-unesco-b8ae090a"
+  },
+  {
+    "key": "same-day-taj-mahal-sunrise-tour-from-delhi",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-taj-mahal-sunrise-tour-from-delhi",
+    "esPath": "/es/circuito/taj-mahal-al-amanecer-desde-delhi",
+    "enDocId": "iwwt-tourPackage-en-same-day-taj-mahal-sunrise-tour-from-delhi-e66c0d33",
+    "esDocId": "iwwt-tourPackage-es-taj-mahal-al-amanecer-desde-delhi-029cfd67"
+  },
+  {
+    "key": "same-day-agra-tour-by-car-from-delhi",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-agra-tour-by-car-from-delhi",
+    "esPath": "/es/circuito/excursion-a-agra-en-coche-desde-delhi",
+    "enDocId": "iwwt-tourPackage-en-same-day-agra-tour-by-car-from-delhi-599190eb",
+    "esDocId": "iwwt-tourPackage-es-excursion-a-agra-en-coche-desde-delhi-d6b989f2"
+  },
+  {
+    "key": "2-days-jaipur-sightseeing-tour",
+    "template": "tourPackage",
+    "enPath": "/package/2-days-jaipur-sightseeing-tour",
+    "esPath": "/es/circuito/jaipur-en-2-dias",
+    "enDocId": "iwwt-tourPackage-en-2-days-jaipur-sightseeing-tour-7ee36740",
+    "esDocId": "iwwt-tourPackage-es-jaipur-en-2-dias-12430afe"
+  },
+  {
+    "key": "south-india-complete-cultural-odyssey",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-complete-cultural-odyssey",
+    "esPath": "/es/circuito/sur-de-india-odisea-cultural",
+    "enDocId": "iwwt-tourPackage-en-south-india-complete-cultural-odyssey-02dcb78d",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-odisea-cultural-54cb7b69"
+  },
+  {
+    "key": "same-day-taj-mahal-lgbt-tour-from-delhi",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-taj-mahal-lgbt-tour-from-delhi",
+    "esPath": "/es/circuito/taj-mahal-lgbt-friendly-desde-delhi",
+    "enDocId": "iwwt-tourPackage-en-same-day-taj-mahal-lgbt-tour-from-delhi-2c7464cc",
+    "esDocId": "iwwt-tourPackage-es-taj-mahal-lgbt-friendly-desde-delhi-968ac50c"
+  },
+  {
+    "key": "jaipur-village-and-cultural-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/jaipur-village-and-cultural-experience-tour",
+    "esPath": "/es/circuito/jaipur-aldea-y-experiencia-cultural",
+    "enDocId": "iwwt-tourPackage-en-jaipur-village-and-cultural-experience-tour-3053ed29",
+    "esDocId": "iwwt-tourPackage-es-jaipur-aldea-y-experiencia-cultural-90b70c2e"
+  },
+  {
+    "key": "jaipur-shopping-tour",
+    "template": "tourPackage",
+    "enPath": "/package/jaipur-shopping-tour",
+    "esPath": "/es/circuito/tour-de-compras-jaipur",
+    "enDocId": "iwwt-tourPackage-en-jaipur-shopping-tour-70200d8a",
+    "esDocId": "iwwt-tourPackage-es-tour-de-compras-jaipur-2faaef0d"
+  },
+  {
+    "key": "same-day-jaipur-to-pushkar-tour",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-jaipur-to-pushkar-tour",
+    "esPath": "/es/circuito/excursion-de-un-dia-jaipur-pushkar",
+    "enDocId": "iwwt-tourPackage-en-same-day-jaipur-to-pushkar-tour-da67703f",
+    "esDocId": "iwwt-tourPackage-es-excursion-de-un-dia-jaipur-pushkar-bd596da7"
+  },
+  {
+    "key": "delhi-shopping-tour",
+    "template": "tourPackage",
+    "enPath": "/package/delhi-shopping-tour",
+    "esPath": "/es/circuito/tour-de-compras-delhi",
+    "enDocId": "iwwt-tourPackage-en-delhi-shopping-tour-3fe87583",
+    "esDocId": "iwwt-tourPackage-es-tour-de-compras-delhi-a02dce3f"
+  },
+  {
+    "key": "same-day-abhaneri-stepwell-tour-from-jaipur",
+    "template": "tourPackage",
+    "enPath": "/package/same-day-abhaneri-stepwell-tour-from-jaipur",
+    "esPath": "/es/circuito/excursion-abhaneri-desde-jaipur",
+    "enDocId": "iwwt-tourPackage-en-same-day-abhaneri-stepwell-tour-from-jaipur-12f32b22",
+    "esDocId": "iwwt-tourPackage-es-excursion-abhaneri-desde-jaipur-fb419456"
+  },
+  {
+    "key": "best-of-south-india-coastline-tour",
+    "template": "tourPackage",
+    "enPath": "/package/best-of-south-india-coastline-tour",
+    "esPath": "/es/circuito/costa-del-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-best-of-south-india-coastline-tour-aa128d63",
+    "esDocId": "iwwt-tourPackage-es-costa-del-sur-de-india-0c1c7fe6"
+  },
+  {
+    "key": "udaipur-sightseeing-tour",
+    "template": "tourPackage",
+    "enPath": "/package/udaipur-sightseeing-tour",
+    "esPath": "/es/circuito/tour-de-un-dia-por-udaipur",
+    "enDocId": "iwwt-tourPackage-en-udaipur-sightseeing-tour-79637f89",
+    "esDocId": "iwwt-tourPackage-es-tour-de-un-dia-por-udaipur-83dc7a46"
+  },
+  {
+    "key": "karnataka-kerala-wildlife-safari-tour",
+    "template": "tourPackage",
+    "enPath": "/package/karnataka-kerala-wildlife-safari-tour",
+    "esPath": "/es/circuito/safari-karnataka-y-kerala",
+    "enDocId": "iwwt-tourPackage-en-karnataka-kerala-wildlife-safari-tour-ba9df262",
+    "esDocId": "iwwt-tourPackage-es-safari-karnataka-y-kerala-fcb888ff"
+  },
+  {
+    "key": "rajasthan-tour-with-five-star-hotels",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-tour-with-five-star-hotels",
+    "esPath": "/es/circuito/tour-rajastan-hoteles-5-estrellas",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-tour-with-five-star-hotels-3e0848c3",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-hoteles-5-estrellas-d40c2a01"
+  },
+  {
+    "key": "luxury-rajasthan-tour-with-oberoi-and-taj-hotels",
+    "template": "tourPackage",
+    "enPath": "/package/luxury-rajasthan-tour-with-oberoi-and-taj-hotels",
+    "esPath": "/es/circuito/tour-rajastan-hoteles-oberoi-y-taj",
+    "enDocId": "iwwt-tourPackage-en-luxury-rajasthan-tour-with-oberoi-and-taj-hotels-a1252f58",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-hoteles-oberoi-y-taj-e4225cc0"
+  },
+  {
+    "key": "rajasthan-heritage-tour-with-heritage-hotels",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-heritage-tour-with-heritage-hotels",
+    "esPath": "/es/circuito/tour-rajastan-palacios-y-hoteles-historicos",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-heritage-tour-with-heritage-hotels-2c585651",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-palacios-y-hoteles-historicos-197445d8"
+  },
+  {
+    "key": "offbeat-rajasthan-tour-with-rural-villages",
+    "template": "tourPackage",
+    "enPath": "/package/offbeat-rajasthan-tour-with-rural-villages",
+    "esPath": "/es/circuito/rajastan-autentico-aldeas-rurales",
+    "enDocId": "iwwt-tourPackage-en-offbeat-rajasthan-tour-with-rural-villages-bbd8acdc",
+    "esDocId": "iwwt-tourPackage-es-rajastan-autentico-aldeas-rurales-d6a919c4"
+  },
+  {
+    "key": "lgbt-friendly-rajasthan-tour",
+    "template": "tourPackage",
+    "enPath": "/package/lgbt-friendly-rajasthan-tour",
+    "esPath": "/es/circuito/tour-rajastan-lgbt-friendly",
+    "enDocId": "iwwt-tourPackage-en-lgbt-friendly-rajasthan-tour-8d22e612",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-lgbt-friendly-ac56f321"
+  },
+  {
+    "key": "luxury-rajasthan-desert-tour",
+    "template": "tourPackage",
+    "enPath": "/package/luxury-rajasthan-desert-tour",
+    "esPath": "/es/circuito/tour-de-lujo-desierto-de-rajastan",
+    "enDocId": "iwwt-tourPackage-en-luxury-rajasthan-desert-tour-30a5b599",
+    "esDocId": "iwwt-tourPackage-es-tour-de-lujo-desierto-de-rajastan-f43cd67f"
+  },
+  {
+    "key": "rajasthan-tour-with-luxury-hotels",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-tour-with-luxury-hotels",
+    "esPath": "/es/circuito/tour-rajastan-hoteles-boutique-de-lujo",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-tour-with-luxury-hotels-deb98e46",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-hoteles-boutique-de-lujo-8eaa6b19"
+  },
+  {
+    "key": "rajasthan-forts-palaces-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-forts-palaces-tour",
+    "esPath": "/es/circuito/fuertes-y-palacios-de-rajastan",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-forts-palaces-tour-0f5e7954",
+    "esDocId": "iwwt-tourPackage-es-fuertes-y-palacios-de-rajastan-5af4802c"
+  },
+  {
+    "key": "royal-rajasthan-tour-with-luxury-palace-stays",
+    "template": "tourPackage",
+    "enPath": "/package/royal-rajasthan-tour-with-luxury-palace-stays",
+    "esPath": "/es/circuito/rajastan-real-alojamiento-en-palacios",
+    "enDocId": "iwwt-tourPackage-en-royal-rajasthan-tour-with-luxury-palace-stays-696340e5",
+    "esDocId": "iwwt-tourPackage-es-rajastan-real-alojamiento-en-palacios-9a25add6"
+  },
+  {
+    "key": "rajasthan-photography-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-photography-tour",
+    "esPath": "/es/circuito/tour-fotografico-rajastan",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-photography-tour-f8432a67",
+    "esDocId": "iwwt-tourPackage-es-tour-fotografico-rajastan-db65fb44"
+  },
+  {
+    "key": "rajasthan-wildlife-heritage-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-wildlife-heritage-tour",
+    "esPath": "/es/circuito/rajastan-vida-salvaje-y-patrimonio",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-wildlife-heritage-tour-db4d13ad",
+    "esDocId": "iwwt-tourPackage-es-rajastan-vida-salvaje-y-patrimonio-7f5346a8"
+  },
+  {
+    "key": "rajasthan-tour-package-suryagarh-jaisalmer",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-tour-package-suryagarh-jaisalmer",
+    "esPath": "/es/circuito/tour-rajastan-con-suryagarh-jaisalmer",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-tour-package-suryagarh-jaisalmer-8dde507e",
+    "esDocId": "iwwt-tourPackage-es-tour-rajastan-con-suryagarh-jaisalmer-8303f3ef"
+  },
+  {
+    "key": "snow-leopard-safari-your-in-ladakh",
+    "template": "tourPackage",
+    "enPath": "/package/snow-leopard-safari-your-in-ladakh",
+    "esPath": "/es/circuito/safari-leopardo-de-las-nieves-ladakh",
+    "enDocId": "iwwt-tourPackage-en-snow-leopard-safari-your-in-ladakh-60c7b737",
+    "esDocId": "iwwt-tourPackage-es-safari-leopardo-de-las-nieves-ladakh-23f5a900"
+  },
+  {
+    "key": "golden-triangle-tour-with-andaman-islands",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-andaman-islands",
+    "esPath": "/es/circuito/triangulo-dorado-con-islas-andaman",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-andaman-islands-8b5d3297",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-islas-andaman-df04a368"
+  },
+  {
+    "key": "spiritual-india-tour",
+    "template": "tourPackage",
+    "enPath": "/package/spiritual-india-tour",
+    "esPath": "/es/circuito/india-espiritual-delhi-amritsar-varanasi-rishikesh",
+    "enDocId": "iwwt-tourPackage-en-spiritual-india-tour-0a3b3439",
+    "esDocId": "iwwt-tourPackage-es-india-espiritual-delhi-amritsar-varanasi-rishikesh-c45928b5"
+  },
+  {
+    "key": "india-northeast-tea-fields-rhinos-river-cruise",
+    "template": "tourPackage",
+    "enPath": "/package/india-northeast-tea-fields-rhinos-river-cruise",
+    "esPath": "/es/circuito/noreste-de-india-te-rinocerontes-y-crucero",
+    "enDocId": "iwwt-tourPackage-en-india-northeast-tea-fields-rhinos-river-cruise-2bec0ca4",
+    "esDocId": "iwwt-tourPackage-es-noreste-de-india-te-rinocerontes-y-crucero-1522d370"
+  },
+  {
+    "key": "exclusive-india-royal-palaces-wildlife",
+    "template": "tourPackage",
+    "enPath": "/package/exclusive-india-royal-palaces-wildlife",
+    "esPath": "/es/circuito/india-exclusiva-palacios-y-vida-salvaje",
+    "enDocId": "iwwt-tourPackage-en-exclusive-india-royal-palaces-wildlife-83214b8d",
+    "esDocId": "iwwt-tourPackage-es-india-exclusiva-palacios-y-vida-salvaje-e41630b2"
+  },
+  {
+    "key": "luxury-india-tour",
+    "template": "tourPackage",
+    "enPath": "/package/luxury-india-tour",
+    "esPath": "/es/circuito/tour-de-lujo-india-delhi-mumbai-ranthambore",
+    "enDocId": "iwwt-tourPackage-en-luxury-india-tour-36bdeb10",
+    "esDocId": "iwwt-tourPackage-es-tour-de-lujo-india-delhi-mumbai-ranthambore-1549f992"
+  },
+  {
+    "key": "luxury-himachal-retreat-private-experiences",
+    "template": "tourPackage",
+    "enPath": "/package/luxury-himachal-retreat-private-experiences",
+    "esPath": "/es/circuito/retiro-de-lujo-himachal-pradesh",
+    "enDocId": "iwwt-tourPackage-en-luxury-himachal-retreat-private-experiences-27145512",
+    "esDocId": "iwwt-tourPackage-es-retiro-de-lujo-himachal-pradesh-a894599c"
+  },
+  {
+    "key": "north-india-mountain-slow-travel-experience",
+    "template": "tourPackage",
+    "enPath": "/package/north-india-mountain-slow-travel-experience",
+    "esPath": "/es/circuito/norte-de-india-viaje-lento-montanas",
+    "enDocId": "iwwt-tourPackage-en-north-india-mountain-slow-travel-experience-8a95b55d",
+    "esDocId": "iwwt-tourPackage-es-norte-de-india-viaje-lento-montanas-edfe95c5"
+  },
+  {
+    "key": "rishikesh-yoga-and-meditation-retreat-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rishikesh-yoga-and-meditation-retreat-tour",
+    "esPath": "/es/circuito/retiro-de-yoga-y-meditacion-rishikesh",
+    "enDocId": "iwwt-tourPackage-en-rishikesh-yoga-and-meditation-retreat-tour-dcfa1e6d",
+    "esDocId": "iwwt-tourPackage-es-retiro-de-yoga-y-meditacion-rishikesh-d48a9691"
+  },
+  {
+    "key": "ganga-wellness-and-spiritual-healing-journey",
+    "template": "tourPackage",
+    "enPath": "/package/ganga-wellness-and-spiritual-healing-journey",
+    "esPath": "/es/circuito/ganges-bienestar-y-sanacion-espiritual",
+    "enDocId": "iwwt-tourPackage-en-ganga-wellness-and-spiritual-healing-journey-0d3cd31e",
+    "esDocId": "iwwt-tourPackage-es-ganges-bienestar-y-sanacion-espiritual-558781b1"
+  },
+  {
+    "key": "north-india-cultural-and-heritage-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/north-india-cultural-and-heritage-experience-tour",
+    "esPath": "/es/circuito/norte-de-india-cultura-y-patrimonio",
+    "enDocId": "iwwt-tourPackage-en-north-india-cultural-and-heritage-experience-tour-82df91f0",
+    "esDocId": "iwwt-tourPackage-es-norte-de-india-cultura-y-patrimonio-18615260"
+  },
+  {
+    "key": "india-first-time-visitor-complete-north-tour",
+    "template": "tourPackage",
+    "enPath": "/package/india-first-time-visitor-complete-north-tour",
+    "esPath": "/es/circuito/primer-viaje-a-india-norte-completo",
+    "enDocId": "iwwt-tourPackage-en-india-first-time-visitor-complete-north-tour-f6d551cc",
+    "esDocId": "iwwt-tourPackage-es-primer-viaje-a-india-norte-completo-8843bedc"
+  },
+  {
+    "key": "rajasthan-hidden-gems-and-offbeat-villages-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-hidden-gems-and-offbeat-villages-tour",
+    "esPath": "/es/circuito/rajastan-joyas-ocultas-y-aldeas",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-hidden-gems-and-offbeat-villages-tour-7061f1aa",
+    "esDocId": "iwwt-tourPackage-es-rajastan-joyas-ocultas-y-aldeas-9cd23c9b"
+  },
+  {
+    "key": "rajasthan-slow-travel-experience-heritage-stays",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-slow-travel-experience-heritage-stays",
+    "esPath": "/es/circuito/rajastan-viaje-lento-alojamientos-historicos",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-slow-travel-experience-heritage-stays-648dbbff",
+    "esDocId": "iwwt-tourPackage-es-rajastan-viaje-lento-alojamientos-historicos-9328a08b"
+  },
+  {
+    "key": "rajasthan-spiritual-and-temple-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-spiritual-and-temple-tour",
+    "esPath": "/es/circuito/rajastan-espiritual-templos-y-pushkar",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-spiritual-and-temple-tour-6aa10319",
+    "esDocId": "iwwt-tourPackage-es-rajastan-espiritual-templos-y-pushkar-f54064d4"
+  },
+  {
+    "key": "rajasthan-royal-palace-wedding-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-royal-palace-wedding-experience-tour",
+    "esPath": "/es/circuito/rajastan-boda-en-palacio-real",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-royal-palace-wedding-experience-tour-a9f46fcf",
+    "esDocId": "iwwt-tourPackage-es-rajastan-boda-en-palacio-real-e42ae16b"
+  },
+  {
+    "key": "rajasthan-big-fat-indian-wedding-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-big-fat-indian-wedding-experience-tour",
+    "esPath": "/es/circuito/rajastan-experiencia-gran-boda-india",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-big-fat-indian-wedding-experience-tour-8d147473",
+    "esDocId": "iwwt-tourPackage-es-rajastan-experiencia-gran-boda-india-dd331984"
+  },
+  {
+    "key": "rajasthan-private-celebration-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-private-celebration-tour",
+    "esPath": "/es/circuito/rajastan-celebracion-privada",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-private-celebration-tour-e0480b7d",
+    "esDocId": "iwwt-tourPackage-es-rajastan-celebracion-privada-2782f3e7"
+  },
+  {
+    "key": "rajasthan-vip-event-and-celebration-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-vip-event-and-celebration-tour",
+    "esPath": "/es/circuito/rajastan-eventos-vip",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-vip-event-and-celebration-tour-65ad892e",
+    "esDocId": "iwwt-tourPackage-es-rajastan-eventos-vip-77de3aa2"
+  },
+  {
+    "key": "rajasthan-personal-concierge-travel",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-personal-concierge-travel",
+    "esPath": "/es/circuito/rajastan-concierge-y-mayordomo-24-7",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-personal-concierge-travel-9c183c32",
+    "esDocId": "iwwt-tourPackage-es-rajastan-concierge-y-mayordomo-24-7-5377a64e"
+  },
+  {
+    "key": "rajasthan-artisan-living-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-artisan-living-experience-tour",
+    "esPath": "/es/circuito/rajastan-convivir-con-artesanos",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-artisan-living-experience-tour-7180cc09",
+    "esDocId": "iwwt-tourPackage-es-rajastan-convivir-con-artesanos-d7453f36"
+  },
+  {
+    "key": "rajasthan-film-location-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/rajasthan-film-location-experience-tour",
+    "esPath": "/es/circuito/rajastan-lugares-de-rodaje",
+    "enDocId": "iwwt-tourPackage-en-rajasthan-film-location-experience-tour-419afb3a",
+    "esDocId": "iwwt-tourPackage-es-rajastan-lugares-de-rodaje-2f9e915c"
+  },
+  {
+    "key": "golden-triangle-spiritual-india-tour",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-spiritual-india-tour",
+    "esPath": "/es/circuito/triangulo-dorado-india-espiritual",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-spiritual-india-tour-e3c951c5",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-india-espiritual-2b1fc9bd"
+  },
+  {
+    "key": "golden-triangle-yoga-and-wellness-retreat-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-yoga-and-wellness-retreat-india",
+    "esPath": "/es/circuito/triangulo-dorado-retiro-yoga-y-bienestar",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-yoga-and-wellness-retreat-india-733439e3",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-retiro-yoga-y-bienestar-80dae193"
+  },
+  {
+    "key": "golden-triangle-luxury-spa-and-wellness-tour",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-luxury-spa-and-wellness-tour",
+    "esPath": "/es/circuito/triangulo-dorado-spa-y-bienestar-de-lujo",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-luxury-spa-and-wellness-tour-9df7d821",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-spa-y-bienestar-de-lujo-69a1678c"
+  },
+  {
+    "key": "golden-triangle-with-cultural-village-experience",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-with-cultural-village-experience",
+    "esPath": "/es/circuito/triangulo-dorado-con-experiencia-en-aldea",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-with-cultural-village-experience-8d07590c",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-experiencia-en-aldea-1cb6ec1f"
+  },
+  {
+    "key": "golden-triangle-art-and-craft-tour",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-art-and-craft-tour",
+    "esPath": "/es/circuito/triangulo-dorado-arte-y-artesania",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-art-and-craft-tour-88eeba07",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-arte-y-artesania-9da532b1"
+  },
+  {
+    "key": "golden-triangle-culinary-tour-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-culinary-tour-india",
+    "esPath": "/es/circuito/triangulo-dorado-tour-gastronomico",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-culinary-tour-india-2159e40e",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-tour-gastronomico-41d563da"
+  },
+  {
+    "key": "golden-triangle-slow-travel-experience-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-slow-travel-experience-india",
+    "esPath": "/es/circuito/triangulo-dorado-viaje-lento",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-slow-travel-experience-india-8df012cd",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-viaje-lento-3eeedbb1"
+  },
+  {
+    "key": "golden-triangle-sunrise-taj-mahal-tour",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-sunrise-taj-mahal-tour",
+    "esPath": "/es/circuito/triangulo-dorado-taj-mahal-al-amanecer",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-sunrise-taj-mahal-tour-0ed25bf7",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-taj-mahal-al-amanecer-576ab100"
+  },
+  {
+    "key": "golden-triangle-photography-tour-with-sunrise-and-sunset-spots",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-photography-tour-with-sunrise-and-sunset-spots",
+    "esPath": "/es/circuito/triangulo-dorado-fotografia-amanecer-y-atardecer",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-photography-tour-with-sunrise-and-su-b6928144",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-fotografia-amanecer-y-atardecer-548284ed"
+  },
+  {
+    "key": "golden-triangle-vip-travel-experience-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-vip-travel-experience-india",
+    "esPath": "/es/circuito/triangulo-dorado-experiencia-vip",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-vip-travel-experience-india-8d2f6a5e",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-experiencia-vip-f87b3943"
+  },
+  {
+    "key": "golden-triangle-tour-with-suryagarh-jaisalmer-luxury-stay",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-suryagarh-jaisalmer-luxury-stay",
+    "esPath": "/es/circuito/triangulo-dorado-con-suryagarh-jaisalmer",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-suryagarh-jaisalmer-luxury-f1799e3a",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-suryagarh-jaisalmer-536d47e3"
+  },
+  {
+    "key": "golden-triangle-tour-with-goa-beach-holiday",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-goa-beach-holiday",
+    "esPath": "/es/circuito/triangulo-dorado-con-playas-de-goa",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-goa-beach-holiday-da0f5a07",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-playas-de-goa-e92ed6fb"
+  },
+  {
+    "key": "golden-triangle-tour-with-central-india-wildlife-safari",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-central-india-wildlife-safari",
+    "esPath": "/es/circuito/triangulo-dorado-con-safari-bandhavgarh-kanha",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-central-india-wildlife-saf-fb5829fb",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-safari-bandhavgarh-kanha-266f8f95"
+  },
+  {
+    "key": "golden-triangle-tour-with-ganges-river-varanasi",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-with-ganges-river-varanasi",
+    "esPath": "/es/circuito/triangulo-dorado-con-rio-ganges-varanasi",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-with-ganges-river-varanasi-0d300a67",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-rio-ganges-varanasi-7ec89c03"
+  },
+  {
+    "key": "golden-triangle-tour-indian-wedding-experience",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-tour-indian-wedding-experience",
+    "esPath": "/es/circuito/triangulo-dorado-con-boda-india",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-tour-indian-wedding-experience-484818db",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-con-boda-india-f59c49dc"
+  },
+  {
+    "key": "golden-triangle-birthday-celebration-tour-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-birthday-celebration-tour-india",
+    "esPath": "/es/circuito/triangulo-dorado-celebracion-de-cumpleanos",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-birthday-celebration-tour-india-9a8d221b",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-celebracion-de-cumpleanos-9faa9ef5"
+  },
+  {
+    "key": "golden-triangle-milestone-birthday-luxury-tour-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-milestone-birthday-luxury-tour-india",
+    "esPath": "/es/circuito/triangulo-dorado-cumpleanos-especial-de-lujo",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-milestone-birthday-luxury-tour-india-06e4a7f8",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-cumpleanos-especial-de-lujo-f51be282"
+  },
+  {
+    "key": "golden-triangle-group-travel-celebration-tour-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-group-travel-celebration-tour-india",
+    "esPath": "/es/circuito/triangulo-dorado-viaje-en-grupo",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-group-travel-celebration-tour-india-d6229d21",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-viaje-en-grupo-6b38a3ab"
+  },
+  {
+    "key": "golden-triangle-corporate-retreat-and-incentive-tour-india",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-corporate-retreat-and-incentive-tour-india",
+    "esPath": "/es/circuito/triangulo-dorado-viaje-corporativo-e-incentivos",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-corporate-retreat-and-incentive-tour-be2c9834",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-viaje-corporativo-e-incentivos-e3684359"
+  },
+  {
+    "key": "golden-triangle-proposal-tour-india-taj-mahal",
+    "template": "tourPackage",
+    "enPath": "/package/golden-triangle-proposal-tour-india-taj-mahal",
+    "esPath": "/es/circuito/triangulo-dorado-pedida-de-mano-taj-mahal",
+    "enDocId": "iwwt-tourPackage-en-golden-triangle-proposal-tour-india-taj-mahal-cd180e75",
+    "esDocId": "iwwt-tourPackage-es-triangulo-dorado-pedida-de-mano-taj-mahal-0e0d5faa"
+  },
+  {
+    "key": "kerala-slow-travel-experience-with-boutique-stays",
+    "template": "tourPackage",
+    "enPath": "/package/kerala-slow-travel-experience-with-boutique-stays",
+    "esPath": "/es/circuito/kerala-viaje-lento-hoteles-boutique",
+    "enDocId": "iwwt-tourPackage-en-kerala-slow-travel-experience-with-boutique-stays-6e8f66f9",
+    "esDocId": "iwwt-tourPackage-es-kerala-viaje-lento-hoteles-boutique-bb648f0e"
+  },
+  {
+    "key": "kerala-hidden-villages-and-backwaters-experience",
+    "template": "tourPackage",
+    "enPath": "/package/kerala-hidden-villages-and-backwaters-experience",
+    "esPath": "/es/circuito/kerala-aldeas-ocultas-y-backwaters",
+    "enDocId": "iwwt-tourPackage-en-kerala-hidden-villages-and-backwaters-experience-efed045e",
+    "esDocId": "iwwt-tourPackage-es-kerala-aldeas-ocultas-y-backwaters-c58c0355"
+  },
+  {
+    "key": "western-ghats-luxury-nature-and-coffee-trails",
+    "template": "tourPackage",
+    "enPath": "/package/western-ghats-luxury-nature-and-coffee-trails",
+    "esPath": "/es/circuito/ghats-occidentales-naturaleza-y-cafe",
+    "enDocId": "iwwt-tourPackage-en-western-ghats-luxury-nature-and-coffee-trails-b3d6a4bc",
+    "esDocId": "iwwt-tourPackage-es-ghats-occidentales-naturaleza-y-cafe-4f9d9164"
+  },
+  {
+    "key": "nilgiri-hills-premium-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/nilgiri-hills-premium-experience-tour",
+    "esPath": "/es/circuito/colinas-nilgiri-premium",
+    "enDocId": "iwwt-tourPackage-en-nilgiri-hills-premium-experience-tour-da605ab3",
+    "esDocId": "iwwt-tourPackage-es-colinas-nilgiri-premium-96e14ee1"
+  },
+  {
+    "key": "south-india-scenic-hill-stations-and-valleys-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-scenic-hill-stations-and-valleys-tour",
+    "esPath": "/es/circuito/sur-de-india-montanas-y-valles",
+    "enDocId": "iwwt-tourPackage-en-south-india-scenic-hill-stations-and-valleys-tour-33c8c83b",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-montanas-y-valles-2cb037fa"
+  },
+  {
+    "key": "south-india-solo-female-traveler-friendly-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-solo-female-traveler-friendly-tour",
+    "esPath": "/es/circuito/sur-de-india-mujeres-que-viajan-solas",
+    "enDocId": "iwwt-tourPackage-en-south-india-solo-female-traveler-friendly-tour-0ce07a6e",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-mujeres-que-viajan-solas-1e1335d2"
+  },
+  {
+    "key": "south-india-lgbt-friendly-travel-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-lgbt-friendly-travel-experience-tour",
+    "esPath": "/es/circuito/sur-de-india-lgbt-friendly",
+    "enDocId": "iwwt-tourPackage-en-south-india-lgbt-friendly-travel-experience-tour-91eba7bb",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-lgbt-friendly-f273ddfa"
+  },
+  {
+    "key": "south-india-photography-tour-landscapes-culture",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-photography-tour-landscapes-culture",
+    "esPath": "/es/circuito/tour-fotografico-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-south-india-photography-tour-landscapes-culture-5077c17a",
+    "esDocId": "iwwt-tourPackage-es-tour-fotografico-sur-de-india-2006f2e9"
+  },
+  {
+    "key": "south-india-anniversary-celebration-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-anniversary-celebration-tour",
+    "esPath": "/es/circuito/sur-de-india-celebracion-de-aniversario",
+    "enDocId": "iwwt-tourPackage-en-south-india-anniversary-celebration-tour-36db1407",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-celebracion-de-aniversario-d4480aef"
+  },
+  {
+    "key": "south-india-honeymoon-luxury-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-honeymoon-luxury-experience-tour",
+    "esPath": "/es/circuito/luna-de-miel-de-lujo-sur-de-india",
+    "enDocId": "iwwt-tourPackage-en-south-india-honeymoon-luxury-experience-tour-8d38e4cc",
+    "esDocId": "iwwt-tourPackage-es-luna-de-miel-de-lujo-sur-de-india-93cc2f58"
+  },
+  {
+    "key": "south-india-group-travel-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-group-travel-experience-tour",
+    "esPath": "/es/circuito/sur-de-india-viaje-en-grupo",
+    "enDocId": "iwwt-tourPackage-en-south-india-group-travel-experience-tour-20220ac1",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-viaje-en-grupo-729745a8"
+  },
+  {
+    "key": "south-india-digital-detox-luxury-retreat",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-digital-detox-luxury-retreat",
+    "esPath": "/es/circuito/sur-de-india-retiro-desconexion-digital",
+    "enDocId": "iwwt-tourPackage-en-south-india-digital-detox-luxury-retreat-c526f0c1",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-retiro-desconexion-digital-ed6a1836"
+  },
+  {
+    "key": "south-india-culinary-and-food-experience-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-culinary-and-food-experience-tour",
+    "esPath": "/es/circuito/sur-de-india-tour-gastronomico",
+    "enDocId": "iwwt-tourPackage-en-south-india-culinary-and-food-experience-tour-524e482e",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-tour-gastronomico-c945d663"
+  },
+  {
+    "key": "south-india-luxury-gay-couple-holiday-tour",
+    "template": "tourPackage",
+    "enPath": "/package/south-india-luxury-gay-couple-holiday-tour",
+    "esPath": "/es/circuito/sur-de-india-lujo-pareja-gay",
+    "enDocId": "iwwt-tourPackage-en-south-india-luxury-gay-couple-holiday-tour-49246499",
+    "esDocId": "iwwt-tourPackage-es-sur-de-india-lujo-pareja-gay-8817037f"
+  },
+  {
+    "key": "golden-triangle-tours-in-india",
+    "template": "guidePost",
+    "enPath": "/golden-triangle-tours-in-india",
+    "esPath": "/es/tours-triangulo-dorado-india",
+    "enDocId": "iwwt-guidePost-en-golden-triangle-tours-in-india-b61c00b2",
+    "esDocId": "iwwt-guidePost-es-tours-triangulo-dorado-india-b21c4881"
+  }
+]

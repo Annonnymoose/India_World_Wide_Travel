@@ -1,0 +1,171 @@
+---
+import CategoryCard from '@/components/cards/CategoryCard.astro';
+import TourCard from '@/components/cards/TourCard.astro';
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import { STATIC_HUB_ROUTES, UI_STRINGS } from '@/lib/i18n';
+import type { Locale, SiteSettings, TourCategory, TourPackage } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  categories: TourCategory[];
+  tours: TourPackage[];
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, categories = [], tours = [], siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const customizeHref = STATIC_HUB_ROUTES.customizedTour[lang];
+
+const pageHeading =
+  lang === 'es' ? 'Todos los Circuitos Privados por la India' : 'All Private India Tour Packages';
+const pageIntro =
+  lang === 'es'
+    ? 'Explora nuestras colecciones por región o filtra los itinerarios por duración y ciudades. Cada viaje incluye coche privado con aire acondicionado y chófer de confianza.'
+    : 'Browse curated regional collections below or search every itinerary by destination and trip length. Every tour travels by private air-conditioned vehicle with your dedicated driver.';
+---
+
+<section class="bg-surface-canvas pb-10 pt-8 lg:pb-14 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.allPackages },
+      ]}
+    />
+
+    <div class="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+          {siteSettings?.brandName || 'India World Wide Travel'} · {t.privateCarBadge}
+        </p>
+        <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+          {pageHeading}
+        </h1>
+        <p class="mt-4 text-body-lg leading-relaxed text-ink-muted">{pageIntro}</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <button
+          type="button"
+          class="btn-primary"
+          data-enquiry-title={pageHeading}
+          @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+        >
+          {t.enquireNow}
+        </button>
+        <a href={customizeHref} class="btn-secondary">{t.customizeTrip}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{
+  categories.length > 0 && (
+    <section class="border-t border-border-subtle bg-surface-muted/50 py-14 lg:py-16">
+      <div class="container">
+        <h2 class="font-serif text-heading-md text-ink-primary sm:text-2xl">
+          {t.featuredCategories}
+        </h2>
+        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {categories.map((category) => (
+            <CategoryCard category={category} lang={lang} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+{
+  tours.length > 0 && (
+    <section class="py-14 lg:py-20" x-data="categoryFilter">
+      <div class="container">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <h2 class="font-serif text-display-lg leading-tight text-ink-primary">
+              {lang === 'es' ? 'Explorar Todos los Circuitos' : 'Browse Every Private Tour'}
+            </h2>
+            <p class="mt-1.5 text-sm text-ink-muted">
+              <span class="font-semibold text-ink-primary" x-text="visibleCount">{tours.length}</span>
+              {' '}{t.toursShownLabel}
+            </p>
+          </div>
+        </div>
+
+        <!-- Live Filter Toolbar -->
+        <div class="mt-7 rounded-card border border-border-subtle bg-surface-card p-4 shadow-warm-sm sm:p-5">
+          <div class="grid gap-4 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <label for="hub-tour-search" class="sr-only">{t.searchPlaceholder}</label>
+              <input
+                id="hub-tour-search"
+                type="search"
+                x-model="searchQuery"
+                @input="applyFilters()"
+                placeholder={t.searchPlaceholder}
+                class="w-full rounded-pill border border-border-subtle bg-surface-canvas px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 focus:border-brand-primary focus:outline-none"
+              />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 lg:col-span-5">
+              {
+                [
+                  { id: 'all', label: t.filterAllDurations },
+                  { id: 'day', label: t.filterDayTrip },
+                  { id: 'short', label: t.filterShort },
+                  { id: 'classic', label: t.filterClassic },
+                  { id: 'grand', label: t.filterGrand },
+                ].map((opt) => (
+                  <button
+                    type="button"
+                    @click={`durationBucket = '${opt.id}'; applyFilters()`}
+                    :class={`durationBucket === '${opt.id}' ? 'bg-brand-primary text-white border-brand-primary' : 'bg-surface-canvas text-ink-muted border-border-subtle hover:border-brand-primary hover:text-brand-primary'`}
+                    class="rounded-pill border px-3 py-1.5 text-xs font-semibold transition-colors"
+                  >
+                    {opt.label}
+                  </button>
+                ))
+              }
+            </div>
+
+            <div class="lg:col-span-2">
+              <label for="hub-tour-sort" class="sr-only">{t.sortLabel}</label>
+              <select
+                id="hub-tour-sort"
+                x-model="sortBy"
+                @change="applyFilters()"
+                class="w-full rounded-pill border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-xs font-semibold text-ink-primary focus:border-brand-primary focus:outline-none"
+              >
+                <option value="featured">{t.sortFeatured}</option>
+                <option value="days-asc">{t.sortDurationAsc}</option>
+                <option value="days-desc">{t.sortDurationDesc}</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+          {tours.map((tour) => (
+            <TourCard tour={tour} lang={lang} enableFilterAttrs={true} />
+          ))}
+        </div>
+
+        <div
+          x-show="visibleCount === 0"
+          x-cloak
+          class="mt-10 rounded-card border border-border-subtle bg-surface-muted/60 p-8 text-center"
+        >
+          <p class="text-base text-ink-primary">{t.noMatchingTours}</p>
+          <button
+            type="button"
+            @click="resetFilters()"
+            class="btn-primary mt-4"
+          >
+            {t.resetFilters}
+          </button>
+        </div>
+      </div>
+    </section>
+  )
+}

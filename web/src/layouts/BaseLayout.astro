@@ -1,0 +1,160 @@
+---
+import '@fontsource/fraunces/500.css';
+import '@fontsource/fraunces/600.css';
+import '@fontsource/fraunces/700.css';
+import '@fontsource/plus-jakarta-sans/400.css';
+import '@fontsource/plus-jakarta-sans/500.css';
+import '@fontsource/plus-jakarta-sans/600.css';
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@/styles/global.css';
+
+import Footer from '@/components/layout/Footer.astro';
+import Header from '@/components/layout/Header.astro';
+import EnquiryModal from '@/components/lead/EnquiryModal.astro';
+import MobileCtaBar from '@/components/lead/MobileCtaBar.astro';
+import { UI_STRINGS } from '@/lib/i18n';
+import { getSiteSettings, getTourCategories } from '@/lib/queries';
+import {
+  resolvePageSeo,
+  serializeJsonLd,
+  type PageSeoMeta,
+} from '@/lib/seo';
+import type {
+  Locale,
+  SanityImageField,
+  SeoFields,
+  SiteSettings,
+  TourCategory,
+  TranslationRef,
+} from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  seo?: SeoFields | null;
+  fallbackImage?: SanityImageField | null;
+  translations?: TranslationRef[] | null;
+  siteSettings?: SiteSettings | null;
+  categories?: TourCategory[];
+  siteBrandName?: string;
+  pageTitleForEnquiry?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  lang,
+  title,
+  description,
+  seo,
+  fallbackImage,
+  translations,
+  siteSettings: passedSettings,
+  categories: passedCategories,
+  siteBrandName,
+  pageTitleForEnquiry,
+  jsonLd,
+} = Astro.props;
+
+const [resolvedSettings, resolvedCategories] = await Promise.all([
+  passedSettings !== undefined ? Promise.resolve(passedSettings) : getSiteSettings(lang),
+  passedCategories !== undefined ? Promise.resolve(passedCategories) : getTourCategories(lang),
+]);
+
+const brandName = siteBrandName || resolvedSettings?.brandName || 'India World Wide Travel';
+const t = UI_STRINGS[lang];
+
+const seoMeta: PageSeoMeta = resolvePageSeo({
+  currentPath: Astro.url.pathname,
+  lang,
+  title,
+  description,
+  seo,
+  fallbackImage,
+  translations,
+  siteBrandName: brandName,
+});
+
+const jsonLdList = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const activeContextTitle = pageTitleForEnquiry || title || brandName;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{seoMeta.title}</title>
+    <meta name="description" content={seoMeta.description} />
+    <link rel="canonical" href={seoMeta.canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    {seoMeta.noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    {seoMeta.hreflangs.map((item) => (
+      <link rel="alternate" hreflang={item.hreflang} href={item.href} />
+    ))}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brandName} />
+    <meta property="og:locale" content={seoMeta.ogLocale} />
+    <meta property="og:title" content={seoMeta.title} />
+    <meta property="og:description" content={seoMeta.description} />
+    <meta property="og:url" content={seoMeta.canonical} />
+    {seoMeta.ogImageUrl && <meta property="og:image" content={seoMeta.ogImageUrl} />}
+
+    <meta name="twitter:card" content={seoMeta.ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={seoMeta.title} />
+    <meta name="twitter:description" content={seoMeta.description} />
+    {seoMeta.ogImageUrl && <meta name="twitter:image" content={seoMeta.ogImageUrl} />}
+
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
+    ))}
+
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-surface-canvas font-sans text-ink-primary">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-brand-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      {t.skipToContent}
+    </a>
+
+    <slot name="header">
+      <Header
+        lang={lang}
+        siteSettings={resolvedSettings}
+        categories={resolvedCategories}
+        alternateUrl={seoMeta.alternateUrl}
+        currentPath={Astro.url.pathname}
+        pageTitle={activeContextTitle}
+      />
+    </slot>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <slot name="footer">
+      <Footer
+        lang={lang}
+        siteSettings={resolvedSettings}
+        categories={resolvedCategories}
+        alternateUrl={seoMeta.alternateUrl}
+        pageTitle={activeContextTitle}
+      />
+    </slot>
+
+    <MobileCtaBar
+      lang={lang}
+      siteSettings={resolvedSettings}
+      pageTitle={activeContextTitle}
+    />
+
+    <EnquiryModal lang={lang} siteSettings={resolvedSettings} />
+
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>

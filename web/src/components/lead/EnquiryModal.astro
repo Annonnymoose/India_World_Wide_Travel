@@ -1,0 +1,304 @@
+---
+import { UI_STRINGS } from '@/lib/i18n';
+import type { Locale, SiteSettings } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+
+const accessKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  import.meta.env.PUBLIC_WEB3FORMS_KEY ||
+  '';
+const whatsappNumber = siteSettings?.whatsappNumber || '+91-9413901196';
+const email = siteSettings?.email || 'info@indiaworldwidetravel.com';
+
+const vehicleOptions =
+  siteSettings?.customizedTourOptions?.vehicleOptions &&
+  siteSettings.customizedTourOptions.vehicleOptions.length > 0
+    ? siteSettings.customizedTourOptions.vehicleOptions
+    : lang === 'es'
+      ? [
+          'Sedán AC Privado (1–2 viajeros)',
+          'SUV Toyota Innova Crysta AC (2–5 viajeros)',
+          'Force Urbania Lujo (6–12 viajeros)',
+          'Tempo Traveller AC (8–16 viajeros)',
+        ]
+      : [
+          'Private AC Sedan (1–2 guests)',
+          'Private AC Toyota Innova Crysta SUV (2–5 guests)',
+          'Luxury Force Urbania Van (6–12 guests)',
+          'AC Tempo Traveller (8–16 guests)',
+        ];
+---
+
+<div
+  x-data
+  x-show="$store.enquiry.isOpen"
+  x-cloak
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="enquiry-modal-heading"
+  @keydown.escape.window="if ($store.enquiry.isOpen) $store.enquiry.close()"
+  @click.self="$store.enquiry.close()"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-ink-primary/70 p-4 backdrop-blur-sm"
+>
+  <div
+    x-data="enquiryForm"
+    data-access-key={accessKey}
+    data-lang={lang}
+    data-whatsapp={whatsappNumber}
+    data-email={email}
+    class="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-modal border border-border-subtle bg-surface-canvas p-6 shadow-warm-lg sm:p-8"
+  >
+    <!-- Close Button -->
+    <button
+      type="button"
+      @click="$store.enquiry.close()"
+      aria-label={t.closeModal}
+      class="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border-subtle bg-surface-card text-ink-muted transition-colors hover:border-brand-primary hover:text-brand-primary"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <!-- Header -->
+    <div class="pr-10">
+      <div class="inline-flex items-center gap-2 rounded-pill bg-surface-muted px-3 py-1 text-xs font-semibold text-brand-primary">
+        <span>{t.formContextLabel}:</span>
+        <span class="max-w-[260px] truncate text-ink-primary sm:max-w-md" x-text="$store.enquiry.tourTitle"></span>
+      </div>
+      <h2 id="enquiry-modal-heading" class="mt-3 font-serif text-2xl font-semibold text-ink-primary sm:text-3xl">
+        {t.modalTitle}
+      </h2>
+      <p class="mt-1 text-sm text-ink-muted">{t.modalSubtitle}</p>
+    </div>
+
+    <!-- Success State -->
+    <div
+      x-show="status === 'success'"
+      x-cloak
+      class="mt-6 space-y-4 rounded-card border border-brand-trust/30 bg-surface-card p-6 text-center shadow-warm-sm"
+    >
+      <div class="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-brand-trust text-white">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </div>
+      <h3 class="font-serif text-xl font-semibold text-ink-primary">{t.formSuccessTitle}</h3>
+      <p class="text-sm text-ink-muted">{t.formSuccessBody}</p>
+      <div class="flex flex-wrap justify-center gap-3 pt-2">
+        <button type="button" @click="resetStatus(); $store.enquiry.close()" class="btn-primary">
+          {t.closeModal}
+        </button>
+      </div>
+    </div>
+
+    <!-- No-Key / Fallback Direct Booking State -->
+    <div
+      x-show="status === 'no-key' || status === 'error'"
+      x-cloak
+      class="mt-6 space-y-4 rounded-card border border-brand-accent/40 bg-surface-card p-5 shadow-warm-sm"
+    >
+      <h3 class="font-serif text-lg font-semibold text-ink-primary" x-text="status === 'no-key' ? $el.dataset.nokeyTitle : $el.dataset.errTitle" data-nokey-title={t.formNoKeyTitle} data-err-title={t.modalTitle}></h3>
+      <p class="text-sm text-ink-muted" x-show="status === 'no-key'">{t.formNoKeyBody}</p>
+      <p class="text-sm text-brand-primary" x-show="status === 'error'">{t.formErrorBody}</p>
+
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a
+          :href="fallbackWhatsAppUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-trust flex-1"
+        >
+          {t.whatsappUs} ({whatsappNumber})
+        </a>
+        <a :href="fallbackMailtoUrl" class="btn-secondary flex-1">
+          {email}
+        </a>
+      </div>
+
+      <button
+        type="button"
+        @click="resetStatus()"
+        class="text-xs font-semibold text-ink-muted underline underline-offset-4 hover:text-ink-primary"
+      >
+        ← {lang === 'es' ? 'Volver al formulario' : 'Back to form'}
+      </button>
+    </div>
+
+    <!-- Single-Screen Compact Form -->
+    <form
+      x-show="status !== 'success'"
+      @submit.prevent="submitForm()"
+      class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2"
+    >
+      <!-- Honeypot -->
+      <input type="checkbox" name="botcheck" x-model="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+      <div>
+        <label for="enquiry-modal-name" class="mb-1 block text-xs font-semibold text-ink-primary">
+          {t.formName} *
+        </label>
+        <input
+          id="enquiry-modal-name"
+          name="name"
+          type="text"
+          required
+          x-model="name"
+          class="w-full rounded-lg border border-border-subtle bg-surface-card px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/60 focus:border-brand-primary focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="enquiry-modal-email" class="mb-1 block text-xs font-semibold text-ink-primary">
+          {t.formEmail} *
+        </label>
+        <input
+          id="enquiry-modal-email"
+          name="email"
+          type="email"
+          required
+          x-model="email"
+          class="w-full rounded-lg border border-border-subtle bg-surface-card px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="enquiry-modal-country" class="mb-1 block text-xs font-semibold text-ink-primary">
+          {t.formCountry} *
+        </label>
+        <input
+          id="enquiry-modal-country"
+          name="country"
+          type="text"
+          required
+          x-model="country"
+          placeholder={lang === 'es' ? 'España, México, EE.UU.…' : 'USA, UK, Australia…'}
+          class="w-full rounded-lg border border-border-subtle bg-surface-card px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/60 focus:border-brand-primary focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="enquiry-modal-phone" class="mb-1 block text-xs font-semibold text-ink-primary">
+          {t.formPhone}
+        </label>
+        <input
+          id="enquiry-modal-phone"
+          name="phone"
+          type="tel"
+          x-model="phone"
+          placeholder="+1 / +34 / +91…"
+          class="w-full rounded-lg border border-border-subtle bg-surface-card px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/60 focus:border-brand-primary focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label for="enquiry-modal-dates" class="mb-1 block text-xs font-semibold text-ink-primary">
+          {t.formArrivalDate}
+        </label>
+        <input
+          id="enquiry-modal-dates"
+          name="travel_dates"
+          type="text"
+          x-model="travelDates"
+          placeholder={lang === 'es' ? 'Ej: Noviembre 2026 · 10 días' : 'e.g. Nov 2026 · ~10 days'}
+          class="w-full rounded-lg border border-border-subtle bg-surface-card px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/60 focus:border-brand-primary focus:outline-none"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="enquiry-modal-adults" class="mb-1 block text-xs font-semibold text-ink-primary">
+            {t.formAdults}
+          </label>
+          <input
+            id="enquiry-modal-adults"
+            name="adults"
+            type="number"
+            min="1"
+            max="40"
+            x-model="adults"
+            class="w-full rounded-lg border border-border-subtle bg-surface-card px-3 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+          />
+        </div>
+        <div>
+          <label for="enquiry-modal-children" class="mb-1 block text-xs font-semibold text-ink-primary">
+            {t.formChildren}
+          </label>
+          <input
+            id="enquiry-modal-children"
+            name="children"
+            type="number"
+            min="0"
+            max="20"
+            x-model="children"
+            class="w-full rounded-lg border border-border-subtle bg-surface-card px-3 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for="enquiry-modal-vehicle" class="mb-1 block text-xs font-semibold text-ink-primary">
+          {t.formVehiclePreference}
+        </label>
+        <select
+          id="enquiry-modal-vehicle"
+          name="vehicle_preference"
+          x-model="vehiclePreference"
+          class="w-full rounded-lg border border-border-subtle bg-surface-card px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+        >
+          <option value="">
+            {lang === 'es' ? 'Recomendación de nuestro equipo' : 'Let our team recommend the best fit'}
+          </option>
+          {vehicleOptions.map((opt) => (
+            <option value={opt}>{opt}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="sm:col-span-2">
+        <label for="enquiry-modal-message" class="mb-1 block text-xs font-semibold text-ink-primary">
+          {t.formMessage}
+        </label>
+        <textarea
+          id="enquiry-modal-message"
+          name="message"
+          rows="3"
+          x-model="message"
+          placeholder={
+            lang === 'es'
+              ? 'Hoteles preferidos, ritmo de viaje con familia o intereses culturales…'
+              : 'Preferred hotel style, travel pace for your family/couple, special sights…'
+          }
+          class="w-full rounded-lg border border-border-subtle bg-surface-card px-3.5 py-2 text-sm text-ink-primary placeholder:text-ink-muted/60 focus:border-brand-primary focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-col gap-3 pt-1 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+        <button
+          type="submit"
+          :disabled="status === 'submitting'"
+          class="btn-primary w-full disabled:opacity-60 sm:w-auto"
+        >
+          <span x-show="status !== 'submitting'">{t.formSubmit}</span>
+          <span x-show="status === 'submitting'" x-cloak>{t.formSending}</span>
+        </button>
+
+        <a
+          :href="fallbackWhatsAppUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-brand-trust underline-offset-4 hover:underline"
+        >
+          {lang === 'es' ? '¿Prefieres WhatsApp directo?' : 'Prefer direct WhatsApp chat?'} →
+        </a>
+      </div>
+    </form>
+  </div>
+</div>

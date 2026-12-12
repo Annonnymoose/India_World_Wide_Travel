@@ -1,0 +1,35 @@
+---
+import VideosHubTemplate from '@/components/templates/VideosHubTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getMediaGallery,
+  getSiteSettings,
+  getTourCategories,
+} from '@/lib/queries';
+import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
+
+const lang = 'es' as const;
+
+const [siteSettings, categories, mediaItems] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getMediaGallery(lang),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.videos.es);
+const jsonLd = buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl });
+---
+
+<BaseLayout
+  lang={lang}
+  title="Videos de Viajes Privados por la India"
+  description="Explora videos de rutas por la India, flota privada y experiencias reales con India World Wide Travel."
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="Videos de Viajes India"
+  jsonLd={jsonLd}
+>
+  <VideosHubTemplate lang={lang} videos={mediaItems} siteSettings={siteSettings} />
+</BaseLayout>

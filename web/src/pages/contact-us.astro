@@ -1,0 +1,36 @@
+---
+import ContactTemplate from '@/components/templates/ContactTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getSiteSettings,
+  getStaticPageBySlug,
+  getTourCategories,
+} from '@/lib/queries';
+import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
+
+const lang = 'en' as const;
+
+const [siteSettings, categories, staticPage] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getStaticPageBySlug(lang, 'contact-us'),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.contact.en);
+const jsonLd = buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl });
+---
+
+<BaseLayout
+  lang={lang}
+  title={staticPage?.title || 'Contact Us — Jaipur, Delhi & Kerala Offices'}
+  seo={staticPage?.seo}
+  translations={staticPage?.translations}
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="Contact India World Wide Travel"
+  jsonLd={jsonLd}
+>
+  <ContactTemplate lang={lang} siteSettings={siteSettings} staticPage={staticPage} />
+</BaseLayout>

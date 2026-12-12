@@ -1,0 +1,81 @@
+---
+import TourDetailTemplate from '@/components/templates/TourDetailTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDocumentPath } from '@/lib/i18n';
+import {
+  getRelatedToursForTour,
+  getSiteSettings,
+  getTourCategories,
+  getTourPackages,
+} from '@/lib/queries';
+import {
+  buildCanonicalUrl,
+  buildFaqPageJsonLd,
+  buildTouristTripJsonLd,
+} from '@/lib/seo';
+import type { SiteSettings, TourCategory, TourPackage } from '@/types/sanity';
+
+export interface Props {
+  tour: TourPackage;
+  relatedTours: TourPackage[];
+  categories: TourCategory[];
+  siteSettings: SiteSettings | null;
+}
+
+export async function getStaticPaths() {
+  const lang = 'es' as const;
+  const [siteSettings, categories, allTours] = await Promise.all([
+    getSiteSettings(lang),
+    getTourCategories(lang),
+    getTourPackages(lang),
+  ]);
+
+  return allTours
+    .filter((tour) => typeof tour.slug === 'string' && tour.slug.trim().length > 0)
+    .map((tour) => ({
+      params: { slug: tour.slug },
+      props: {
+        tour,
+        relatedTours: getRelatedToursForTour(tour, allTours, 3),
+        categories,
+        siteSettings,
+      },
+    }));
+}
+
+const lang = 'es' as const;
+const { tour, relatedTours, categories, siteSettings } = Astro.props;
+const pageUrl = buildCanonicalUrl(getDocumentPath('tourPackage', tour.slug, lang));
+const combinedFaqs = [...(tour.faqs || []), ...(tour.inlineFaqs || [])];
+const faqJsonLd = buildFaqPageJsonLd(combinedFaqs);
+const jsonLd = [
+  buildTouristTripJsonLd({
+    tour,
+    lang,
+    pageUrl,
+    brandName: siteSettings?.brandName,
+  }),
+  ...(faqJsonLd ? [faqJsonLd] : []),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={tour.title}
+  description={tour.summary}
+  seo={tour.seo}
+  fallbackImage={tour.heroImage || tour.cardImage}
+  translations={tour.translations}
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry={tour.title}
+  jsonLd={jsonLd}
+>
+  <TourDetailTemplate
+    lang={lang}
+    tour={tour}
+    relatedTours={relatedTours}
+    siteSettings={siteSettings}
+  />
+</BaseLayout>

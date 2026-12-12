@@ -1,0 +1,110 @@
+---
+import SanityImage from '@/components/ui/SanityImage.astro';
+import { getDocumentPath, UI_STRINGS } from '@/lib/i18n';
+import type { Locale, TourPackage } from '@/types/sanity';
+
+export interface Props {
+  tour: TourPackage;
+  lang: Locale;
+  enableFilterAttrs?: boolean;
+}
+
+const { tour, lang, enableFilterAttrs = false } = Astro.props;
+const t = UI_STRINGS[lang];
+const href = getDocumentPath('tourPackage', tour.slug, lang);
+
+function resolveNumericDays(tItem: TourPackage): number | null {
+  if (typeof tItem.durationDays === 'number' && tItem.durationDays > 0) {
+    return tItem.durationDays;
+  }
+  if (typeof tItem.durationLabel === 'string') {
+    const dayMatch = tItem.durationLabel.match(/(\d+)\s*(?:days?|d[ií]as?)/i);
+    if (dayMatch) return Number(dayMatch[1]);
+    if (/same\s*day|un\s*d[ií]a/i.test(tItem.durationLabel)) return 1;
+    const anyNum = tItem.durationLabel.match(/(\d+)/);
+    if (anyNum) return Number(anyNum[1]);
+  }
+  return null;
+}
+
+const resolvedDays = resolveNumericDays(tour);
+const durationBadge =
+  tour.durationLabel?.trim() ||
+  (resolvedDays
+    ? `${resolvedDays} ${lang === 'es' ? (resolvedDays === 1 ? 'Día' : 'Días') : resolvedDays === 1 ? 'Day' : 'Days'}`
+    : null);
+
+const searchHaystack = [
+  tour.title,
+  tour.durationLabel,
+  tour.summary,
+  ...(tour.routeStops || []),
+  ...(tour.themes || []),
+]
+  .filter(Boolean)
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  data-tour-card={enableFilterAttrs ? '' : undefined}
+  data-days={enableFilterAttrs && resolvedDays ? String(resolvedDays) : undefined}
+  data-search={enableFilterAttrs ? searchHaystack : undefined}
+  class="group card-surface flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-primary/50 hover:shadow-warm-md"
+>
+  <a href={href} class="relative block overflow-hidden">
+    <SanityImage
+      image={tour.cardImage || tour.heroImage}
+      alt={tour.title}
+      ratio="16:10"
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 420px"
+      imgClass="transition-transform duration-500 group-hover:scale-[1.03]"
+      placeholderLabel={tour.title}
+    />
+    {durationBadge && (
+      <span class="absolute left-3 top-3 rounded-pill bg-surface-canvas/95 px-3 py-1 text-xs font-semibold text-ink-primary shadow-warm-sm backdrop-blur-sm">
+        {durationBadge}
+      </span>
+    )}
+  </a>
+
+  <div class="flex flex-1 flex-col justify-between p-5">
+    <div class="space-y-2.5">
+      <h3 class="font-serif text-lg font-semibold leading-snug text-ink-primary transition-colors group-hover:text-brand-primary">
+        <a href={href}>{tour.title}</a>
+      </h3>
+
+      {tour.routeStops && tour.routeStops.length > 0 && (
+        <p class="line-clamp-1 text-xs font-medium text-brand-primary">
+          {tour.routeStops.slice(0, 5).join(' · ')}
+          {tour.routeStops.length > 5 ? ' …' : ''}
+        </p>
+      )}
+
+      {tour.summary && (
+        <p class="line-clamp-2 text-sm leading-relaxed text-ink-muted">
+          {tour.summary}
+        </p>
+      )}
+    </div>
+
+    <div class="mt-5 flex items-center justify-between gap-3 border-t border-border-subtle pt-4">
+      <a
+        href={href}
+        class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-ink-primary transition-colors hover:text-brand-primary"
+      >
+        <span>{t.viewTour}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+
+      <button
+        type="button"
+        data-enquiry-title={tour.title}
+        @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+        class="rounded-pill border border-brand-primary/30 bg-surface-canvas px-3.5 py-1.5 text-xs font-semibold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
+      >
+        {t.enquireNow}
+      </button>
+    </div>
+  </div>
+</article>

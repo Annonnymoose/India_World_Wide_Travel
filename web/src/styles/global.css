@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FAF7F2;
+    color: #231A14;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    color: #231A14;
+    font-variation-settings: 'SOFT' 50, 'WONK' 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #A84323;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-warm-sm transition-colors duration-200 hover:bg-brand-primary-hover focus-visible:outline-brand-primary;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-border-subtle bg-surface-card px-6 py-3 text-sm font-semibold text-ink-primary transition-colors duration-200 hover:border-brand-primary hover:text-brand-primary;
+  }
+
+  .btn-trust {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand-trust px-6 py-3 text-sm font-semibold text-white shadow-warm-sm transition-opacity duration-200 hover:opacity-95;
+  }
+
+  .card-surface {
+    @apply rounded-card border border-border-subtle bg-surface-card shadow-warm-sm;
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}

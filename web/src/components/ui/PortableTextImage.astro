@@ -1,0 +1,29 @@
+---
+import type { Props as BlockProps } from '@portabletext/astro/types';
+import SanityImage from './SanityImage.astro';
+import type { SanityImageField } from '@/types/sanity';
+
+type ImageBlockNode = SanityImageField & {
+  _type: 'image';
+  _key?: string;
+};
+
+export type Props = BlockProps<ImageBlockNode>;
+
+const { node } = Astro.props;
+---
+
+<figure class="my-8 overflow-hidden rounded-card border border-border-subtle bg-surface-card p-2 shadow-warm-sm">
+  <SanityImage
+    image={node}
+    alt={node.alt || node.caption || ''}
+    ratio="16:10"
+    sizes="(max-width: 768px) 100vw, 760px"
+    class="rounded-lg"
+  />
+  {node.caption && (
+    <figcaption class="px-2 pt-2.5 text-center text-sm text-ink-muted">
+      {node.caption}
+    </figcaption>
+  )}
+</figure>

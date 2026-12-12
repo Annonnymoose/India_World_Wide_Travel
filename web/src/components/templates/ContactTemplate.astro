@@ -1,0 +1,297 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import PortableTextRenderer from '@/components/ui/PortableTextRenderer.astro';
+import {
+  buildWhatsAppUrl,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import type { Locale, SiteSettings, StaticPage } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  siteSettings?: SiteSettings | null;
+  staticPage?: StaticPage | null;
+}
+
+const { lang, siteSettings, staticPage } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const customizeHref = STATIC_HUB_ROUTES.customizedTour[lang];
+const pageTitle =
+  staticPage?.title?.trim() || (lang === 'es' ? 'Contacto' : 'Contact India World Wide Travel');
+
+const accessKey =
+  import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ||
+  import.meta.env.PUBLIC_WEB3FORMS_KEY ||
+  '';
+const phone = siteSettings?.whatsappNumber || siteSettings?.phone || '+91-9413901196';
+const email = siteSettings?.email || 'info@indiaworldwidetravel.com';
+const offices = siteSettings?.offices || [];
+const whatsappHref = buildWhatsAppUrl({
+  phone,
+  lang,
+  pageTitle,
+});
+---
+
+<section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.contact },
+      ]}
+    />
+
+    <div class="mt-5 max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+        Jaipur · New Delhi · Kerala
+      </p>
+      <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+        {pageTitle}
+      </h1>
+      <p class="mt-4 text-body-lg leading-relaxed text-ink-muted">
+        {lang === 'es'
+          ? 'Atención directa y cercana de Bhagwan Soni y nuestro equipo en español e inglés. Respondemos normalmente en menos de 24 horas.'
+          : 'Speak directly with founder Bhagwan Soni and our local travel desk in English or Spanish. We personally reply within 24 hours with zero obligation.'}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-border-subtle bg-surface-muted/50 py-12 lg:py-16">
+  <div class="container">
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <!-- Contact Form (7 cols) -->
+      <div
+        class="rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-md sm:p-8 lg:col-span-7"
+        x-data="contactPageForm"
+        data-access-key={accessKey}
+        data-lang={lang}
+        data-whatsapp={phone}
+        data-email={email}
+      >
+        <h2 class="font-serif text-heading-md text-ink-primary">
+          {lang === 'es' ? 'Envíanos un Mensaje' : 'Send Us a Direct Message'}
+        </h2>
+        <p class="mt-1 text-sm text-ink-muted">
+          {t.modalSubtitle}
+        </p>
+
+        <div
+          x-show="status === 'success'"
+          x-cloak
+          class="mt-6 rounded-card border border-brand-trust/30 bg-brand-trust/10 p-6 text-center"
+        >
+          <p class="font-serif text-xl font-semibold text-ink-primary">{t.formSuccessTitle}</p>
+          <p class="mt-2 text-sm text-ink-muted">{t.formSuccessBody}</p>
+          <button
+            type="button"
+            @click="status = 'idle'"
+            class="btn-secondary mt-5"
+          >
+            {lang === 'es' ? 'Enviar otro mensaje' : 'Send Another Message'}
+          </button>
+        </div>
+
+        <div
+          x-show="status === 'no-key' || status === 'error'"
+          x-cloak
+          class="mt-6 space-y-4 rounded-card border border-brand-accent/40 bg-surface-muted p-6"
+        >
+          <div>
+            <p class="font-serif text-lg font-semibold text-ink-primary">
+              <span x-show="status === 'no-key'">{t.formNoKeyTitle}</span>
+              <span x-show="status === 'error'">{t.contact}</span>
+            </p>
+            <p class="mt-1 text-sm text-ink-muted">
+              <span x-show="status === 'no-key'">{t.formNoKeyBody}</span>
+              <span x-show="status === 'error'">{t.formErrorBody}</span>
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a :href="fallbackWhatsAppUrl" target="_blank" rel="noopener noreferrer" class="btn-trust">
+              {t.whatsappUs}
+            </a>
+            <a :href="fallbackMailtoUrl" class="btn-secondary">
+              {email}
+            </a>
+          </div>
+        </div>
+
+        <form
+          x-show="status === 'idle' || status === 'submitting'"
+          @submit.prevent="submitForm()"
+          class="mt-6 space-y-4"
+        >
+          <input type="checkbox" x-model="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label for="contact-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                {t.formName} *
+              </label>
+              <input
+                id="contact-name"
+                type="text"
+                required
+                x-model="name"
+                class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                {t.formEmail} *
+              </label>
+              <input
+                id="contact-email"
+                type="email"
+                required
+                x-model="email"
+                class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-country" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                {t.formCountry}
+              </label>
+              <input
+                id="contact-country"
+                type="text"
+                x-model="country"
+                class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="contact-phone" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+                {t.formPhone}
+              </label>
+              <input
+                id="contact-phone"
+                type="tel"
+                x-model="phone"
+                class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="contact-dates" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+              {t.formArrivalDate}
+            </label>
+            <input
+              id="contact-dates"
+              type="text"
+              x-model="travelDates"
+              placeholder={lang === 'es' ? 'Ej. Noviembre 2026 · 10 días' : 'e.g. November 2026 · 10 days'}
+              class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="contact-message" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
+              {t.formMessage} *
+            </label>
+            <textarea
+              id="contact-message"
+              rows={5}
+              required
+              x-model="message"
+              class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button
+              type="submit"
+              :disabled="status === 'submitting'"
+              class="btn-primary px-7 py-3.5 disabled:opacity-60"
+            >
+              <span x-show="status !== 'submitting'">{t.contactFormSubmit}</span>
+              <span x-show="status === 'submitting'" x-cloak>{t.formSending}</span>
+            </button>
+
+            <a
+              :href="fallbackWhatsAppUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-trust px-6 py-3.5"
+            >
+              {t.whatsappUs}
+            </a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Offices & Direct Contact Details (5 cols) -->
+      <aside class="space-y-6 lg:col-span-5">
+        <div class="rounded-hero bg-surface-dark p-6 text-ink-inverse shadow-warm-md sm:p-7">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+            {lang === 'es' ? 'Atención Inmediata' : 'Direct Host Contact'}
+          </p>
+          <h2 class="mt-2 font-serif text-xl font-semibold">
+            {siteSettings?.founderName || 'Bhagwan Soni'} · India World Wide Travel
+          </h2>
+
+          <dl class="mt-5 space-y-3 text-sm">
+            <div>
+              <dt class="text-xs text-ink-inverse/65">WhatsApp / Telephone</dt>
+              <dd class="mt-0.5 font-semibold">
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent hover:underline">
+                  {phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-xs text-ink-inverse/65">Email</dt>
+              <dd class="mt-0.5 font-semibold">
+                <a href={`mailto:${email}`} class="hover:text-brand-accent hover:underline">
+                  {email}
+                </a>
+              </dd>
+            </div>
+          </dl>
+
+          <div class="mt-6 border-t border-white/15 pt-5">
+            <a
+              href={customizeHref}
+              class="inline-flex w-full items-center justify-center rounded-pill border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-inverse transition-colors hover:border-brand-accent hover:text-brand-accent"
+            >
+              {t.customizeTrip} →
+            </a>
+          </div>
+        </div>
+
+        {offices.length > 0 && (
+          <div class="rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-sm sm:p-7">
+            <h2 class="font-serif text-lg font-semibold text-ink-primary">{t.footerOffices}</h2>
+            <ul class="mt-4 space-y-4">
+              {offices.map((office) => (
+                <li class="rounded-card border border-border-subtle/80 bg-surface-canvas p-4">
+                  <p class="font-serif text-base font-semibold text-ink-primary">
+                    {office.label || office.city}
+                  </p>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-muted">
+                    {office.address}
+                    {office.city && !office.address?.includes(office.city) ? `, ${office.city}` : ''}
+                    {office.postalCode ? ` — ${office.postalCode}` : ''}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {staticPage?.body && staticPage.body.length > 0 && (
+          <div class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm">
+            <PortableTextRenderer value={staticPage.body} proseSize="sm" />
+          </div>
+        )}
+      </aside>
+    </div>
+  </div>
+</section>

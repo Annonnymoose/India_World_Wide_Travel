@@ -1,0 +1,57 @@
+---
+import HomeTemplate from '@/components/templates/HomeTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  getFeaturedTours,
+  getFleetVehicles,
+  getSiteSettings,
+  getTestimonials,
+  getTourCategories,
+} from '@/lib/queries';
+import {
+  buildAggregateRatingJsonLd,
+  buildCanonicalUrl,
+  buildLocalBusinessJsonLd,
+} from '@/lib/seo';
+
+const lang = 'en' as const;
+
+const [siteSettings, categories, featuredTours, fleet, testimonials] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getFeaturedTours(lang, 6),
+  getFleetVehicles(lang),
+  getTestimonials(lang),
+]);
+
+const pageUrl = buildCanonicalUrl('/');
+const jsonLd = [
+  buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl }),
+  buildAggregateRatingJsonLd({
+    itemReviewedName: siteSettings?.brandName,
+    url: pageUrl,
+  }),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={siteSettings?.heroHeadline || 'Private Car & Driver Tours Across India'}
+  description={siteSettings?.tagline || siteSettings?.heroSubheadline}
+  seo={siteSettings?.seo}
+  fallbackImage={siteSettings?.heroMainImage}
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry={siteSettings?.brandName || 'India World Wide Travel'}
+  jsonLd={jsonLd}
+>
+  <HomeTemplate
+    lang={lang}
+    siteSettings={siteSettings}
+    categories={categories}
+    featuredTours={featuredTours}
+    fleet={fleet}
+    testimonials={testimonials}
+  />
+</BaseLayout>

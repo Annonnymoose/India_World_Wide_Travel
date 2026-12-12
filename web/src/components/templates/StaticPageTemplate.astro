@@ -1,0 +1,253 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import PortableTextRenderer from '@/components/ui/PortableTextRenderer.astro';
+import SanityImage from '@/components/ui/SanityImage.astro';
+import {
+  buildWhatsAppUrl,
+  getDocumentPath,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import { hasSanityImage } from '@/lib/image';
+import type {
+  Locale,
+  PortableTextContent,
+  SiteSettings,
+  StaticPage,
+} from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  page: StaticPage;
+  siblingPages?: StaticPage[];
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, page, siblingPages = [], siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const contactHref = STATIC_HUB_ROUTES.contact[lang];
+const packagesHubHref = STATIC_HUB_ROUTES.categoryHub[lang];
+const whatsappHref = buildWhatsAppUrl({
+  phone: siteSettings?.whatsappNumber,
+  lang,
+  pageTitle: page.title,
+});
+
+const isAboutPage =
+  page.templateVariant === 'about' ||
+  page.slug === 'about-us' ||
+  page.slug === 'sobre-nosotros';
+
+function hasPortableTextContent(body: PortableTextContent | null | undefined): boolean {
+  if (!Array.isArray(body) || body.length === 0) return false;
+  return body.some((block) => {
+    if (!block) return false;
+    if (block._type !== 'block') return true;
+    return Array.isArray(block.children) && block.children.some((span) => Boolean(span?.text?.trim()));
+  });
+}
+
+const hasBody = hasPortableTextContent(page.body);
+const hasHero = hasSanityImage(page.heroImage);
+const founderName = siteSettings?.founderName?.trim() || 'Bhagwan Soni';
+const founderTitle =
+  siteSettings?.founderTitle?.trim() ||
+  (lang === 'es'
+    ? 'Fundador y Anfitrión Principal · India World Wide Travel'
+    : 'Founder & Lead Host · India World Wide Travel');
+
+const VARIANT_LABELS: Record<Locale, Record<string, string>> = {
+  en: {
+    about: 'Our Story & Hosting Promise',
+    safety: 'Traveler Safety & Trust',
+    visa: 'Travel Documentation & Insurance',
+    legal: 'Policies & Legal Information',
+  },
+  es: {
+    about: 'Nuestra Historia y Hospitalidad',
+    safety: 'Confianza y Seguridad',
+    visa: 'Documentación y Seguro de Viaje',
+    legal: 'Políticas e Información Legal',
+  },
+};
+
+const eyebrowLabel =
+  VARIANT_LABELS[lang][(page.templateVariant || 'legal').toLowerCase()] ||
+  VARIANT_LABELS[lang].legal;
+
+const companionLinks = siblingPages
+  .filter((item) => item.slug !== page.slug)
+  .slice(0, 8);
+---
+
+<section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: page.title },
+      ]}
+    />
+
+    <div class="mt-5 max-w-4xl">
+      <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+        {eyebrowLabel}
+      </p>
+      <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+        {page.title}
+      </h1>
+    </div>
+
+    {hasHero && (
+      <div class="mt-8 max-w-5xl overflow-hidden rounded-hero border border-border-subtle bg-surface-muted shadow-warm-md">
+        <SanityImage
+          image={page.heroImage}
+          alt={page.title}
+          ratio="16:9"
+          eager={true}
+          widths={[600, 1000, 1400]}
+          defaultWidth={1200}
+          sizes="(min-width: 1024px) 960px, 100vw"
+        />
+      </div>
+    )}
+  </div>
+</section>
+
+{isAboutPage && (
+  <section class="border-t border-border-subtle bg-surface-muted/60 py-10 lg:py-14">
+    <div class="container">
+      <div class="grid items-center gap-8 rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-md sm:p-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <div class="mx-auto max-w-sm overflow-hidden rounded-hero border border-border-subtle bg-surface-muted shadow-warm-sm">
+            <SanityImage
+              image={siteSettings?.founderPhoto || siteSettings?.aboutSectionImage}
+              alt={founderName}
+              ratio="1:1"
+              widths={[400, 720]}
+              defaultWidth={720}
+              sizes="(min-width: 1024px) 34vw, 90vw"
+              placeholderLabel={
+                lang === 'es' ? 'Retrato de Bhagwan Soni (1:1)' : 'Bhagwan Soni Portrait Slot (1:1)'
+              }
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+            {t.hostSectionEyebrow}
+          </p>
+          <h2 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary">
+            {founderName}
+          </h2>
+          <p class="mt-1 text-base font-medium text-brand-accent">{founderTitle}</p>
+
+          {siteSettings?.founderBio && siteSettings.founderBio.length > 0 && (
+            <div class="mt-5">
+              <PortableTextRenderer value={siteSettings.founderBio} proseSize="base" />
+            </div>
+          )}
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button
+              type="button"
+              class="btn-primary"
+              data-enquiry-title={page.title}
+              @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+            >
+              {t.enquireNow}
+            </button>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust">
+              {t.whatsappUs}
+            </a>
+            <a href={packagesHubHref} class="btn-secondary">
+              {t.allPackages}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="border-t border-border-subtle bg-surface-canvas pb-16 pt-10 lg:pb-24 lg:pt-12">
+  <div class="container">
+    <div class="grid items-start gap-10 lg:grid-cols-12">
+      <!-- Main Content (8 cols) -->
+      <article class="lg:col-span-8">
+        {hasBody ? (
+          <div class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm sm:p-10">
+            <PortableTextRenderer value={page.body} proseSize="base" />
+          </div>
+        ) : (
+          <div class="rounded-card border border-border-subtle bg-surface-muted/60 p-7 sm:p-10">
+            <h2 class="font-serif text-xl font-semibold text-ink-primary">{page.title}</h2>
+            <p class="mt-3 text-base leading-relaxed text-ink-muted">
+              {t.emptyStaticPageNotice}
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href={contactHref} class="btn-primary">{t.contact}</a>
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust">
+                {t.whatsappUs}
+              </a>
+            </div>
+          </div>
+        )}
+      </article>
+
+      <!-- Companion Sidebar (4 cols) -->
+      <aside class="space-y-6 lg:col-span-4 lg:sticky lg:top-24">
+        <div class="rounded-hero bg-surface-dark p-6 text-ink-inverse shadow-warm-md">
+          <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+            Jaipur · Delhi · Kerala
+          </p>
+          <h2 class="mt-2 font-serif text-lg font-semibold">
+            {lang === 'es' ? '¿Necesitas Aclarar Algún Detalle?' : 'Have Questions Before Booking?'}
+          </h2>
+          <p class="mt-2 text-xs leading-relaxed text-ink-inverse/80">
+            {lang === 'es'
+              ? 'Nuestro equipo responde personalmente tus dudas sobre reservas, seguros, visados y condiciones.'
+              : 'Reach founder Bhagwan Soni & our Jaipur operations desk anytime for clear answers before you travel.'}
+          </p>
+          <div class="mt-5 space-y-2.5">
+            <button
+              type="button"
+              class="btn-primary w-full"
+              data-enquiry-title={page.title}
+              @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+            >
+              {t.enquireNow}
+            </button>
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust w-full">
+              {t.whatsappUs}
+            </a>
+          </div>
+        </div>
+
+        {companionLinks.length > 0 && (
+          <nav
+            aria-label={t.footerLegal}
+            class="rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-sm"
+          >
+            <h2 class="font-serif text-base font-semibold text-ink-primary">{t.footerTrust}</h2>
+            <ul class="mt-4 space-y-2 text-sm">
+              {companionLinks.map((item) => (
+                <li>
+                  <a
+                    href={getDocumentPath('staticPage', item.slug, lang)}
+                    class="inline-flex items-center gap-1.5 text-ink-muted transition-colors hover:text-brand-primary"
+                  >
+                    <span class="text-brand-accent" aria-hidden="true">›</span>
+                    <span>{item.title}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </aside>
+    </div>
+  </div>
+</section>

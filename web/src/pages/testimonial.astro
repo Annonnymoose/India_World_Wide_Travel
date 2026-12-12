@@ -1,0 +1,45 @@
+---
+import TestimonialTemplate from '@/components/templates/TestimonialTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getSiteSettings,
+  getTestimonials,
+  getTourCategories,
+} from '@/lib/queries';
+import {
+  buildAggregateRatingJsonLd,
+  buildCanonicalUrl,
+  buildLocalBusinessJsonLd,
+} from '@/lib/seo';
+
+const lang = 'en' as const;
+
+const [siteSettings, categories, testimonials] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getTestimonials(lang),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.testimonial.en);
+const jsonLd = [
+  buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl }),
+  buildAggregateRatingJsonLd({
+    itemReviewedName: siteSettings?.brandName,
+    url: pageUrl,
+  }),
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title="Guest Testimonials & 5-Star Reviews"
+  description="Read verified TripAdvisor and Google reviews from families and couples who toured India with Bhagwan Soni and India World Wide Travel."
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="Guest Testimonials & Reviews"
+  jsonLd={jsonLd}
+>
+  <TestimonialTemplate lang={lang} testimonials={testimonials} siteSettings={siteSettings} />
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import CategoryHubTemplate from '@/components/templates/CategoryHubTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getSiteSettings,
+  getTourCategories,
+  getTourPackages,
+} from '@/lib/queries';
+import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
+
+const lang = 'en' as const;
+
+const [siteSettings, categories, tours] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getTourPackages(lang),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.categoryHub.en);
+const jsonLd = buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl });
+---
+
+<BaseLayout
+  lang={lang}
+  title="All India Tour Packages — Private Car & Driver"
+  description="Browse all private India tour categories and curated day-by-day itineraries with dedicated air-conditioned car and experienced local chauffeur."
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="India Tour Packages Hub"
+  jsonLd={jsonLd}
+>
+  <CategoryHubTemplate
+    lang={lang}
+    categories={categories}
+    tours={tours}
+    siteSettings={siteSettings}
+  />
+</BaseLayout>

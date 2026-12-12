@@ -1,0 +1,35 @@
+---
+import CarDriverTemplate from '@/components/templates/CarDriverTemplate.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { STATIC_HUB_ROUTES } from '@/lib/i18n';
+import {
+  getFleetVehicles,
+  getSiteSettings,
+  getTourCategories,
+} from '@/lib/queries';
+import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
+
+const lang = 'es' as const;
+
+const [siteSettings, categories, vehicles] = await Promise.all([
+  getSiteSettings(lang),
+  getTourCategories(lang),
+  getFleetVehicles(lang),
+]);
+
+const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.carAndDriver.es);
+const jsonLd = buildLocalBusinessJsonLd({ siteSettings, lang, pageUrl });
+---
+
+<BaseLayout
+  lang={lang}
+  title="Alquiler de Coche Privado con Chófer en la India — Flota Oficial"
+  description="Viaja por India en sedán, Toyota Innova Crysta, Force Urbania o minibús con aire acondicionado y chófer de confianza."
+  siteSettings={siteSettings}
+  categories={categories}
+  siteBrandName={siteSettings?.brandName}
+  pageTitleForEnquiry="Alquiler de Coche con Chófer en India"
+  jsonLd={jsonLd}
+>
+  <CarDriverTemplate lang={lang} vehicles={vehicles} siteSettings={siteSettings} />
+</BaseLayout>

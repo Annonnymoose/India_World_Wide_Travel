@@ -1,0 +1,110 @@
+---
+import { getResponsiveImageProps } from '@/lib/image';
+import type { SanityImageField } from '@/types/sanity';
+
+export interface Props {
+  image: SanityImageField | null | undefined;
+  alt?: string;
+  ratio?: '16:9' | '4:3' | '16:10' | '1:1' | 'auto';
+  sizes?: string;
+  widths?: number[];
+  defaultWidth?: number;
+  fit?: 'clip' | 'crop' | 'fill' | 'fillmax' | 'max' | 'scale' | 'min';
+  eager?: boolean;
+  class?: string;
+  imgClass?: string;
+  placeholderLabel?: string;
+}
+
+const {
+  image,
+  alt = '',
+  ratio = '16:10',
+  sizes = '(max-width: 768px) 100vw, 800px',
+  widths = [400, 800, 1200, 1600],
+  defaultWidth = 800,
+  fit = 'max',
+  eager = false,
+  class: wrapperClass = '',
+  imgClass = '',
+  placeholderLabel,
+} = Astro.props;
+
+const RATIO_CLASS_MAP: Record<NonNullable<Props['ratio']>, string> = {
+  '16:9': 'aspect-video',
+  '4:3': 'aspect-[4/3]',
+  '16:10': 'aspect-[16/10]',
+  '1:1': 'aspect-square',
+  auto: 'aspect-auto',
+};
+
+const NUMERIC_RATIO_MAP: Record<Exclude<NonNullable<Props['ratio']>, 'auto'>, number> = {
+  '16:9': 16 / 9,
+  '4:3': 4 / 3,
+  '16:10': 16 / 10,
+  '1:1': 1,
+};
+
+const aspectClass = RATIO_CLASS_MAP[ratio];
+const numericRatio = ratio === 'auto' ? undefined : NUMERIC_RATIO_MAP[ratio];
+
+const resolved = getResponsiveImageProps(image, {
+  altFallback: alt,
+  aspectRatio: numericRatio,
+  widths,
+  fit,
+  defaultWidth,
+});
+---
+
+{resolved ? (
+  <div
+    class:list={[
+      'relative overflow-hidden bg-surface-muted',
+      aspectClass,
+      wrapperClass,
+    ]}
+  >
+    <img
+      src={resolved.src}
+      srcset={resolved.srcset}
+      sizes={sizes}
+      alt={resolved.alt}
+      width={resolved.width}
+      height={resolved.height}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding={eager ? 'sync' : 'async'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class:list={['h-full w-full object-cover', imgClass]}
+    />
+  </div>
+) : (
+  <div
+    role={alt ? 'img' : undefined}
+    aria-label={alt || undefined}
+    aria-hidden={alt ? undefined : 'true'}
+    class:list={[
+      'relative flex flex-col items-center justify-center overflow-hidden border border-border-subtle bg-gradient-to-br from-surface-canvas via-surface-muted to-[#E6DDD0] p-4 text-center text-ink-muted',
+      ratio === 'auto' ? 'aspect-video' : aspectClass,
+      wrapperClass,
+    ]}
+  >
+    <svg
+      class="mb-2 h-8 w-8 text-brand-accent/70"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      aria-hidden="true"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"
+      />
+    </svg>
+    <span class="text-xs font-medium tracking-wide text-ink-muted/90">
+      {placeholderLabel || alt || 'Curated editorial photograph pending'}
+    </span>
+  </div>
+)}

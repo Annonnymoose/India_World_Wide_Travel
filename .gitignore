@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Sanity Studio build & temp
+studio/.sanity/
+studio/dist/
+
+# Astro static site build & generated types
+web/.astro/
+web/dist/
+
+
+# Migration caches & generated artifacts (optional: keep or ignore)
+scripts/migration/.cache/
+scripts/migration/output/*.ndjson
+scripts/migration/output/scraped-raw.json
+scripts/migration/output/discovered-urls.json
+
+# Environment variables
+.env
+.env.*
+.env.example
+
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+
+india-world-wide-travel
+photos_example
+scripts/migration/output/migration-report.md
+scripts/migration/output/image-audit.json

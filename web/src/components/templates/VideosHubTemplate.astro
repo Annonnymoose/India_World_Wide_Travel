@@ -1,0 +1,154 @@
+---
+import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import {
+  buildWhatsAppUrl,
+  STATIC_HUB_ROUTES,
+  UI_STRINGS,
+} from '@/lib/i18n';
+import type { Locale, MediaGalleryItem, SiteSettings } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  videos: MediaGalleryItem[];
+  siteSettings?: SiteSettings | null;
+}
+
+const { lang, videos = [], siteSettings } = Astro.props;
+const t = UI_STRINGS[lang];
+const homeHref = STATIC_HUB_ROUTES.home[lang];
+const galleryHref = STATIC_HUB_ROUTES.photoGallery[lang];
+const pageTitle =
+  lang === 'es' ? 'Videos de Viajes por la India' : 'India Tour Videos & Guest Stories';
+
+const whatsappHref = buildWhatsAppUrl({
+  phone: siteSettings?.whatsappNumber,
+  lang,
+  pageTitle,
+});
+
+const validVideos = videos.filter(
+  (item) => item.mediaType === 'video' && typeof item.youtubeId === 'string' && item.youtubeId.trim().length > 0
+);
+---
+
+<section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
+  <div class="container">
+    <Breadcrumbs
+      items={[
+        { label: t.breadcrumbsHome, href: homeHref },
+        { label: t.videos },
+      ]}
+    />
+
+    <div class="mt-5 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+      <div class="max-w-3xl">
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+          {siteSettings?.brandName || 'India World Wide Travel'}
+        </p>
+        <h1 class="mt-2 font-serif text-display-lg leading-tight text-ink-primary sm:text-display-xl">
+          {pageTitle}
+        </h1>
+        <p class="mt-4 text-body-lg leading-relaxed text-ink-muted">
+          {lang === 'es'
+            ? 'Explora recorridos reales, vehículos privados y momentos memorables en la India con reproducción ligera bajo demanda.'
+            : 'Watch real route highlights, private vehicle walk-throughs, and guest experiences—loaded on demand when you click play.'}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a href={galleryHref} class="btn-secondary">{t.gallery}</a>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust">
+          {t.whatsappUs}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="border-t border-border-subtle bg-surface-muted/50 py-12 lg:py-16">
+  <div class="container">
+    {validVideos.length > 0 ? (
+      <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        {validVideos.map((video) => {
+          const ytId = video.youtubeId!.trim();
+          const watchUrl = video.youtubeUrl?.trim() || `https://www.youtube.com/watch?v=${ytId}`;
+          const posterUrl = `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`;
+
+          return (
+            <article class="card-surface flex flex-col overflow-hidden" x-data="{ playing: false }">
+              <div class="relative aspect-video w-full overflow-hidden bg-surface-dark">
+                <button
+                  type="button"
+                  x-show="!playing"
+                  @click="playing = true"
+                  class="group relative block h-full w-full text-left focus-visible:outline-brand-primary"
+                  aria-label={`${t.playVideoLabel}: ${video.title}`}
+                >
+                  <img
+                    src={posterUrl}
+                    alt={video.title}
+                    loading="lazy"
+                    decoding="async"
+                    width="480"
+                    height="360"
+                    class="h-full w-full object-cover opacity-90 transition-transform duration-500 group-hover:scale-105 group-hover:opacity-100"
+                  />
+                  <span class="absolute inset-0 flex items-center justify-center bg-ink-primary/25 transition-colors group-hover:bg-ink-primary/35">
+                    <span class="inline-flex h-14 w-14 items-center justify-center rounded-full bg-brand-primary text-white shadow-warm-lg transition-transform duration-200 group-hover:scale-110">
+                      <svg class="ml-0.5 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M8 5.14v14l11-7-11-7z" />
+                      </svg>
+                    </span>
+                  </span>
+                </button>
+
+                <template x-if="playing">
+                  <iframe
+                    src={`https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0`}
+                    title={video.title}
+                    class="h-full w-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen
+                  ></iframe>
+                </template>
+              </div>
+
+              <div class="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <h2 class="font-serif text-lg font-semibold leading-snug text-ink-primary">
+                    {video.title}
+                  </h2>
+                  {video.caption && (
+                    <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-ink-muted">
+                      {video.caption}
+                    </p>
+                  )}
+                </div>
+
+                <div class="mt-4 flex items-center justify-between border-t border-border-subtle/80 pt-3 text-xs">
+                  {video.locationTag ? (
+                    <span class="font-medium text-brand-primary">{video.locationTag}</span>
+                  ) : (
+                    <span />
+                  )}
+                  <a
+                    href={watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="font-semibold text-ink-muted hover:text-brand-primary hover:underline"
+                  >
+                    {t.watchOnYouTube} ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    ) : (
+      <div class="rounded-card border border-border-subtle bg-surface-card p-8 text-center">
+        <p class="text-base text-ink-muted">{t.emptyStaticPageNotice}</p>
+      </div>
+    )}
+  </div>
+</section>

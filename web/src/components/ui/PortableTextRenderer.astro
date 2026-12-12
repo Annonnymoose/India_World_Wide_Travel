@@ -1,0 +1,71 @@
+---
+import { PortableText } from '@portabletext/astro';
+import type { ComponentProps } from 'astro/types';
+import PortableTextImage from './PortableTextImage.astro';
+import PortableTextLink from './PortableTextLink.astro';
+import {
+  hasInternalPortableTextLinks,
+  normalizePortableTextLinks,
+} from '@/lib/portableTextLinks';
+import { getKnownInternalPaths } from '@/lib/queries';
+import type { Locale, PortableTextContent } from '@/types/sanity';
+
+type PtProps = ComponentProps<typeof PortableText>;
+
+export interface Props {
+  value: PortableTextContent | string | null | undefined;
+  lang?: Locale;
+  class?: string;
+  proseSize?: 'sm' | 'base' | 'lg';
+}
+
+const { value, lang, class: extraClass = '', proseSize = 'base' } = Astro.props;
+
+const resolvedLang: Locale =
+  lang ||
+  (Astro.url.pathname === '/es' || Astro.url.pathname.startsWith('/es/') ? 'es' : 'en');
+
+const components = {
+  type: {
+    image: PortableTextImage,
+  },
+  mark: {
+    link: PortableTextLink,
+  },
+};
+
+const sizeClass =
+  proseSize === 'lg' ? 'prose-lg' : proseSize === 'sm' ? 'prose-sm' : 'prose-base';
+
+const rawBlocks: PortableTextContent | null = Array.isArray(value) ? value : null;
+const rawText: string | null =
+  typeof value === 'string'
+    ? value.replace(/\[email(?:\s|\u00a0)*protected\]/gi, 'info@indiaworldwidetravel.com')
+    : null;
+
+const validInternalPaths =
+  rawBlocks && hasInternalPortableTextLinks(rawBlocks)
+    ? await getKnownInternalPaths()
+    : undefined;
+
+const normalizedBlocks = rawBlocks
+  ? normalizePortableTextLinks(rawBlocks, resolvedLang, validInternalPaths)
+  : null;
+
+const hasContent = normalizedBlocks
+  ? normalizedBlocks.length > 0
+  : Boolean(rawText && rawText.trim().length > 0);
+---
+
+{hasContent && (
+  <div class:list={['prose prose-sandstone max-w-none', sizeClass, extraClass]}>
+    {normalizedBlocks ? (
+      <PortableText
+        value={normalizedBlocks as unknown as PtProps['value']}
+        components={components as unknown as PtProps['components']}
+      />
+    ) : (
+      <p>{rawText}</p>
+    )}
+  </div>
+)}
