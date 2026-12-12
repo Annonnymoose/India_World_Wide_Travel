@@ -1,0 +1,9 @@
+{
+    "name": "india-world-wide-travel",
+    "compatibility_date": "2026-12-12",
+    "assets": {
+        "directory": "./web/dist",
+        "not_found_handling": "404-page",
+        "html_handling": "drop-trailing-slash"
+    }
+}
