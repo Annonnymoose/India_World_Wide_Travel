@@ -15,9 +15,11 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  h6 {
     font-family: 'Fraunces', Georgia, serif;
-    color: #231A14;
+    color: inherit;
     font-variation-settings: 'SOFT' 50, 'WONK' 0;
   }
 

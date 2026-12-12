@@ -258,6 +258,12 @@ export interface UiChromeDictionary {
   switchLanguageLabel: string;
   switchLanguageShort: string;
   enquireNow: string;
+  headerTours: string;
+  headerCarDriver: string;
+  headerGuides: string;
+  headerAbout: string;
+  headerContact: string;
+  headerEnquire: string;
   whatsappUs: string;
   customizeTrip: string;
   allPackages: string;
@@ -363,6 +369,12 @@ export const UI_STRINGS: Record<Locale, UiChromeDictionary> = {
     switchLanguageLabel: 'Español',
     switchLanguageShort: 'ES',
     enquireNow: 'Enquire Now',
+    headerTours: 'Tours',
+    headerCarDriver: 'Car & Driver',
+    headerGuides: 'Guides',
+    headerAbout: 'About Us',
+    headerContact: 'Contact',
+    headerEnquire: 'Enquire Now',
     whatsappUs: 'WhatsApp Us',
     customizeTrip: 'Customize Your Tour',
     allPackages: 'Tour Packages',
@@ -466,6 +478,12 @@ export const UI_STRINGS: Record<Locale, UiChromeDictionary> = {
     switchLanguageLabel: 'English',
     switchLanguageShort: 'EN',
     enquireNow: 'Solicitar Presupuesto',
+    headerTours: 'Tours',
+    headerCarDriver: 'Coche y Chofer',
+    headerGuides: 'Guías',
+    headerAbout: 'Nosotros',
+    headerContact: 'Contacto',
+    headerEnquire: 'Consultar',
     whatsappUs: 'WhatsApp',
     customizeTrip: 'Tour Personalizado',
     allPackages: 'Circuitos por India',

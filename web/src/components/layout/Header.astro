@@ -50,26 +50,26 @@ const enquiryTriggerTitle = pageTitle || brandName;
 ---
 
 <header
-  x-data="{ mobileOpen: false, toursOpen: false }"
-  @keydown.escape.window="toursOpen = false; if (mobileOpen) { mobileOpen = false; }"
+  x-data="{ mobileOpen: false }"
+  @keydown.escape.window="if (mobileOpen) { mobileOpen = false; }"
   class="sticky top-0 z-40 border-b border-border-subtle bg-surface-canvas/95 backdrop-blur-md"
 >
   <div class="container flex h-20 items-center justify-between gap-4">
     <!-- Brand Wordmark -->
     <a
       href={homeHref}
-      class="group flex shrink-0 items-center gap-3 text-ink-primary focus-visible:outline-brand-primary"
+      class="group flex shrink-0 items-center gap-2.5 text-ink-primary focus-visible:outline-brand-primary"
     >
       <span
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary font-serif text-sm font-bold tracking-tight text-white shadow-warm-sm transition-colors group-hover:bg-brand-primary-hover"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary font-serif text-sm font-bold tracking-tight text-white shadow-warm-sm transition-colors group-hover:bg-brand-primary-hover"
       >
         IW
       </span>
       <span class="flex flex-col leading-tight">
-        <span class="font-serif text-base font-semibold tracking-tight text-ink-primary sm:text-lg">
+        <span class="whitespace-nowrap font-serif text-base font-semibold tracking-tight text-ink-primary xl:text-lg">
           {brandName}
         </span>
-        <span class="hidden text-[11px] font-medium tracking-wide text-ink-muted sm:block">
+        <span class="hidden whitespace-nowrap text-[11px] font-medium tracking-wide text-ink-muted xl:block">
           {lang === 'es' ? 'Viajes Privados · Jaipur' : 'Private Car & Driver Tours · Jaipur'}
         </span>
       </span>
@@ -78,30 +78,33 @@ const enquiryTriggerTitle = pageTitle || brandName;
     <!-- Single-Tier Desktop Navigation -->
     <nav
       aria-label={lang === 'es' ? 'Navegación principal' : 'Main navigation'}
-      class="hidden items-center gap-6 lg:flex"
+      class="hidden items-center gap-4 lg:flex xl:gap-6"
     >
       <!-- Tours Dropdown -->
       <div
-        class="relative"
-        @mouseenter="toursOpen = true"
-        @mouseleave="toursOpen = false"
+        x-data="{ open: false, closeTimer: null }"
+        class="relative flex h-20 shrink-0 items-center"
+        @mouseenter="clearTimeout(closeTimer); open = true"
+        @mouseleave="closeTimer = setTimeout(() => { open = false }, 150)"
+        @click.outside="clearTimeout(closeTimer); open = false"
+        @keydown.escape.window="clearTimeout(closeTimer); open = false"
       >
         <button
           type="button"
-          @click="toursOpen = !toursOpen"
-          :aria-expanded="toursOpen.toString()"
+          @click="clearTimeout(closeTimer); open = !open"
+          :aria-expanded="open.toString()"
           aria-haspopup="true"
           class:list={[
-            'inline-flex items-center gap-1.5 py-2 text-sm font-semibold transition-colors hover:text-brand-primary',
+            'inline-flex shrink-0 items-center gap-1 whitespace-nowrap py-2 text-sm font-semibold leading-none transition-colors duration-150 ease-out motion-reduce:transition-none hover:text-brand-primary',
             normPath.startsWith('/packages') || normPath.startsWith('/es/circuitos') || normPath === packagesHubHref
               ? 'text-brand-primary'
               : 'text-ink-primary',
           ]}
         >
-          <span>{t.allPackages}</span>
+          <span>{t.headerTours}</span>
           <svg
-            class="h-4 w-4 transition-transform duration-200"
-            :class="toursOpen ? 'rotate-180' : ''"
+            class="h-4 w-4 shrink-0 transition-transform duration-200 ease-out motion-reduce:transition-none"
+            :class="open ? 'rotate-180' : ''"
             viewBox="0 0 20 20"
             fill="currentColor"
             aria-hidden="true"
@@ -115,42 +118,56 @@ const enquiryTriggerTitle = pageTitle || brandName;
         </button>
 
         <div
-          x-show="toursOpen"
+          x-show="open"
           x-cloak
-          x-transition
-          class="absolute left-0 top-full w-72 rounded-card border border-border-subtle bg-surface-card p-3 shadow-warm-lg"
+          x-transition:enter="transition ease-out duration-200 motion-reduce:transition-none"
+          x-transition:enter-start="opacity-0 -translate-y-1.5 scale-[0.98]"
+          x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+          x-transition:leave="transition ease-in duration-150 motion-reduce:transition-none"
+          x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+          x-transition:leave-end="opacity-0 -translate-y-1 scale-[0.98]"
+          class="origin-top absolute left-0 top-full z-50 w-72 pt-2"
         >
-          <a
-            href={packagesHubHref}
-            class="mb-2 flex items-center justify-between rounded-lg bg-surface-muted/70 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-brand-primary transition-colors hover:bg-surface-muted"
-          >
-            <span>{t.allCategoriesCta}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-
-          <ul class="space-y-0.5">
-            {topCategories.map((cat) => (
-              <li>
-                <a
-                  href={getDocumentPath('tourCategory', cat.slug, lang)}
-                  class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink-primary transition-colors hover:bg-surface-canvas hover:text-brand-primary"
-                >
-                  <span class="truncate">{cat.title}</span>
-                  {typeof cat.tourCount === 'number' && cat.tourCount > 0 && (
-                    <span class="ml-2 shrink-0 text-xs text-ink-muted">{cat.tourCount}</span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
-
-          <div class="mt-2 border-t border-border-subtle pt-2">
+          <div class="rounded-card border border-border-subtle bg-surface-card p-3 shadow-warm-lg">
             <a
-              href={customizeHref}
-              class="block rounded-lg px-3 py-1.5 text-xs font-semibold text-brand-trust hover:bg-surface-canvas"
+              href={packagesHubHref}
+              class="group mb-2 flex items-center justify-between rounded-lg bg-surface-muted/70 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-brand-primary transition-colors duration-150 ease-out motion-reduce:transition-none hover:bg-surface-muted"
             >
-              {t.customizeTrip} →
+              <span>{t.allCategoriesCta}</span>
+              <span
+                class="inline-block transition-transform duration-150 ease-out motion-reduce:transition-none group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >→</span>
             </a>
+
+            <ul class="space-y-0.5">
+              {topCategories.map((cat) => (
+                <li>
+                  <a
+                    href={getDocumentPath('tourCategory', cat.slug, lang)}
+                    class="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink-primary transition-colors duration-150 ease-out motion-reduce:transition-none hover:bg-surface-canvas hover:text-brand-primary"
+                  >
+                    <span class="truncate">{cat.title}</span>
+                    {typeof cat.tourCount === 'number' && cat.tourCount > 0 && (
+                      <span class="ml-2 shrink-0 text-xs text-ink-muted">{cat.tourCount}</span>
+                    )}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-2 border-t border-border-subtle pt-2">
+              <a
+                href={customizeHref}
+                class="group flex items-center justify-between rounded-lg px-3 py-1.5 text-xs font-semibold text-brand-trust transition-colors duration-150 ease-out motion-reduce:transition-none hover:bg-surface-canvas"
+              >
+                <span>{t.customizeTrip}</span>
+                <span
+                  class="inline-block transition-transform duration-150 ease-out motion-reduce:transition-none group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                >→</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -158,53 +175,53 @@ const enquiryTriggerTitle = pageTitle || brandName;
       <a
         href={carDriverHref}
         class:list={[
-          'text-sm font-semibold transition-colors hover:text-brand-primary',
+          'inline-flex shrink-0 items-center whitespace-nowrap py-2 text-sm font-semibold leading-none transition-colors duration-150 ease-out motion-reduce:transition-none hover:text-brand-primary',
           normPath === carDriverHref ? 'text-brand-primary' : 'text-ink-primary',
         ]}
       >
-        {t.carAndDriver}
+        {t.headerCarDriver}
       </a>
 
       <a
         href={blogHref}
         class:list={[
-          'text-sm font-semibold transition-colors hover:text-brand-primary',
+          'inline-flex shrink-0 items-center whitespace-nowrap py-2 text-sm font-semibold leading-none transition-colors duration-150 ease-out motion-reduce:transition-none hover:text-brand-primary',
           normPath === blogHref ? 'text-brand-primary' : 'text-ink-primary',
         ]}
       >
-        {t.blog}
+        {t.headerGuides}
       </a>
 
       <a
         href={aboutHref}
         class:list={[
-          'text-sm font-semibold transition-colors hover:text-brand-primary',
+          'inline-flex shrink-0 items-center whitespace-nowrap py-2 text-sm font-semibold leading-none transition-colors duration-150 ease-out motion-reduce:transition-none hover:text-brand-primary',
           normPath === aboutHref ? 'text-brand-primary' : 'text-ink-primary',
         ]}
       >
-        {t.aboutUs}
+        {t.headerAbout}
       </a>
 
       <a
         href={contactHref}
         class:list={[
-          'text-sm font-semibold transition-colors hover:text-brand-primary',
+          'inline-flex shrink-0 items-center whitespace-nowrap py-2 text-sm font-semibold leading-none transition-colors duration-150 ease-out motion-reduce:transition-none hover:text-brand-primary',
           normPath === contactHref ? 'text-brand-primary' : 'text-ink-primary',
         ]}
       >
-        {t.contact}
+        {t.headerContact}
       </a>
     </nav>
 
     <!-- Desktop CTAs & Language Switcher -->
-    <div class="hidden items-center gap-2.5 lg:flex">
+    <div class="hidden shrink-0 items-center gap-2.5 lg:flex">
       <a
         href={alternateUrl}
         hreflang={lang === 'es' ? 'en' : 'es'}
-        class="inline-flex items-center gap-1.5 rounded-pill border border-border-subtle bg-surface-card px-3.5 py-2 text-xs font-semibold text-ink-primary transition-colors hover:border-brand-primary hover:text-brand-primary"
+        class="inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-pill border border-border-subtle bg-surface-card px-3.5 text-xs font-semibold leading-none text-ink-primary transition-colors duration-150 ease-out motion-reduce:transition-none hover:border-brand-primary hover:text-brand-primary"
         title={t.switchLanguageLabel}
       >
-        <svg class="h-3.5 w-3.5 text-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg class="h-3.5 w-3.5 shrink-0 text-brand-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
         </svg>
@@ -217,7 +234,7 @@ const enquiryTriggerTitle = pageTitle || brandName;
         rel="noopener noreferrer"
         aria-label={t.whatsappUs}
         title={t.whatsappUs}
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-trust/30 bg-surface-card text-brand-trust transition-colors hover:bg-brand-trust hover:text-white"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-trust/30 bg-surface-card text-brand-trust transition-colors duration-150 ease-out motion-reduce:transition-none hover:bg-brand-trust hover:text-white"
       >
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.82 14.01c-.25.7-1.44 1.34-2 1.42-.51.07-1.15.11-1.86-.12-.44-.14-1-.33-1.71-.64-3.01-1.3-4.97-4.35-5.12-4.55-.15-.2-1.22-1.63-1.22-3.11 0-1.48.77-2.21 1.05-2.51.28-.3.6-.38.8-.38.2 0 .4 0 .58.01.19.01.44-.07.69.53.25.6.85 2.09.92 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.32-.13.62.18.3.79 1.31 1.7 2.12 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.99.3.15.5.23.58.35.08.13.08.73-.17 1.43z" />
@@ -228,18 +245,18 @@ const enquiryTriggerTitle = pageTitle || brandName;
         type="button"
         data-enquiry-title={enquiryTriggerTitle}
         @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
-        class="btn-primary px-5 py-2.5"
+        class="btn-primary h-10 shrink-0 whitespace-nowrap px-5 py-0 text-sm leading-none transition-colors duration-150 ease-out motion-reduce:transition-none"
       >
-        {t.enquireNow}
+        {t.headerEnquire}
       </button>
     </div>
 
     <!-- Mobile Controls -->
-    <div class="flex items-center gap-2 lg:hidden">
+    <div class="flex shrink-0 items-center gap-2 lg:hidden">
       <a
         href={alternateUrl}
         hreflang={lang === 'es' ? 'en' : 'es'}
-        class="inline-flex items-center rounded-pill border border-border-subtle bg-surface-card px-3 py-1.5 text-xs font-semibold text-ink-primary"
+        class="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-pill border border-border-subtle bg-surface-card px-3 text-xs font-semibold leading-none text-ink-primary"
       >
         {t.switchLanguageShort}
       </a>
@@ -249,7 +266,7 @@ const enquiryTriggerTitle = pageTitle || brandName;
         @click="mobileOpen = !mobileOpen"
         :aria-expanded="mobileOpen.toString()"
         aria-label={t.menuToggle}
-        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-subtle bg-surface-card text-ink-primary"
+        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-card text-ink-primary"
       >
         <svg x-show="!mobileOpen" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />

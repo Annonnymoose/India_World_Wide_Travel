@@ -21,5 +21,9 @@
     "web:preview": "npm --workspace=web run preview",
     "web:check": "npm --workspace=web run check",
     "typecheck": "npm run studio:typecheck && npm --workspace=scripts/migration run typecheck && npm run web:check"
+  },
+  "allowScripts": {
+    "esbuild@0.25.6": true,
+    "esbuild@0.28.2": true
   }
 }

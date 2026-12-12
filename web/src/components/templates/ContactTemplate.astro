@@ -233,22 +233,22 @@ const whatsappHref = buildWhatsAppUrl({
           <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
             {lang === 'es' ? 'Atención Inmediata' : 'Direct Host Contact'}
           </p>
-          <h2 class="mt-2 font-serif text-xl font-semibold">
+          <h2 class="mt-2 font-serif text-xl font-semibold text-ink-inverse">
             {siteSettings?.founderName || 'Bhagwan Soni'} · India World Wide Travel
           </h2>
 
-          <dl class="mt-5 space-y-3 text-sm">
+          <dl class="mt-5 space-y-3 text-sm text-ink-inverse">
             <div>
-              <dt class="text-xs text-ink-inverse/65">WhatsApp / Telephone</dt>
-              <dd class="mt-0.5 font-semibold">
+              <dt class="text-xs text-ink-inverse/75">WhatsApp / Telephone</dt>
+              <dd class="mt-0.5 font-semibold text-ink-inverse">
                 <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="hover:text-brand-accent hover:underline">
                   {phone}
                 </a>
               </dd>
             </div>
             <div>
-              <dt class="text-xs text-ink-inverse/65">Email</dt>
-              <dd class="mt-0.5 font-semibold">
+              <dt class="text-xs text-ink-inverse/75">Email</dt>
+              <dd class="mt-0.5 font-semibold text-ink-inverse">
                 <a href={`mailto:${email}`} class="hover:text-brand-accent hover:underline">
                   {email}
                 </a>

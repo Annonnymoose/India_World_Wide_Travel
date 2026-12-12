@@ -121,10 +121,10 @@ const topCategories = categories.slice(0, 6);
 
         {topCategories.length > 0 && (
           <div class="pt-2">
-            <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-inverse/60">
+            <div class="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-inverse/80">
               {t.featuredCategories}
             </div>
-            <ul class="space-y-1.5 text-xs text-ink-inverse/75">
+            <ul class="space-y-1.5 text-xs text-ink-inverse/85">
               {topCategories.map((cat) => (
                 <li>
                   <a
@@ -165,7 +165,7 @@ const topCategories = categories.slice(0, 6);
                 <div class="font-semibold text-ink-inverse">
                   {office.label || office.city}
                 </div>
-                <div class="mt-0.5 text-ink-inverse/75">
+                <div class="mt-0.5 text-ink-inverse/85">
                   {office.address}
                   {office.city && !office.address?.includes(office.city) ? `, ${office.city}` : ''}
                   {office.postalCode ? ` ${office.postalCode}` : ''}
@@ -190,7 +190,7 @@ const topCategories = categories.slice(0, 6);
       </div>
     </div>
 
-    <div class="flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-ink-inverse/70 sm:flex-row sm:items-center">
+    <div class="flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-ink-inverse/85 sm:flex-row sm:items-center">
       <p>&copy; {new Date().getFullYear()} {t.footerCopyright}</p>
       <div class="flex items-center gap-4">
         <a href={STATIC_HUB_ROUTES.contact[lang]} class="hover:text-brand-accent">
