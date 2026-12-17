@@ -90,8 +90,8 @@ const highlights =
         <button
           type="button"
           class="btn-primary"
+          data-enquiry-trigger
           data-enquiry-title={pageTitle}
-          @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
         >
           {t.enquireNow}
         </button>
@@ -106,9 +106,9 @@ const highlights =
       </div>
     </div>
 
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
+    <div data-animate="stagger-grid" class="mt-10 grid gap-5 md:grid-cols-3">
       {highlights.map((item) => (
-        <div class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm">
+        <div data-animate-item="" class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm">
           <h2 class="font-serif text-lg font-semibold text-ink-primary">{item.title}</h2>
           <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.desc}</p>
         </div>
@@ -130,7 +130,7 @@ const highlights =
       </p>
     </div>
 
-    <div class="mt-9 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+    <div data-animate="stagger-grid" class="mt-9 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
       {vehicles.map((vehicle) => {
         const vehicleInquiryTitle =
           lang === 'es' ? `Alquiler con chófer: ${vehicle.name}` : `Car & Driver: ${vehicle.name}`;
@@ -140,7 +140,7 @@ const highlights =
           pageTitle: vehicleInquiryTitle,
         });
         return (
-          <article class="card-surface flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-warm-md">
+          <article data-animate-item="" class="card-surface flex flex-col overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-warm-md">
             <div class="relative overflow-hidden bg-surface-muted">
               <SanityImage
                 image={vehicle.image}
@@ -193,8 +193,8 @@ const highlights =
               <div class="mt-6 flex items-center gap-2.5 border-t border-border-subtle pt-4">
                 <button
                   type="button"
+                  data-enquiry-trigger
                   data-enquiry-title={vehicleInquiryTitle}
-                  @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
                   class="btn-primary flex-1 px-4 py-2.5 text-xs"
                 >
                   {t.enquireForVehicle}
@@ -215,7 +215,7 @@ const highlights =
       })}
     </div>
 
-    <div class="mt-14 rounded-hero bg-surface-dark p-7 text-ink-inverse shadow-warm-md sm:p-10" data-reveal>
+    <div class="mt-14 rounded-hero bg-surface-dark p-7 text-ink-inverse shadow-warm-md sm:p-10" data-animate="scale-in">
       <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
         <div>
           <h2 class="font-serif text-heading-md text-ink-inverse sm:text-2xl">

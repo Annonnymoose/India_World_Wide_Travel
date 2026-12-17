@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { buildWhatsAppUrl, STATIC_HUB_ROUTES } from '@/lib/i18n';
-import { getSiteSettings, getTourCategories } from '@/lib/queries';
+import { getNavTourCategories, getSiteSettings } from '@/lib/queries';
 
 const lang = 'en' as const;
 const [siteSettings, categories] = await Promise.all([
   getSiteSettings(lang),
-  getTourCategories(lang),
+  getNavTourCategories(lang),
 ]);
 
 const whatsappHref = buildWhatsAppUrl({
@@ -105,8 +105,8 @@ const whatsappHref = buildWhatsAppUrl({
           <button
             type="button"
             class="btn-primary"
+            data-enquiry-trigger
             data-enquiry-title="Assistance Finding a Tour"
-            @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
           >
             Enquire Now
           </button>

@@ -10,7 +10,7 @@ import type { Locale, SiteSettings, TourCategory } from '@/types/sanity';
 export interface Props {
   lang: Locale;
   siteSettings?: SiteSettings | null;
-  categories?: TourCategory[];
+  categories?: Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>;
   alternateUrl: string;
   currentPath: string;
   pageTitle?: string;
@@ -50,9 +50,21 @@ const enquiryTriggerTitle = pageTitle || brandName;
 ---
 
 <header
-  x-data="{ mobileOpen: false }"
-  @keydown.escape.window="if (mobileOpen) { mobileOpen = false; }"
-  class="sticky top-0 z-40 border-b border-border-subtle bg-surface-canvas/95 backdrop-blur-md"
+  id="site-header"
+  x-data="{
+    mobileOpen: false,
+    setMobileOpen(next) {
+      this.mobileOpen = Boolean(next);
+      if (this.mobileOpen) {
+        window.__siteMotion?.pauseScroll('mobile-nav');
+      } else {
+        window.__siteMotion?.resumeScroll('mobile-nav');
+      }
+    }
+  }"
+  @keydown.escape.window="if (mobileOpen) { setMobileOpen(false); }"
+  @click.outside="if (mobileOpen) { setMobileOpen(false); }"
+  class="fixed inset-x-0 top-0 z-40 border-b border-border-subtle bg-surface-canvas/95 backdrop-blur-md"
 >
   <div class="container flex h-20 items-center justify-between gap-4">
     <!-- Brand Wordmark -->
@@ -243,9 +255,9 @@ const enquiryTriggerTitle = pageTitle || brandName;
 
       <button
         type="button"
+        data-enquiry-trigger
         data-enquiry-title={enquiryTriggerTitle}
-        @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
-        class="btn-primary h-10 shrink-0 whitespace-nowrap px-5 py-0 text-sm leading-none transition-colors duration-150 ease-out motion-reduce:transition-none"
+        class="btn-primary h-10 shrink-0 whitespace-nowrap px-5 py-0 text-sm leading-none"
       >
         {t.headerEnquire}
       </button>
@@ -263,7 +275,7 @@ const enquiryTriggerTitle = pageTitle || brandName;
 
       <button
         type="button"
-        @click="mobileOpen = !mobileOpen"
+        @click="setMobileOpen(!mobileOpen)"
         :aria-expanded="mobileOpen.toString()"
         aria-label={t.menuToggle}
         class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border-subtle bg-surface-card text-ink-primary"
@@ -282,14 +294,21 @@ const enquiryTriggerTitle = pageTitle || brandName;
   <div
     x-show="mobileOpen"
     x-cloak
-    x-transition
-    class="border-t border-border-subtle bg-surface-canvas px-5 py-6 shadow-warm-lg lg:hidden"
+    x-transition:enter="transition ease-out duration-200 motion-reduce:transition-none"
+    x-transition:enter-start="opacity-0 -translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150 motion-reduce:transition-none"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 -translate-y-2"
+    @wheel.stop
+    @touchmove.stop
+    class="max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-border-subtle bg-surface-canvas px-5 py-6 shadow-warm-lg lg:hidden"
   >
     <div class="container space-y-5 px-0">
       <div class="space-y-1">
         <a
           href={packagesHubHref}
-          @click="mobileOpen = false"
+          @click="setMobileOpen(false)"
           class="block rounded-lg px-3 py-2 text-base font-semibold text-brand-primary"
         >
           {t.allPackages}
@@ -299,7 +318,7 @@ const enquiryTriggerTitle = pageTitle || brandName;
             {topCategories.slice(0, 6).map((cat) => (
               <a
                 href={getDocumentPath('tourCategory', cat.slug, lang)}
-                @click="mobileOpen = false"
+                @click="setMobileOpen(false)"
                 class="rounded-md px-3 py-1.5 text-sm text-ink-muted hover:bg-surface-muted hover:text-ink-primary"
               >
                 {cat.title}
@@ -310,19 +329,19 @@ const enquiryTriggerTitle = pageTitle || brandName;
       </div>
 
       <div class="grid grid-cols-2 gap-2 border-t border-border-subtle pt-4 text-sm font-semibold">
-        <a href={carDriverHref} @click="mobileOpen = false" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
+        <a href={carDriverHref} @click="setMobileOpen(false)" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
           {t.carAndDriver}
         </a>
-        <a href={blogHref} @click="mobileOpen = false" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
+        <a href={blogHref} @click="setMobileOpen(false)" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
           {t.blog}
         </a>
-        <a href={customizeHref} @click="mobileOpen = false" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
+        <a href={customizeHref} @click="setMobileOpen(false)" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
           {t.customizeTrip}
         </a>
-        <a href={aboutHref} @click="mobileOpen = false" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
+        <a href={aboutHref} @click="setMobileOpen(false)" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
           {t.aboutUs}
         </a>
-        <a href={contactHref} @click="mobileOpen = false" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
+        <a href={contactHref} @click="setMobileOpen(false)" class="rounded-lg px-3 py-2 text-ink-primary hover:bg-surface-muted">
           {t.contact}
         </a>
       </div>
@@ -330,8 +349,9 @@ const enquiryTriggerTitle = pageTitle || brandName;
       <div class="flex flex-col gap-2.5 border-t border-border-subtle pt-4 sm:flex-row">
         <button
           type="button"
+          data-enquiry-trigger
           data-enquiry-title={enquiryTriggerTitle}
-          @click="mobileOpen = false; $store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
+          @click="setMobileOpen(false)"
           class="btn-primary w-full"
         >
           {t.enquireNow}

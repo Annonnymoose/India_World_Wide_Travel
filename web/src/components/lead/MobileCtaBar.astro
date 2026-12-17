@@ -19,7 +19,10 @@ const enquiryTitle = pageTitle || siteSettings?.brandName || 'India World Wide T
 ---
 
 <div
-  class="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-surface-card/95 px-3 py-2.5 shadow-warm-lg backdrop-blur-md lg:hidden"
+  x-data
+  data-floating-cta
+  aria-hidden="true"
+  class="fixed inset-x-0 bottom-0 z-30 border-t border-border-subtle bg-surface-card/95 px-3 py-2.5 shadow-warm-lg backdrop-blur-md transition-all duration-300 ease-out motion-reduce:transition-none invisible opacity-0 translate-y-full pointer-events-none lg:hidden"
   role="region"
   aria-label={lang === 'es' ? 'Acciones rápidas' : 'Quick actions'}
 >
@@ -38,8 +41,8 @@ const enquiryTitle = pageTitle || siteSettings?.brandName || 'India World Wide T
 
     <button
       type="button"
+      data-enquiry-trigger
       data-enquiry-title={enquiryTitle}
-      @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
       class="btn-primary w-full px-3 py-2.5 text-xs sm:text-sm"
     >
       <span>{t.enquireNow}</span>

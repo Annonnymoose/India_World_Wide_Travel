@@ -1,11 +1,12 @@
 ---
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
-import PortableTextRenderer from '@/components/ui/PortableTextRenderer.astro';
+import CustomSelect from '@/components/ui/CustomSelect.astro';
 import {
   buildWhatsAppUrl,
   STATIC_HUB_ROUTES,
   UI_STRINGS,
 } from '@/lib/i18n';
+import { sanitizeEscapedText } from '@/lib/sanitizeText';
 import type { FleetVehicle, Locale, SiteSettings, StaticPage } from '@/types/sanity';
 
 export interface Props {
@@ -29,11 +30,40 @@ const accessKey =
   '';
 const phone = siteSettings?.whatsappNumber || siteSettings?.phone || '+91-9413901196';
 const email = siteSettings?.email || 'info@indiaworldwidetravel.com';
+const founderName = sanitizeEscapedText(siteSettings?.founderName) || 'Bhagwan Soni';
 const whatsappHref = buildWhatsAppUrl({
   phone,
   lang,
   pageTitle,
 });
+
+const includedItems =
+  lang === 'es'
+    ? [
+        'Coche privado con A/C y WiFi 4G gratuito',
+        'Chófer privado de confianza durante todo el viaje',
+        'Guías locales oficiales en cada ciudad clave',
+      ]
+    : [
+        'Private AC car with complimentary 4G WiFi',
+        'Experienced English-speaking private chauffeur',
+        'Curated licensed local city guides at stops',
+      ];
+
+const tailoringChecklist =
+  lang === 'es'
+    ? [
+        'Tus fechas de viaje, aeropuerto de entrada y duración',
+        'Tu ritmo ideal entre visitas culturales y descanso',
+        'Categoría hotelera preferida (Palacios, 5★, 4★ o 3★)',
+        'Intereses especiales (historia, safaris, gastronomía, bienestar)',
+      ]
+    : [
+        'Your travel dates, arrival city and duration',
+        'Comfortable pacing between sightseeing and rest days',
+        'Preferred hotel tier (Palaces, 5★, 4★ or boutique)',
+        'Personal interests (heritage, wildlife, culinary, wellness)',
+      ];
 
 const arrivalOptions =
   lang === 'es'
@@ -58,7 +88,7 @@ const arrivalOptions =
         'Flexible / Need Advice',
       ];
 
-const hotelOptions =
+const hotelOptions = (
   siteSettings?.customizedTourOptions?.hotelCategories &&
   siteSettings.customizedTourOptions.hotelCategories.length > 0
     ? siteSettings.customizedTourOptions.hotelCategories
@@ -76,9 +106,10 @@ const hotelOptions =
           '4 Star Boutique Comfort',
           '3 Star Clean & Family-Friendly',
           'Private Car Only (Hotels Not Required)',
-        ];
+        ]
+).map((opt) => sanitizeEscapedText(opt));
 
-const interestOptions =
+const interestOptions = (
   siteSettings?.customizedTourOptions?.interestOptions &&
   siteSettings.customizedTourOptions.interestOptions.length > 0
     ? siteSettings.customizedTourOptions.interestOptions
@@ -103,9 +134,10 @@ const interestOptions =
           'City/Shopping',
           'Safari',
           'Wellness & Ayurveda',
-        ];
+        ]
+).map((opt) => sanitizeEscapedText(opt));
 
-const vehicleOptions =
+const vehicleOptions = (
   fleet.length > 0
     ? fleet.map((v) =>
         v.seatingCapacity ? `${v.name} (${v.seatingCapacity})` : v.name
@@ -113,7 +145,8 @@ const vehicleOptions =
     : siteSettings?.customizedTourOptions?.vehicleOptions &&
         siteSettings.customizedTourOptions.vehicleOptions.length > 0
       ? siteSettings.customizedTourOptions.vehicleOptions
-      : ['Sedan AC (1–2 pax)', 'Toyota Innova Crysta (2–5 pax)', 'Force Urbania Luxury Van', 'Tempo Traveller'];
+      : ['Sedan AC (1–2 pax)', 'Toyota Innova Crysta (2–5 pax)', 'Force Urbania Luxury Van', 'Tempo Traveller']
+).map((opt) => sanitizeEscapedText(opt));
 ---
 
 <section class="bg-surface-canvas pb-8 pt-8 lg:pb-12 lg:pt-12">
@@ -143,7 +176,7 @@ const vehicleOptions =
 
 <section class="border-t border-border-subtle bg-surface-muted/50 py-12 lg:py-16">
   <div class="container">
-    <div class="grid items-start gap-10 lg:grid-cols-12">
+    <div data-pin-container class="grid items-start gap-10 lg:grid-cols-12">
       <!-- Single-Page Trip Builder Form (8 cols) -->
       <div
         class="rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-md sm:p-9 lg:col-span-8"
@@ -202,20 +235,20 @@ const vehicleOptions =
             </h2>
             <div class="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
-                <label for="ct-arrival" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
-                  {t.arrivalPlaceLabel} *
-                </label>
-                <select
+                <CustomSelect
                   id="ct-arrival"
-                  required
-                  x-model="arrivalPlace"
-                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
-                >
-                  <option value="">{t.selectPlaceholder}</option>
-                  {arrivalOptions.map((opt) => (
-                    <option value={opt}>{opt}</option>
-                  ))}
-                </select>
+                  name="arrival_place"
+                  label={t.arrivalPlaceLabel}
+                  required={true}
+                  searchable={true}
+                  variant="form"
+                  surface="canvas"
+                  alpineModel="arrivalPlace"
+                  value=""
+                  placeholder={t.selectPlaceholder}
+                  lang={lang}
+                  options={arrivalOptions.map((opt) => ({ value: opt, label: opt }))}
+                />
               </div>
 
               <div>
@@ -278,35 +311,39 @@ const vehicleOptions =
               </div>
 
               <div>
-                <label for="ct-hotel" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
-                  {t.formHotelCategory}
-                </label>
-                <select
+                <CustomSelect
                   id="ct-hotel"
-                  x-model="hotelCategory"
-                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
-                >
-                  <option value="">{t.selectPlaceholder}</option>
-                  {hotelOptions.map((opt) => (
-                    <option value={opt}>{opt}</option>
-                  ))}
-                </select>
+                  name="hotel_category"
+                  label={t.formHotelCategory}
+                  variant="form"
+                  surface="canvas"
+                  alpineModel="hotelCategory"
+                  value=""
+                  placeholder={t.selectPlaceholder}
+                  lang={lang}
+                  options={[
+                    { value: '', label: t.selectPlaceholder },
+                    ...hotelOptions.map((opt) => ({ value: opt, label: opt })),
+                  ]}
+                />
               </div>
 
               <div>
-                <label for="ct-vehicle" class="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary">
-                  {t.formVehiclePreference}
-                </label>
-                <select
+                <CustomSelect
                   id="ct-vehicle"
-                  x-model="vehiclePreference"
-                  class="w-full rounded-lg border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-sm text-ink-primary focus:border-brand-primary focus:outline-none"
-                >
-                  <option value="">{t.selectPlaceholder}</option>
-                  {vehicleOptions.map((opt) => (
-                    <option value={opt}>{opt}</option>
-                  ))}
-                </select>
+                  name="vehicle_preference"
+                  label={t.formVehiclePreference}
+                  variant="form"
+                  surface="canvas"
+                  alpineModel="vehiclePreference"
+                  value=""
+                  placeholder={t.selectPlaceholder}
+                  lang={lang}
+                  options={[
+                    { value: '', label: t.selectPlaceholder },
+                    ...vehicleOptions.map((opt) => ({ value: opt, label: opt })),
+                  ]}
+                />
               </div>
             </div>
           </div>
@@ -426,60 +463,108 @@ const vehicleOptions =
         </form>
       </div>
 
-      <!-- Planning Reassurance Sidebar (4 cols) -->
-      <aside class="space-y-6 lg:col-span-4 lg:sticky lg:top-24">
-        <div class="rounded-hero bg-surface-dark p-6 text-ink-inverse shadow-warm-md sm:p-7">
-          <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
-            {lang === 'es' ? 'Cómo Trabajamos' : 'How Custom Planning Works'}
-          </p>
-          <h2 class="mt-2 font-serif text-xl font-semibold text-ink-inverse">
-            {lang === 'es' ? 'Diseñado sin Prisas ni Compromisos' : 'Personal Route Craft From Jaipur'}
-          </h2>
-          <ol class="mt-5 space-y-3.5 text-sm text-ink-inverse/90">
-            <li class="flex gap-3">
-              <span class="font-serif font-bold text-brand-accent">01</span>
-              <span>
-                {lang === 'es'
-                  ? 'Revisamos tus fechas, tiempos reales de carretera y aeropuerto de entrada.'
-                  : 'We check real driving times and seasonal weather for your exact arrival dates.'}
-              </span>
-            </li>
-            <li class="flex gap-3">
-              <span class="font-serif font-bold text-brand-accent">02</span>
-              <span>
-                {lang === 'es'
-                  ? 'Te enviamos un itinerario día por día con desglose transparente del coche, chófer y hoteles.'
-                  : 'You receive a clear day-by-day plan and transparent private-car pricing within 24 hours.'}
-              </span>
-            </li>
-            <li class="flex gap-3">
-              <span class="font-serif font-bold text-brand-accent">03</span>
-              <span>
-                {lang === 'es'
-                  ? 'Ajustamos cada etapa juntos hasta que el ritmo sea perfecto para ti.'
-                  : 'We refine hotels, guides, and rest days together until the pace feels effortless.'}
-              </span>
-            </li>
-          </ol>
+      <!-- Compact Structured Sidebar Cards (4 cols) + Offcanvas Details Trigger -->
+      <aside class="lg:col-span-4">
+        <div data-pin-sidebar class="space-y-4 lg:sticky lg:top-24">
+          <!-- Card 1: What's Included -->
+          <div class="rounded-card border border-border-subtle bg-surface-card p-5 shadow-warm-sm sm:p-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+              {lang === 'es' ? 'Siempre Incluido' : 'Every Journey Includes'}
+            </p>
+            <h2 class="mt-1 font-serif text-lg font-semibold text-ink-primary">
+              {lang === 'es' ? 'Qué Incluye tu Circuito' : "What's Included"}
+            </h2>
+            <ul class="mt-3.5 space-y-2.5 text-sm text-ink-muted">
+              {includedItems.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-brand-trust" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                  <span class="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <div class="mt-6 border-t border-white/15 pt-5 space-y-2.5">
-            <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust w-full">
-              {t.whatsappUs}: {phone}
-            </a>
-            <a
-              href={packagesHubHref}
-              class="inline-flex w-full items-center justify-center rounded-pill border border-white/25 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-ink-inverse transition-colors hover:border-brand-accent hover:text-brand-accent"
+          <!-- Card 2: How We Tailor Your Route + Offcanvas Drawer Trigger -->
+          <div class="rounded-card border border-border-subtle bg-surface-card p-5 shadow-warm-sm sm:p-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+              {lang === 'es' ? 'Diseño Personalizado' : 'Bespoke Route Design'}
+            </p>
+            <h2 class="mt-1 font-serif text-lg font-semibold text-ink-primary">
+              {lang === 'es' ? 'Cómo Diseñamos tu Ruta' : 'How We Tailor Your Route'}
+            </h2>
+            <ul class="mt-3.5 space-y-2.5 text-sm text-ink-muted">
+              {tailoringChecklist.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-accent" aria-hidden="true" />
+                  <span class="leading-snug">{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <button
+              type="button"
+              @click="$store.planningDrawer.open()"
+              class="btn-secondary mt-5 w-full justify-center gap-2 py-2.5 text-xs"
             >
-              {t.allPackages}
-            </a>
+              <span>
+                {lang === 'es' ? 'Ver Detalles Completos' : 'Read Full Trip Planning Details'}
+              </span>
+              <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Card 3: Direct Jaipur Specialist Contact -->
+          <div class="rounded-card bg-surface-dark p-5 text-ink-inverse shadow-warm-md sm:p-6">
+            <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
+              {lang === 'es' ? 'Especialista Directo en Jaipur' : 'Direct Jaipur Specialist Contact'}
+            </p>
+            <h2 class="mt-1 font-serif text-lg font-semibold text-ink-inverse">
+              {founderName}
+            </h2>
+            <p class="mt-1.5 text-xs leading-relaxed text-ink-inverse/80">
+              {lang === 'es'
+                ? 'Presupuesto privado punto por punto y respuesta directa en menos de 24 horas.'
+                : 'Itemized private-car quote & day-by-day route guidance within 24 hours.'}
+            </p>
+
+            <div class="mt-3.5 space-y-1 text-xs text-ink-inverse/90">
+              <p>
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-brand-accent hover:underline">
+                  WhatsApp / Tel: {phone}
+                </a>
+              </p>
+              <p>
+                <a href={`mailto:${email}`} class="text-ink-inverse/80 hover:text-brand-accent hover:underline">
+                  {email}
+                </a>
+              </p>
+            </div>
+
+            <div class="mt-4 space-y-2 border-t border-white/15 pt-4">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" class="btn-trust w-full py-2.5 text-xs">
+                {t.whatsappUs}
+              </a>
+              <a
+                href={packagesHubHref}
+                class="inline-flex w-full items-center justify-center rounded-pill border border-white/25 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-ink-inverse transition-colors hover:border-brand-accent hover:text-brand-accent"
+              >
+                {t.allPackages}
+              </a>
+            </div>
           </div>
         </div>
-
-        {staticPage?.body && staticPage.body.length > 0 && (
-          <div class="rounded-card border border-border-subtle bg-surface-card p-6 shadow-warm-sm">
-            <PortableTextRenderer value={staticPage.body} proseSize="sm" />
-          </div>
-        )}
       </aside>
     </div>
   </div>

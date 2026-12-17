@@ -107,9 +107,9 @@ const validPhotos: PreparedPhoto[] = photos
 <section class="border-t border-border-subtle bg-surface-muted/50 py-12 lg:py-16">
   <div class="container">
     {validPhotos.length > 0 ? (
-      <div class="pswp-gallery grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div data-animate="stagger-grid" class="pswp-gallery grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {validPhotos.map((item) => (
-          <figure class="card-surface overflow-hidden">
+          <figure data-animate-item="" class="card-surface overflow-hidden">
             <a
               href={item.href}
               data-pswp-width={String(item.width)}

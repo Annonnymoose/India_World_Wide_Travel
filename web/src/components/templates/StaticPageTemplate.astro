@@ -9,6 +9,12 @@ import {
   UI_STRINGS,
 } from '@/lib/i18n';
 import { hasSanityImage } from '@/lib/image';
+import {
+  hasInternalPortableTextLinks,
+  normalizePortableTextLinks,
+} from '@/lib/portableTextLinks';
+import { getKnownInternalPaths } from '@/lib/queries';
+import { normalizeExperiencePortableTextBlock } from '@/lib/sanitizeText';
 import type {
   Locale,
   PortableTextContent,
@@ -50,6 +56,15 @@ function hasPortableTextContent(body: PortableTextContent | null | undefined): b
 
 const hasBody = hasPortableTextContent(page.body);
 const hasHero = hasSanityImage(page.heroImage);
+const rawFounderBio = Array.isArray(siteSettings?.founderBio) ? siteSettings.founderBio : [];
+const normalizedFounderBio =
+  rawFounderBio.length > 0
+    ? normalizePortableTextLinks(
+        rawFounderBio,
+        lang,
+        hasInternalPortableTextLinks(rawFounderBio) ? await getKnownInternalPaths() : undefined
+      ).map((block) => normalizeExperiencePortableTextBlock(block))
+    : [];
 const founderName = siteSettings?.founderName?.trim() || 'Bhagwan Soni';
 const founderTitle =
   siteSettings?.founderTitle?.trim() ||
@@ -120,7 +135,7 @@ const companionLinks = siblingPages
     <div class="container">
       <div class="grid items-center gap-8 rounded-hero border border-border-subtle bg-surface-card p-6 shadow-warm-md sm:p-10 lg:grid-cols-12 lg:gap-12">
         <div class="lg:col-span-5">
-          <div class="mx-auto max-w-sm overflow-hidden rounded-hero border border-border-subtle bg-surface-muted shadow-warm-sm">
+          <div data-speed="0.96" class="mx-auto max-w-sm overflow-hidden rounded-hero border border-border-subtle bg-surface-muted shadow-warm-sm">
             <SanityImage
               image={siteSettings?.founderPhoto || siteSettings?.aboutSectionImage}
               alt={founderName}
@@ -144,9 +159,9 @@ const companionLinks = siblingPages
           </h2>
           <p class="mt-1 text-base font-medium text-brand-accent">{founderTitle}</p>
 
-          {siteSettings?.founderBio && siteSettings.founderBio.length > 0 && (
+          {normalizedFounderBio.length > 0 && (
             <div class="mt-5">
-              <PortableTextRenderer value={siteSettings.founderBio} proseSize="base" />
+              <PortableTextRenderer value={normalizedFounderBio} proseSize="base" alreadyNormalized={true} />
             </div>
           )}
 
@@ -154,8 +169,8 @@ const companionLinks = siblingPages
             <button
               type="button"
               class="btn-primary"
+              data-enquiry-trigger
               data-enquiry-title={page.title}
-              @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
             >
               {t.enquireNow}
             </button>
@@ -174,7 +189,7 @@ const companionLinks = siblingPages
 
 <section class="border-t border-border-subtle bg-surface-canvas pb-16 pt-10 lg:pb-24 lg:pt-12">
   <div class="container">
-    <div class="grid items-start gap-10 lg:grid-cols-12">
+    <div data-pin-container class="grid items-start gap-10 lg:grid-cols-12">
       <!-- Main Content (8 cols) -->
       <article class="lg:col-span-8">
         {hasBody ? (
@@ -198,7 +213,8 @@ const companionLinks = siblingPages
       </article>
 
       <!-- Companion Sidebar (4 cols) -->
-      <aside class="space-y-6 lg:col-span-4 lg:sticky lg:top-24">
+      <aside class="lg:col-span-4">
+        <div data-pin-sidebar class="space-y-6 lg:sticky lg:top-24">
         <div class="rounded-hero bg-surface-dark p-6 text-ink-inverse shadow-warm-md">
           <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
             Jaipur · Delhi · Kerala
@@ -215,8 +231,8 @@ const companionLinks = siblingPages
             <button
               type="button"
               class="btn-primary w-full"
+              data-enquiry-trigger
               data-enquiry-title={page.title}
-              @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
             >
               {t.enquireNow}
             </button>
@@ -247,6 +263,7 @@ const companionLinks = siblingPages
             </ul>
           </nav>
         )}
+        </div>
       </aside>
     </div>
   </div>

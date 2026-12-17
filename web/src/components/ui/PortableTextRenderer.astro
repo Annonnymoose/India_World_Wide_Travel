@@ -1,12 +1,16 @@
 ---
 import { PortableText } from '@portabletext/astro';
 import type { ComponentProps } from 'astro/types';
+import PortableTextBlock from './PortableTextBlock.astro';
 import PortableTextImage from './PortableTextImage.astro';
 import PortableTextLink from './PortableTextLink.astro';
+import PortableTextList from './PortableTextList.astro';
+import PortableTextListItem from './PortableTextListItem.astro';
 import {
   hasInternalPortableTextLinks,
   normalizePortableTextLinks,
 } from '@/lib/portableTextLinks';
+import { sanitizeEscapedText, sanitizePortableTextBlocks } from '@/lib/sanitizeText';
 import { getKnownInternalPaths } from '@/lib/queries';
 import type { Locale, PortableTextContent } from '@/types/sanity';
 
@@ -17,9 +21,16 @@ export interface Props {
   lang?: Locale;
   class?: string;
   proseSize?: 'sm' | 'base' | 'lg';
+  alreadyNormalized?: boolean;
 }
 
-const { value, lang, class: extraClass = '', proseSize = 'base' } = Astro.props;
+const {
+  value,
+  lang,
+  class: extraClass = '',
+  proseSize = 'base',
+  alreadyNormalized = false,
+} = Astro.props;
 
 const resolvedLang: Locale =
   lang ||
@@ -32,6 +43,9 @@ const components = {
   mark: {
     link: PortableTextLink,
   },
+  block: PortableTextBlock,
+  list: PortableTextList,
+  listItem: PortableTextListItem,
 };
 
 const sizeClass =
@@ -39,17 +53,17 @@ const sizeClass =
 
 const rawBlocks: PortableTextContent | null = Array.isArray(value) ? value : null;
 const rawText: string | null =
-  typeof value === 'string'
-    ? value.replace(/\[email(?:\s|\u00a0)*protected\]/gi, 'info@indiaworldwidetravel.com')
-    : null;
+  typeof value === 'string' ? sanitizeEscapedText(value) : null;
 
 const validInternalPaths =
-  rawBlocks && hasInternalPortableTextLinks(rawBlocks)
+  !alreadyNormalized && rawBlocks && hasInternalPortableTextLinks(rawBlocks)
     ? await getKnownInternalPaths()
     : undefined;
 
 const normalizedBlocks = rawBlocks
-  ? normalizePortableTextLinks(rawBlocks, resolvedLang, validInternalPaths)
+  ? alreadyNormalized
+    ? sanitizePortableTextBlocks(rawBlocks)
+    : normalizePortableTextLinks(rawBlocks, resolvedLang, validInternalPaths)
   : null;
 
 const hasContent = normalizedBlocks

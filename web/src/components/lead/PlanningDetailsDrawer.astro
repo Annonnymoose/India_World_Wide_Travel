@@ -1,0 +1,148 @@
+---
+import PortableTextRenderer from '@/components/ui/PortableTextRenderer.astro';
+import { buildWhatsAppUrl, UI_STRINGS } from '@/lib/i18n';
+import type { Locale, SiteSettings, StaticPage } from '@/types/sanity';
+
+export interface Props {
+  lang: Locale;
+  siteSettings?: SiteSettings | null;
+  staticPage?: StaticPage | null;
+}
+
+const { lang, siteSettings, staticPage } = Astro.props;
+const t = UI_STRINGS[lang];
+const phone = siteSettings?.whatsappNumber || siteSettings?.phone || '+91-9413901196';
+const email = siteSettings?.email || 'info@indiaworldwidetravel.com';
+const drawerTitle =
+  lang === 'es' ? 'Detalles Completos de Planificación' : 'Full Trip Planning Details';
+const drawerEyebrow =
+  lang === 'es' ? 'Guía del Viaje a Medida' : 'Custom Planning Guide';
+const closeLabel = lang === 'es' ? 'Cerrar panel de detalles' : 'Close details drawer';
+const whatsappHref = buildWhatsAppUrl({
+  phone,
+  lang,
+  pageTitle: staticPage?.title || drawerTitle,
+});
+const hasSanityBody = Boolean(staticPage?.body && staticPage.body.length > 0);
+---
+
+<div
+  x-data
+  x-show="$store.planningDrawer.isOpen"
+  x-cloak
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="planning-drawer-heading"
+  @keydown.escape.window="if ($store.planningDrawer.isOpen) $store.planningDrawer.close()"
+  @click.self="$store.planningDrawer.close()"
+  x-transition:enter="transition ease-out duration-300"
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-200"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  class="fixed inset-0 z-50 flex justify-end bg-ink-primary/65 backdrop-blur-sm"
+>
+  <div
+    x-show="$store.planningDrawer.isOpen"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="translate-x-full"
+    x-transition:enter-end="translate-x-0"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="translate-x-0"
+    x-transition:leave-end="translate-x-full"
+    @wheel.stop
+    @touchmove.stop
+    class="relative flex h-full w-full max-w-lg flex-col border-l border-border-subtle bg-surface-canvas shadow-warm-lg"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-start justify-between gap-4 border-b border-border-subtle bg-surface-card px-6 py-5 sm:px-7">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-brand-primary">
+          {drawerEyebrow}
+        </p>
+        <h2
+          id="planning-drawer-heading"
+          class="mt-1 font-serif text-xl font-semibold text-ink-primary sm:text-2xl"
+        >
+          {drawerTitle}
+        </h2>
+      </div>
+
+      <button
+        id="planning-drawer-close"
+        type="button"
+        @click="$store.planningDrawer.close()"
+        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border-subtle bg-surface-canvas text-ink-muted transition-colors hover:border-brand-primary hover:text-brand-primary"
+        aria-label={closeLabel}
+      >
+        <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Scrollable Drawer Body -->
+    <div class="flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-7">
+      {hasSanityBody ? (
+        <PortableTextRenderer value={staticPage?.body} lang={lang} proseSize="sm" />
+      ) : (
+        <div class="prose prose-sandstone prose-sm max-w-none">
+          {lang === 'es' ? (
+            <>
+              <p>
+                Cada circuito privado de India World Wide Travel se diseña desde cero en nuestra oficina de Jaipur para adaptarse exactamente a tus fechas, presupuesto y preferencias de ritmo.
+              </p>
+              <h3>¿Cómo preparamos tu propuesta?</h3>
+              <ul>
+                <li>Verificamos tiempos reales de conducción por carretera, enlaces ferroviarios o vuelos domésticos según tu aeropuerto de entrada y salida.</li>
+                <li>Seleccionamos hoteles boutique, antiguos palacios heritage o resorts de 3, 4 o 5 estrellas disponibles para tus noches exactas.</li>
+                <li>Asignamos un coche moderno con aire acondicionado, WiFi 4G y un chófer experimentado que cuida cada detalle del recorrido.</li>
+                <li>Recibes un presupuesto transparente punto por punto en menos de 24 horas, sin compromiso.</li>
+              </ul>
+            </>
+          ) : (
+            <>
+              <p>
+                Every private journey crafted by India World Wide Travel is built around your exact dates, arrival airport, hotel tier, and comfort pace—with zero rushed group schedules.
+              </p>
+              <h3>What our Jaipur planning team prepares for you</h3>
+              <ul>
+                <li>Realistic drive times, domestic flights or train links tailored to your arrival city and total trip length.</li>
+                <li>Curated accommodation matches across Heritage Palaces, 5-star luxury properties, or clean boutique stays.</li>
+                <li>A dedicated late-model AC car with complimentary 4G WiFi, experienced chauffeur, and licensed city guides where requested.</li>
+                <li>Clear day-by-day proposal and transparent itemized pricing delivered within 24 hours with zero obligation.</li>
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+
+    <!-- Drawer Footer -->
+    <div class="border-t border-border-subtle bg-surface-card px-6 py-4 sm:px-7">
+      <div class="flex flex-wrap items-center gap-3">
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-trust flex-1 justify-center text-xs"
+        >
+          {t.whatsappUs}
+        </a>
+        <button
+          type="button"
+          @click="$store.planningDrawer.close()"
+          class="btn-secondary flex-1 justify-center text-xs"
+        >
+          {lang === 'es' ? 'Volver al Formulario' : 'Back to Trip Form'}
+        </button>
+      </div>
+      <p class="mt-2.5 text-center text-xs text-ink-muted">
+        <a href={`mailto:${email}`} class="underline-offset-2 hover:text-brand-primary hover:underline">
+          {email}
+        </a>
+      </p>
+    </div>
+  </div>
+</div>

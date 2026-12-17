@@ -3,9 +3,10 @@ import ContactTemplate from '@/components/templates/ContactTemplate.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { STATIC_HUB_ROUTES } from '@/lib/i18n';
 import {
+  getKnownInternalPaths,
+  getNavTourCategories,
   getSiteSettings,
   getStaticPageBySlug,
-  getTourCategories,
 } from '@/lib/queries';
 import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
 
@@ -13,8 +14,9 @@ const lang = 'es' as const;
 
 const [siteSettings, categories, staticPage] = await Promise.all([
   getSiteSettings(lang),
-  getTourCategories(lang),
+  getNavTourCategories(lang),
   getStaticPageBySlug(lang, 'contacto'),
+  getKnownInternalPaths(),
 ]);
 
 const pageUrl = buildCanonicalUrl(STATIC_HUB_ROUTES.contact.es);

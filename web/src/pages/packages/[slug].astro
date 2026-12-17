@@ -3,6 +3,7 @@ import CategoryArchiveTemplate from '@/components/templates/CategoryArchiveTempl
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getDocumentPath } from '@/lib/i18n';
 import {
+  getKnownInternalPaths,
   getSiteSettings,
   getTourCategories,
   getTourPackages,
@@ -27,6 +28,7 @@ export async function getStaticPaths() {
     getSiteSettings(lang),
     getTourCategories(lang),
     getTourPackages(lang),
+    getKnownInternalPaths(),
   ]);
 
   return allCategories

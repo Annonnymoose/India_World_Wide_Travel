@@ -3,9 +3,10 @@ import TourDetailTemplate from '@/components/templates/TourDetailTemplate.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getDocumentPath } from '@/lib/i18n';
 import {
+  getKnownInternalPaths,
+  getNavTourCategories,
   getRelatedToursForTour,
   getSiteSettings,
-  getTourCategories,
   getTourPackages,
 } from '@/lib/queries';
 import {
@@ -18,7 +19,7 @@ import type { SiteSettings, TourCategory, TourPackage } from '@/types/sanity';
 export interface Props {
   tour: TourPackage;
   relatedTours: TourPackage[];
-  categories: TourCategory[];
+  categories: Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>;
   siteSettings: SiteSettings | null;
 }
 
@@ -26,8 +27,9 @@ export async function getStaticPaths() {
   const lang = 'es' as const;
   const [siteSettings, categories, allTours] = await Promise.all([
     getSiteSettings(lang),
-    getTourCategories(lang),
+    getNavTourCategories(lang),
     getTourPackages(lang),
+    getKnownInternalPaths(),
   ]);
 
   return allTours

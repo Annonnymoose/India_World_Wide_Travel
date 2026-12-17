@@ -10,7 +10,7 @@ import type { Locale, SiteSettings, TourCategory } from '@/types/sanity';
 export interface Props {
   lang: Locale;
   siteSettings?: SiteSettings | null;
-  categories?: TourCategory[];
+  categories?: Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>;
   alternateUrl: string;
   pageTitle?: string;
 }
@@ -70,7 +70,7 @@ const offices = siteSettings?.offices || [];
 const topCategories = categories.slice(0, 6);
 ---
 
-<footer class="mt-auto bg-surface-dark pb-24 pt-14 text-ink-inverse lg:pb-12">
+<footer class="mt-auto bg-surface-dark pb-16 pt-14 text-ink-inverse lg:pb-12">
   <div class="container space-y-12">
     <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
       <!-- Brand & Direct Host Credentials -->
@@ -84,8 +84,8 @@ const topCategories = categories.slice(0, 6);
 
         <p class="text-sm leading-relaxed text-ink-inverse/80">
           {lang === 'es'
-            ? `Circuitos privados con chófer liderados personalmente por ${founderName} desde Jaipur. Más de 30 años guiando a familias y parejas por la India con total transparencia.`
-            : `Private car & driver tours hosted personally by ${founderName} from Jaipur. Over 30 years guiding families and couples safely across India with transparent hospitality.`}
+            ? `Circuitos privados con chófer liderados personalmente por ${founderName} desde Jaipur. Más de 10 años guiando a familias y parejas por la India con total transparencia.`
+            : `Private car & driver tours hosted personally by ${founderName} from Jaipur. 10+ years guiding families and couples safely across India with transparent hospitality.`}
         </p>
 
         <div class="inline-flex items-center gap-2 rounded-pill border border-brand-accent/40 bg-white/5 px-3 py-1 text-xs font-semibold text-brand-accent">
@@ -180,8 +180,8 @@ const topCategories = categories.slice(0, 6);
         <div class="pt-1">
           <button
             type="button"
+            data-enquiry-trigger
             data-enquiry-title={pageTitle || brandName}
-            @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
             class="btn-primary w-full"
           >
             {t.enquireNow}

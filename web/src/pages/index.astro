@@ -4,9 +4,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import {
   getFeaturedTours,
   getFleetVehicles,
+  getKnownInternalPaths,
   getSiteSettings,
   getTestimonials,
-  getTourCategories,
+  getTourCategoryCards,
 } from '@/lib/queries';
 import {
   buildAggregateRatingJsonLd,
@@ -18,10 +19,11 @@ const lang = 'en' as const;
 
 const [siteSettings, categories, featuredTours, fleet, testimonials] = await Promise.all([
   getSiteSettings(lang),
-  getTourCategories(lang),
+  getTourCategoryCards(lang),
   getFeaturedTours(lang, 6),
   getFleetVehicles(lang),
   getTestimonials(lang),
+  getKnownInternalPaths(),
 ]);
 
 const pageUrl = buildCanonicalUrl('/');

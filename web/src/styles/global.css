@@ -3,13 +3,41 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --header-height: 5rem;
+  }
+
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
   html {
     background-color: #FAF7F2;
     color: #231A14;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Prevent native smooth-scroll from fighting GSAP ScrollSmoother */
+  html.js-smoother-active {
+    scroll-behavior: auto !important;
+  }
+
+  /* When ScrollSmoother + ScrollTrigger pin sidebars on desktop, disable CSS sticky so they never fight */
+  @media (min-width: 1024px) {
+    html.js-smoother-active [data-pin-sidebar] {
+      position: static !important;
+    }
   }
 
   h1,
@@ -45,22 +73,124 @@
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-warm-sm transition-colors duration-200 hover:bg-brand-primary-hover focus-visible:outline-brand-primary;
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand-primary px-6 py-3 text-sm font-semibold text-white shadow-warm-sm transition-all duration-150 ease-out active:scale-[0.97] hover:bg-brand-primary-hover focus-visible:outline-brand-primary motion-reduce:transition-none;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-border-subtle bg-surface-card px-6 py-3 text-sm font-semibold text-ink-primary transition-colors duration-200 hover:border-brand-primary hover:text-brand-primary;
+    @apply inline-flex items-center justify-center gap-2 rounded-pill border border-border-subtle bg-surface-card px-6 py-3 text-sm font-semibold text-ink-primary transition-all duration-150 ease-out active:scale-[0.97] hover:border-brand-primary hover:text-brand-primary motion-reduce:transition-none;
   }
 
   .btn-trust {
-    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand-trust px-6 py-3 text-sm font-semibold text-white shadow-warm-sm transition-opacity duration-200 hover:opacity-95;
+    @apply inline-flex items-center justify-center gap-2 rounded-pill bg-brand-trust px-6 py-3 text-sm font-semibold text-white shadow-warm-sm transition-all duration-150 ease-out active:scale-[0.97] hover:opacity-95 motion-reduce:transition-none;
   }
 
   .card-surface {
     @apply rounded-card border border-border-subtle bg-surface-card shadow-warm-sm;
   }
+
+  /* Responsive editorial table styling inside Portable Text */
+  .prose-sandstone table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border: 1px solid #DDD4C6;
+    border-radius: 0.875rem;
+    background-color: #FAF7F2;
+  }
+
+  .prose-sandstone thead {
+    background-color: #EFE9DF;
+  }
+
+  .prose-sandstone th,
+  .prose-sandstone td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #DDD4C6;
+    font-size: 0.875rem;
+    vertical-align: top;
+  }
+
+  .prose-sandstone th {
+    font-weight: 600;
+    color: #231A14;
+  }
+}
+
+/* Desktop first-viewport lock for homepage Hero + dark stats divider */
+@media (min-width: 1024px) {
+  .hero-first-screen {
+    min-height: calc(100vh - var(--header-height, 5rem));
+    min-height: calc(100svh - var(--header-height, 5rem));
+  }
+}
+
+/* Warm sandstone GPU-accelerated shimmer skeleton */
+@keyframes skeletonShimmer {
+  0% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #EFE9DF;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate3d(-100%, 0, 0);
+  background: linear-gradient(
+    90deg,
+    rgba(239, 233, 223, 0) 0%,
+    rgba(250, 247, 242, 0.78) 50%,
+    rgba(239, 233, 223, 0) 100%
+  );
+  animation: skeletonShimmer 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none !important;
+    display: none;
+  }
+}
+
+/* Progressive image reveal: only hides decoding lazy images once head boot confirms JS */
+img[data-progressive-img] {
+  transition: opacity 300ms ease-out;
+}
+
+html.js-skeleton-ready img[data-progressive-img]:not(.is-loaded) {
+  opacity: 0;
+}
+
+html.js-skeleton-ready img[data-progressive-img].is-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img[data-progressive-img] {
+    opacity: 1 !important;
+    transition: none !important;
+  }
 }
 
 [x-cloak] {
   display: none !important;
+}
+
+@media (pointer: coarse) {
+  [data-custom-scrollbar] {
+    display: none !important;
+  }
 }

@@ -2,6 +2,8 @@
 import CategoryCard from '@/components/cards/CategoryCard.astro';
 import TourCard from '@/components/cards/TourCard.astro';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
+import CustomSelect from '@/components/ui/CustomSelect.astro';
+import Skeleton from '@/components/ui/Skeleton.astro';
 import { STATIC_HUB_ROUTES, UI_STRINGS } from '@/lib/i18n';
 import type { Locale, SiteSettings, TourCategory, TourPackage } from '@/types/sanity';
 
@@ -49,8 +51,8 @@ const pageIntro =
         <button
           type="button"
           class="btn-primary"
+          data-enquiry-trigger
           data-enquiry-title={pageHeading}
-          @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
         >
           {t.enquireNow}
         </button>
@@ -67,7 +69,7 @@ const pageIntro =
         <h2 class="font-serif text-heading-md text-ink-primary sm:text-2xl">
           {t.featuredCategories}
         </h2>
-        <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div data-animate="stagger-grid" class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category) => (
             <CategoryCard category={category} lang={lang} />
           ))}
@@ -102,7 +104,7 @@ const pageIntro =
                 id="hub-tour-search"
                 type="search"
                 x-model="searchQuery"
-                @input="applyFilters()"
+                @input.debounce.180ms="applyFilters(true)"
                 placeholder={t.searchPlaceholder}
                 class="w-full rounded-pill border border-border-subtle bg-surface-canvas px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 focus:border-brand-primary focus:outline-none"
               />
@@ -119,7 +121,7 @@ const pageIntro =
                 ].map((opt) => (
                   <button
                     type="button"
-                    @click={`durationBucket = '${opt.id}'; applyFilters()`}
+                    @click={`durationBucket = '${opt.id}'; applyFilters(true)`}
                     :class={`durationBucket === '${opt.id}' ? 'bg-brand-primary text-white border-brand-primary' : 'bg-surface-canvas text-ink-muted border-border-subtle hover:border-brand-primary hover:text-brand-primary'`}
                     class="rounded-pill border px-3 py-1.5 text-xs font-semibold transition-colors"
                   >
@@ -130,22 +132,43 @@ const pageIntro =
             </div>
 
             <div class="lg:col-span-2">
-              <label for="hub-tour-sort" class="sr-only">{t.sortLabel}</label>
-              <select
+              <CustomSelect
                 id="hub-tour-sort"
-                x-model="sortBy"
-                @change="applyFilters()"
-                class="w-full rounded-pill border border-border-subtle bg-surface-canvas px-3.5 py-2.5 text-xs font-semibold text-ink-primary focus:border-brand-primary focus:outline-none"
-              >
-                <option value="featured">{t.sortFeatured}</option>
-                <option value="days-asc">{t.sortDurationAsc}</option>
-                <option value="days-desc">{t.sortDurationDesc}</option>
-              </select>
+                name="sort_by"
+                label={t.sortLabel}
+                labelSrOnly={true}
+                variant="filter"
+                surface="canvas"
+                alpineModel="sortBy"
+                onChange="applyFilters(true)"
+                value="featured"
+                lang={lang}
+                options={[
+                  { value: 'featured', label: t.sortFeatured },
+                  { value: 'days-asc', label: t.sortDurationAsc },
+                  { value: 'days-desc', label: t.sortDurationDesc },
+                ]}
+              />
             </div>
           </div>
         </div>
 
-        <div class="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          x-show="isFiltering"
+          x-cloak
+          aria-hidden="true"
+          class="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3"
+        >
+          {Array.from({ length: 3 }).map(() => (
+            <Skeleton variant="card" ratio="16:10" />
+          ))}
+        </div>
+
+        <div
+          x-show="!isFiltering"
+          data-animate="stagger-grid"
+          class="mt-8 grid gap-7 md:grid-cols-2 lg:grid-cols-3"
+        >
           {tours.map((tour) => (
             <TourCard tour={tour} lang={lang} enableFilterAttrs={true} />
           ))}

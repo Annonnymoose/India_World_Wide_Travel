@@ -1,0 +1,52 @@
+---
+import { usePortableText } from '@portabletext/astro';
+import type { BlockProps } from '@portabletext/astro/types';
+
+export type Props = BlockProps;
+
+const props = Astro.props;
+const { node, index: _index, isInline: _isInline, ...attrs } = props;
+const style = node.style || 'normal';
+const { getUnknownComponent } = usePortableText(node);
+const UnknownStyle = getUnknownComponent();
+---
+
+{style === 'h1' ? (
+  <h1 {...attrs} class="font-serif text-2xl font-semibold text-ink-primary sm:text-3xl">
+    <slot />
+  </h1>
+) : style === 'h2' ? (
+  <h2 {...attrs} class="mt-8 mb-3 font-serif text-xl font-semibold leading-snug text-ink-primary sm:text-2xl scroll-mt-28">
+    <slot />
+  </h2>
+) : style === 'h3' ? (
+  <h3 {...attrs} class="mt-7 mb-3 flex items-center gap-2.5 border-b border-border-subtle/70 pb-2 font-serif text-lg font-semibold leading-snug text-ink-primary sm:text-xl">
+    <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-brand-accent" aria-hidden="true"></span>
+    <span><slot /></span>
+  </h3>
+) : style === 'h4' ? (
+  <h4 {...attrs} class="mt-5 mb-2 font-serif text-base font-semibold text-ink-primary">
+    <slot />
+  </h4>
+) : style === 'h5' ? (
+  <h5 {...attrs} class="mt-4 mb-1.5 font-serif text-sm font-semibold uppercase tracking-wide text-brand-primary">
+    <slot />
+  </h5>
+) : style === 'h6' ? (
+  <h6 {...attrs} class="mt-4 mb-1.5 font-serif text-xs font-semibold uppercase tracking-wider text-ink-muted">
+    <slot />
+  </h6>
+) : style === 'blockquote' ? (
+  <blockquote
+    {...attrs}
+    class="not-prose my-6 rounded-r-card border-l-4 border-brand-accent bg-surface-muted/60 px-5 py-4 font-serif text-base italic leading-relaxed text-ink-primary sm:text-lg"
+  >
+    <slot />
+  </blockquote>
+) : style === 'normal' ? (
+  <p {...attrs} class="leading-relaxed text-ink-primary/90">
+    <slot />
+  </p>
+) : (
+  <UnknownStyle {...props}><slot /></UnknownStyle>
+)}

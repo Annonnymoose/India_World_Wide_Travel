@@ -47,6 +47,7 @@ const searchHaystack = [
 ---
 
 <article
+  data-animate-item=""
   data-tour-card={enableFilterAttrs ? '' : undefined}
   data-days={enableFilterAttrs && resolvedDays ? String(resolvedDays) : undefined}
   data-search={enableFilterAttrs ? searchHaystack : undefined}
@@ -99,8 +100,8 @@ const searchHaystack = [
 
       <button
         type="button"
+        data-enquiry-trigger
         data-enquiry-title={tour.title}
-        @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
         class="rounded-pill border border-brand-primary/30 bg-surface-canvas px-3.5 py-1.5 text-xs font-semibold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
       >
         {t.enquireNow}

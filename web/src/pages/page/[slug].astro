@@ -3,9 +3,10 @@ import StaticPageTemplate from '@/components/templates/StaticPageTemplate.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { getDocumentPath, STATIC_PAGE_DEDICATED_HUB_SLUGS } from '@/lib/i18n';
 import {
+  getKnownInternalPaths,
+  getNavTourCategories,
   getSiteSettings,
   getStaticPages,
-  getTourCategories,
 } from '@/lib/queries';
 import { buildCanonicalUrl, buildLocalBusinessJsonLd } from '@/lib/seo';
 import type { SiteSettings, StaticPage, TourCategory } from '@/types/sanity';
@@ -13,7 +14,7 @@ import type { SiteSettings, StaticPage, TourCategory } from '@/types/sanity';
 export interface Props {
   page: StaticPage;
   siblingPages: StaticPage[];
-  categories: TourCategory[];
+  categories: Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>;
   siteSettings: SiteSettings | null;
 }
 
@@ -21,8 +22,9 @@ export async function getStaticPaths() {
   const lang = 'en' as const;
   const [siteSettings, categories, allPages] = await Promise.all([
     getSiteSettings(lang),
-    getTourCategories(lang),
+    getNavTourCategories(lang),
     getStaticPages(lang),
+    getKnownInternalPaths(),
   ]);
 
   const utilityPages = allPages.filter((page) => {

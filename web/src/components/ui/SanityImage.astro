@@ -1,4 +1,5 @@
 ---
+import Skeleton from '@/components/ui/Skeleton.astro';
 import { getResponsiveImageProps } from '@/lib/image';
 import type { SanityImageField } from '@/types/sanity';
 
@@ -59,12 +60,20 @@ const resolved = getResponsiveImageProps(image, {
 
 {resolved ? (
   <div
+    data-progressive-media={!eager ? '' : undefined}
     class:list={[
       'relative overflow-hidden bg-surface-muted',
       aspectClass,
       wrapperClass,
     ]}
   >
+    {!eager && (
+      <Skeleton
+        variant="image"
+        ratio={ratio}
+        class="pointer-events-none absolute inset-0 z-0 transition-opacity duration-300"
+      />
+    )}
     <img
       src={resolved.src}
       srcset={resolved.srcset}
@@ -75,7 +84,12 @@ const resolved = getResponsiveImageProps(image, {
       loading={eager ? 'eager' : 'lazy'}
       decoding={eager ? 'sync' : 'async'}
       fetchpriority={eager ? 'high' : 'auto'}
-      class:list={['h-full w-full object-cover', imgClass]}
+      data-progressive-img={!eager ? '' : undefined}
+      class:list={[
+        'relative z-10 h-full w-full object-cover',
+        !eager ? 'opacity-100' : '',
+        imgClass,
+      ]}
     />
   </div>
 ) : (

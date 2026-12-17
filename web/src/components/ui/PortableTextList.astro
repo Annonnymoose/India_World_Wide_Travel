@@ -1,0 +1,35 @@
+---
+import type { ListProps } from '@portabletext/astro/types';
+
+export type Props = ListProps;
+
+const { node, index: _index, isInline: _isInline, ...attrs } = Astro.props;
+const listType = node.listItem;
+const isNested = (node.level || 1) > 1;
+---
+
+{listType === 'number' ? (
+  <ol
+    {...attrs}
+    class:list={[
+      'not-prose my-4 list-none space-y-2.5 [counter-reset:pt-step]',
+      isNested ? 'pl-6' : 'pl-0',
+    ]}
+  >
+    <slot />
+  </ol>
+) : listType === 'menu' ? (
+  <menu {...attrs} class="my-4 space-y-2 pl-4">
+    <slot />
+  </menu>
+) : (
+  <ul
+    {...attrs}
+    class:list={[
+      'not-prose my-4 list-none space-y-2.5',
+      isNested ? 'pl-6' : 'pl-0',
+    ]}
+  >
+    <slot />
+  </ul>
+)}

@@ -11,9 +11,9 @@ import '@/styles/global.css';
 import Footer from '@/components/layout/Footer.astro';
 import Header from '@/components/layout/Header.astro';
 import EnquiryModal from '@/components/lead/EnquiryModal.astro';
-import MobileCtaBar from '@/components/lead/MobileCtaBar.astro';
+import FloatingWhatsApp from '@/components/lead/FloatingWhatsApp.astro';
 import { UI_STRINGS } from '@/lib/i18n';
-import { getSiteSettings, getTourCategories } from '@/lib/queries';
+import { getNavTourCategories, getSiteSettings } from '@/lib/queries';
 import {
   resolvePageSeo,
   serializeJsonLd,
@@ -36,7 +36,7 @@ export interface Props {
   fallbackImage?: SanityImageField | null;
   translations?: TranslationRef[] | null;
   siteSettings?: SiteSettings | null;
-  categories?: TourCategory[];
+  categories?: Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>;
   siteBrandName?: string;
   pageTitleForEnquiry?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
@@ -58,7 +58,7 @@ const {
 
 const [resolvedSettings, resolvedCategories] = await Promise.all([
   passedSettings !== undefined ? Promise.resolve(passedSettings) : getSiteSettings(lang),
-  passedCategories !== undefined ? Promise.resolve(passedCategories) : getTourCategories(lang),
+  passedCategories !== undefined ? Promise.resolve(passedCategories) : getNavTourCategories(lang),
 ]);
 
 const brandName = siteBrandName || resolvedSettings?.brandName || 'India World Wide Travel';
@@ -112,9 +112,86 @@ const activeContextTitle = pageTitleForEnquiry || title || brandName;
       <script type="application/ld+json" set:html={serializeJsonLd(schema)} />
     ))}
 
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced) {
+          root.classList.add('js-skeleton-ready');
+        }
+
+        function markLoaded(img) {
+          if (!img || img.nodeName !== 'IMG' || !img.hasAttribute('data-progressive-img')) return;
+          if (img.classList.contains('is-loaded')) return;
+          img.classList.add('is-loaded');
+          var container = img.closest('[data-progressive-media]');
+          if (container) {
+            var skel = container.querySelector('[data-skeleton]');
+            if (skel) {
+              skel.classList.remove('skeleton-shimmer');
+              skel.classList.add('opacity-0');
+              window.setTimeout(function () {
+                if (skel.parentNode) skel.parentNode.removeChild(skel);
+              }, 320);
+            }
+          }
+        }
+
+        function sweepAll() {
+          var imgs = document.querySelectorAll('img[data-progressive-img]');
+          for (var i = 0; i < imgs.length; i++) {
+            if (imgs[i].complete) {
+              markLoaded(imgs[i]);
+            }
+          }
+        }
+
+        document.addEventListener('load', function (e) { markLoaded(e.target); }, true);
+        document.addEventListener('error', function (e) { markLoaded(e.target); }, true);
+
+        if ('MutationObserver' in window && document.readyState === 'loading') {
+          var obs = new MutationObserver(function (mutations) {
+            for (var m = 0; m < mutations.length; m++) {
+              var added = mutations[m].addedNodes;
+              for (var n = 0; n < added.length; n++) {
+                var node = added[n];
+                if (node && node.nodeType === 1) {
+                  if (node.nodeName === 'IMG' && node.hasAttribute('data-progressive-img') && node.complete) {
+                    markLoaded(node);
+                  } else if (node.querySelectorAll) {
+                    var nested = node.querySelectorAll('img[data-progressive-img]');
+                    for (var k = 0; k < nested.length; k++) {
+                      if (nested[k].complete) markLoaded(nested[k]);
+                    }
+                  }
+                }
+              }
+            }
+          });
+          obs.observe(root, { childList: true, subtree: true });
+          document.addEventListener('DOMContentLoaded', function () {
+            obs.disconnect();
+            sweepAll();
+          }, { once: true });
+        } else {
+          document.addEventListener('DOMContentLoaded', sweepAll, { once: true });
+        }
+
+        window.addEventListener('pageshow', sweepAll);
+      })();
+    </script>
+
+    <noscript>
+      <style>
+        img[data-progressive-img] { opacity: 1 !important; }
+        [data-skeleton] { display: none !important; }
+        [data-guide-overflow] { display: block !important; }
+      </style>
+    </noscript>
+
     <slot name="head" />
   </head>
-  <body class="flex min-h-screen flex-col bg-surface-canvas font-sans text-ink-primary">
+  <body class="bg-surface-canvas font-sans text-ink-primary">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-brand-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -122,6 +199,7 @@ const activeContextTitle = pageTitleForEnquiry || title || brandName;
       {t.skipToContent}
     </a>
 
+    <!-- Fixed Site Header & Mobile Navigation Drawer (outside #smooth-wrapper) -->
     <slot name="header">
       <Header
         lang={lang}
@@ -133,27 +211,48 @@ const activeContextTitle = pageTitleForEnquiry || title || brandName;
       />
     </slot>
 
-    <main id="main-content" class="flex-1">
-      <slot />
-    </main>
+    <!-- GSAP ScrollSmoother Viewport & Content Wrapper -->
+    <div id="smooth-wrapper">
+      <div id="smooth-content" class="flex min-h-screen flex-col">
+        <main id="main-content" class="flex-1 pt-20">
+          <slot />
+        </main>
 
-    <slot name="footer">
-      <Footer
-        lang={lang}
-        siteSettings={resolvedSettings}
-        categories={resolvedCategories}
-        alternateUrl={seoMeta.alternateUrl}
-        pageTitle={activeContextTitle}
-      />
-    </slot>
+        <slot name="footer">
+          <Footer
+            lang={lang}
+            siteSettings={resolvedSettings}
+            categories={resolvedCategories}
+            alternateUrl={seoMeta.alternateUrl}
+            pageTitle={activeContextTitle}
+          />
+        </slot>
+      </div>
+    </div>
 
-    <MobileCtaBar
+    <!-- Fixed Floating CTAs & Modal Overlays (outside #smooth-wrapper) -->
+    <FloatingWhatsApp
       lang={lang}
       siteSettings={resolvedSettings}
       pageTitle={activeContextTitle}
     />
 
+    <!-- Hover-Only Custom Overlay Scrollbar (outside #smooth-wrapper) -->
+    <div
+      data-custom-scrollbar
+      aria-hidden="true"
+      class="fixed top-0 right-0 bottom-0 z-50 flex w-4 justify-end p-1 opacity-0 transition-opacity duration-200 ease-out pointer-events-none motion-reduce:transition-none"
+    >
+      <div
+        data-custom-scrollbar-thumb
+        class="h-16 w-1.5 cursor-pointer rounded-full bg-stone-800/45 transition-colors duration-150 hover:bg-stone-900/70"
+        style="transform: translate3d(0, 0px, 0);"
+      ></div>
+    </div>
+
     <EnquiryModal lang={lang} siteSettings={resolvedSettings} />
+
+    <slot name="overlay" />
 
     <script src="../scripts/app.ts"></script>
   </body>

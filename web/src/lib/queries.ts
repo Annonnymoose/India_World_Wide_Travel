@@ -19,33 +19,68 @@ import {
   STATIC_HUB_ROUTES,
   STATIC_PAGE_DEDICATED_HUB_SLUGS,
 } from './i18n';
-import { sanityFetch } from './sanity';
+import {
+  getDevCacheTtlMs,
+  isDevCacheBypassed,
+  sanityFetch,
+} from './sanity';
 
 /**
- * Global build-time Promise cache stored on `globalThis` so all ~660+ Astro SSG routes
- * and shared layout components (Header, Footer) reuse the exact in-flight Sanity queries
- * once per `astro build`. In `astro dev`, queries stay live so CMS edits appear immediately.
+ * Shared Promise cache stored on `globalThis`:
+ * - Production (`astro build`): permanent for the entire static build so ~682 routes reuse in-flight queries.
+ * - Development (`astro dev`): cached + deduplicated with configurable TTL (default 5 min) so HMR reloads
+ *   do not re-fetch Sanity on every route, with optional `SANITY_DEV_NOCACHE=1` bypass.
  */
-const GLOBAL_CACHE_KEY = '__iwwtSanityBuildCache';
+const GLOBAL_BUILD_CACHE_KEY = '__iwwtSanityBuildCache';
+const GLOBAL_DEV_QUERY_CACHE_KEY = '__iwwtSanityDevQueryCache';
 
-function getBuildCache(): Map<string, Promise<unknown>> | null {
-  if (import.meta.env.DEV) {
-    return null;
-  }
-
-  const g = globalThis as Record<string, unknown>;
-  if (!(g[GLOBAL_CACHE_KEY] instanceof Map)) {
-    g[GLOBAL_CACHE_KEY] = new Map<string, Promise<unknown>>();
-  }
-  return g[GLOBAL_CACHE_KEY] as Map<string, Promise<unknown>>;
+interface DevQueryCacheEntry {
+  promise: Promise<unknown>;
+  expiresAt: number;
 }
 
-function cachedBuildQuery<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
-  const cache = getBuildCache();
-  if (!cache) {
-    return fetcher();
+function getBuildCache(): Map<string, Promise<unknown>> {
+  const g = globalThis as Record<string, unknown>;
+  if (!(g[GLOBAL_BUILD_CACHE_KEY] instanceof Map)) {
+    g[GLOBAL_BUILD_CACHE_KEY] = new Map<string, Promise<unknown>>();
+  }
+  return g[GLOBAL_BUILD_CACHE_KEY] as Map<string, Promise<unknown>>;
+}
+
+function getDevQueryCache(): Map<string, DevQueryCacheEntry> {
+  const g = globalThis as Record<string, unknown>;
+  if (!(g[GLOBAL_DEV_QUERY_CACHE_KEY] instanceof Map)) {
+    g[GLOBAL_DEV_QUERY_CACHE_KEY] = new Map<string, DevQueryCacheEntry>();
+  }
+  return g[GLOBAL_DEV_QUERY_CACHE_KEY] as Map<string, DevQueryCacheEntry>;
+}
+
+function cachedQuery<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
+  if (import.meta.env.DEV) {
+    if (isDevCacheBypassed()) {
+      return fetcher();
+    }
+
+    const cache = getDevQueryCache();
+    const now = Date.now();
+    const existing = cache.get(key);
+    if (existing && existing.expiresAt > now) {
+      return existing.promise as Promise<T>;
+    }
+
+    const promise = fetcher().catch((err) => {
+      cache.delete(key);
+      throw err;
+    });
+
+    cache.set(key, {
+      promise,
+      expiresAt: now + getDevCacheTtlMs(),
+    });
+    return promise;
   }
 
+  const cache = getBuildCache();
   const existing = cache.get(key) as Promise<T> | undefined;
   if (existing) {
     return existing;
@@ -136,6 +171,33 @@ export const SITE_SETTINGS_QUERY = /* groq */ `
   }
 `;
 
+export const NAV_TOUR_CATEGORIES_QUERY = /* groq */ `
+  *[_type == "tourCategory" && language == $lang && defined(slug.current)]
+  | order(coalesce(sortOrder, 999) asc, title asc){
+    _id,
+    _type,
+    language,
+    title,
+    "slug": slug.current
+  }
+`;
+
+export const TOUR_CATEGORY_CARDS_QUERY = /* groq */ `
+  *[_type == "tourCategory" && language == $lang && defined(slug.current)]
+  | order(coalesce(sortOrder, 999) asc, title asc){
+    _id,
+    _type,
+    language,
+    title,
+    "slug": slug.current,
+    shortTagline,
+    sortOrder,
+    "tourCount": count(*[_type == "tourPackage" && language == $lang && defined(slug.current) && references(^._id)]),
+    heroImage ${IMAGE_PROJECTION},
+    cardImage ${IMAGE_PROJECTION}
+  }
+`;
+
 export const ALL_TOUR_CATEGORIES_QUERY = /* groq */ `
   *[_type == "tourCategory" && language == $lang && defined(slug.current)]
   | order(coalesce(sortOrder, 999) asc, title asc){
@@ -146,6 +208,7 @@ export const ALL_TOUR_CATEGORIES_QUERY = /* groq */ `
     "slug": slug.current,
     shortTagline,
     sortOrder,
+    "tourCount": count(*[_type == "tourPackage" && language == $lang && defined(slug.current) && references(^._id)]),
     introBody,
     seoContent,
     faqs[]->{
@@ -166,6 +229,30 @@ export const ALL_TOUR_CATEGORIES_QUERY = /* groq */ `
     needsContentReview,
     migrationNotes
   }
+`;
+
+export const FEATURED_TOUR_CARDS_QUERY = /* groq */ `
+  *[_type == "tourPackage" && language == $lang && defined(slug.current)]
+  | order(coalesce(featuredOnHome, false) desc, defined(cardImage.asset) desc, coalesce(durationDays, 999) asc, title asc)[0...$end]{
+    _id,
+    _type,
+    language,
+    title,
+    "slug": slug.current,
+    durationLabel,
+    durationNights,
+    durationDays,
+    routeStops,
+    themes,
+    featuredOnHome,
+    summary,
+    heroImage ${IMAGE_PROJECTION},
+    cardImage ${IMAGE_PROJECTION}
+  }
+`;
+
+const TOUR_PACKAGES_COUNT_QUERY = /* groq */ `
+  count(*[_type == "tourPackage" && language == $lang && defined(slug.current)])
 `;
 
 const TOUR_PACKAGES_SLICE_QUERY = /* groq */ `
@@ -228,6 +315,10 @@ const TOUR_PACKAGES_SLICE_QUERY = /* groq */ `
     needsPhoto,
     migrationNotes
   }
+`;
+
+const GUIDE_POSTS_COUNT_QUERY = /* groq */ `
+  count(*[_type == "guidePost" && language == $lang && defined(slug.current)])
 `;
 
 const GUIDE_POSTS_SLICE_QUERY = /* groq */ `
@@ -416,11 +507,11 @@ interface RawTranslationMetadataDoc {
 }
 
 /**
- * Fetches all `translation.metadata` documents once per build and indexes them in O(1) by document `_id`,
- * eliminating hundreds of correlated GROQ subqueries during static generation.
+ * Fetches all `translation.metadata` documents once per cache window and indexes them in O(1) by document `_id`,
+ * eliminating hundreds of correlated GROQ subqueries.
  */
 export async function getAllTranslationMaps(): Promise<Map<string, TranslationRef[]>> {
-  return cachedBuildQuery('translation-map', async () => {
+  return cachedQuery('translation-map', async () => {
     const docs = await sanityFetch<RawTranslationMetadataDoc[]>(ALL_TRANSLATION_METADATA_QUERY);
     const byDocId = new Map<string, TranslationRef[]>();
 
@@ -448,40 +539,47 @@ export async function getAllTranslationMaps(): Promise<Map<string, TranslationRe
   });
 }
 
-async function fetchInBatches<T>(
-  query: string,
+async function fetchInParallelBatches<T>(
+  countQuery: string,
+  sliceQuery: string,
   lang: Locale,
   batchSize = 100
 ): Promise<T[]> {
-  const all: T[] = [];
-  let start = 0;
+  const [total, firstChunk] = await Promise.all([
+    sanityFetch<number>(countQuery, { lang }),
+    sanityFetch<T[]>(sliceQuery, { lang, start: 0, end: batchSize }),
+  ]);
 
-  while (true) {
-    const end = start + batchSize;
-    const chunk = await sanityFetch<T[]>(query, { lang, start, end });
-    if (!Array.isArray(chunk) || chunk.length === 0) {
-      break;
-    }
-    all.push(...chunk);
-    if (chunk.length < batchSize) {
-      break;
-    }
-    start = end;
+  const initial = Array.isArray(firstChunk) ? firstChunk : [];
+  if (typeof total !== 'number' || total <= batchSize || initial.length < batchSize) {
+    return initial;
   }
 
-  return all;
+  const remainingRequests: Promise<T[]>[] = [];
+  for (let start = batchSize; start < total; start += batchSize) {
+    const end = start + batchSize;
+    remainingRequests.push(sanityFetch<T[]>(sliceQuery, { lang, start, end }));
+  }
+
+  const remainingChunks = await Promise.all(remainingRequests);
+  return [initial, ...remainingChunks].flatMap((chunk) => (Array.isArray(chunk) ? chunk : []));
 }
 
 export async function getSiteSettings(lang: Locale): Promise<SiteSettings | null> {
-  return cachedBuildQuery(`siteSettings:${lang}`, () =>
+  return cachedQuery(`siteSettings:${lang}`, () =>
     sanityFetch<SiteSettings | null>(SITE_SETTINGS_QUERY, { lang })
   );
 }
 
 export async function getTourPackages(lang: Locale): Promise<TourPackage[]> {
-  return cachedBuildQuery(`tourPackages:${lang}`, async () => {
+  return cachedQuery(`tourPackages:${lang}`, async () => {
     const [rawTours, translationMap] = await Promise.all([
-      fetchInBatches<TourPackage>(TOUR_PACKAGES_SLICE_QUERY, lang, 100),
+      fetchInParallelBatches<TourPackage>(
+        TOUR_PACKAGES_COUNT_QUERY,
+        TOUR_PACKAGES_SLICE_QUERY,
+        lang,
+        100
+      ),
       getAllTranslationMaps(),
     ]);
 
@@ -500,26 +598,39 @@ export async function getTourPackages(lang: Locale): Promise<TourPackage[]> {
   });
 }
 
+/**
+ * Ultra-light category list strictly for Header/Footer navigation (`title`, `slug`).
+ */
+export async function getNavTourCategories(
+  lang: Locale
+): Promise<Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>> {
+  return cachedQuery(`navTourCategories:${lang}`, () =>
+    sanityFetch<Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>>(
+      NAV_TOUR_CATEGORIES_QUERY,
+      { lang }
+    )
+  );
+}
+
+/**
+ * Lightweight category cards (with server-computed `tourCount` & thumbnails) for Home & Hubs.
+ */
+export async function getTourCategoryCards(lang: Locale): Promise<TourCategory[]> {
+  return cachedQuery(`tourCategoryCards:${lang}`, () =>
+    sanityFetch<TourCategory[]>(TOUR_CATEGORY_CARDS_QUERY, { lang })
+  );
+}
+
 export async function getTourCategories(lang: Locale): Promise<TourCategory[]> {
-  return cachedBuildQuery(`tourCategories:${lang}`, async () => {
-    const [rawCategories, tours, translationMap] = await Promise.all([
+  return cachedQuery(`tourCategories:${lang}`, async () => {
+    const [rawCategories, translationMap] = await Promise.all([
       sanityFetch<TourCategory[]>(ALL_TOUR_CATEGORIES_QUERY, { lang }),
-      getTourPackages(lang),
       getAllTranslationMaps(),
     ]);
 
-    const countByCategoryId = new Map<string, number>();
-    for (const tour of tours) {
-      for (const cat of tour.categories || []) {
-        if (cat?._id) {
-          countByCategoryId.set(cat._id, (countByCategoryId.get(cat._id) ?? 0) + 1);
-        }
-      }
-    }
-
-    return rawCategories.map((cat) => ({
+    return (rawCategories || []).map((cat) => ({
       ...cat,
-      tourCount: countByCategoryId.get(cat._id) ?? 0,
+      tourCount: typeof cat.tourCount === 'number' ? cat.tourCount : 0,
       translations: translationMap.get(cat._id) ?? null,
     }));
   });
@@ -534,6 +645,20 @@ export async function getTourCategoryBySlug(
 }
 
 export async function getFeaturedTours(lang: Locale, limit = 6): Promise<TourPackage[]> {
+  if (import.meta.env.DEV) {
+    const fetchEnd = Math.max(limit * 3, 18);
+    return cachedQuery(`featuredTourCards:${lang}:${limit}`, async () => {
+      const tours = await sanityFetch<TourPackage[]>(FEATURED_TOUR_CARDS_QUERY, {
+        lang,
+        end: fetchEnd,
+      });
+      const list = Array.isArray(tours) ? tours : [];
+      const preferred = list.filter((tour) => tour.featuredOnHome || tour.cardImage?.asset);
+      const pool = preferred.length >= limit ? preferred : list;
+      return pool.slice(0, limit);
+    });
+  }
+
   const tours = await getTourPackages(lang);
   const preferred = tours.filter((tour) => tour.featuredOnHome || tour.cardImage?.asset);
   const pool = preferred.length >= limit ? preferred : tours;
@@ -581,9 +706,14 @@ export function getRelatedToursForTour(
 }
 
 export async function getGuidePosts(lang: Locale): Promise<GuidePost[]> {
-  return cachedBuildQuery(`guidePosts:${lang}`, async () => {
+  return cachedQuery(`guidePosts:${lang}`, async () => {
     const [rawGuides, translationMap] = await Promise.all([
-      fetchInBatches<GuidePost>(GUIDE_POSTS_SLICE_QUERY, lang, 120),
+      fetchInParallelBatches<GuidePost>(
+        GUIDE_POSTS_COUNT_QUERY,
+        GUIDE_POSTS_SLICE_QUERY,
+        lang,
+        120
+      ),
       getAllTranslationMaps(),
     ]);
 
@@ -607,31 +737,31 @@ export async function getGuidePostBySlug(lang: Locale, slug: string): Promise<Gu
 }
 
 export async function getFleetVehicles(lang: Locale): Promise<FleetVehicle[]> {
-  return cachedBuildQuery(`fleetVehicles:${lang}`, () =>
+  return cachedQuery(`fleetVehicles:${lang}`, () =>
     sanityFetch<FleetVehicle[]>(FLEET_VEHICLES_QUERY, { lang })
   );
 }
 
 export async function getTestimonials(lang: Locale): Promise<Testimonial[]> {
-  return cachedBuildQuery(`testimonials:${lang}`, () =>
+  return cachedQuery(`testimonials:${lang}`, () =>
     sanityFetch<Testimonial[]>(TESTIMONIALS_QUERY, { lang })
   );
 }
 
 export async function getFaqItems(lang: Locale): Promise<FaqItem[]> {
-  return cachedBuildQuery(`faqItems:${lang}`, () =>
+  return cachedQuery(`faqItems:${lang}`, () =>
     sanityFetch<FaqItem[]>(FAQ_ITEMS_QUERY, { lang })
   );
 }
 
 export async function getMediaGallery(lang: Locale): Promise<MediaGalleryItem[]> {
-  return cachedBuildQuery(`mediaGallery:${lang}`, () =>
+  return cachedQuery(`mediaGallery:${lang}`, () =>
     sanityFetch<MediaGalleryItem[]>(MEDIA_GALLERY_QUERY, { lang })
   );
 }
 
 export async function getStaticPages(lang: Locale): Promise<StaticPage[]> {
-  return cachedBuildQuery(`staticPages:${lang}`, async () => {
+  return cachedQuery(`staticPages:${lang}`, async () => {
     const [pages, translationMap] = await Promise.all([
       sanityFetch<StaticPage[]>(STATIC_PAGES_QUERY, { lang }),
       getAllTranslationMaps(),
@@ -649,7 +779,7 @@ export async function getStaticPageBySlug(lang: Locale, slug: string): Promise<S
 }
 
 export async function getDashboardCounts(): Promise<SanityDashboardCounts> {
-  return cachedBuildQuery('dashboardCounts', () =>
+  return cachedQuery('dashboardCounts', () =>
     sanityFetch<SanityDashboardCounts>(DASHBOARD_COUNTS_QUERY)
   );
 }
@@ -663,15 +793,7 @@ const ALL_ROUTE_SLUGS_QUERY = /* groq */ `
 `;
 
 export async function getKnownInternalPaths(): Promise<Set<string>> {
-  const g = globalThis as Record<string, unknown>;
-  const devCacheKey = '__iwwtDevRoutesCache';
-  const existingDev = g[devCacheKey] as { paths: Set<string>; expiresAt: number } | undefined;
-
-  if (import.meta.env.DEV && existingDev && existingDev.expiresAt > Date.now()) {
-    return existingDev.paths;
-  }
-
-  return cachedBuildQuery('knownInternalPaths', async () => {
+  return cachedQuery('knownInternalPaths', async () => {
     const docs = await sanityFetch<Array<{ _type: string; language?: Locale; slug: string }>>(
       ALL_ROUTE_SLUGS_QUERY
     );
@@ -697,10 +819,6 @@ export async function getKnownInternalPaths(): Promise<Set<string>> {
       }
 
       valid.add(getDocumentPath(doc._type, slug, lang));
-    }
-
-    if (import.meta.env.DEV) {
-      g[devCacheKey] = { paths: valid, expiresAt: Date.now() + 60_000 };
     }
 
     return valid;

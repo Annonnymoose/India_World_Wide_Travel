@@ -5,6 +5,7 @@ import type {
   PortableTextMarkDef,
   PortableTextSpan,
 } from '@/types/sanity';
+import { sanitizePortableTextBlock } from '@/lib/sanitizeText';
 
 const DEFAULT_CONTACT_EMAIL = 'info@indiaworldwidetravel.com';
 
@@ -226,7 +227,7 @@ export function normalizePortableTextLinks(
       );
 
     if (rawDefs.length === 0 && !hasEmailText) {
-      return block;
+      return sanitizePortableTextBlock(block);
     }
 
     const emailByMarkKey = new Map<string, string>();
@@ -291,10 +292,10 @@ export function normalizePortableTextLinks(
       }
     );
 
-    return {
+    return sanitizePortableTextBlock({
       ...block,
       markDefs: nextMarkDefs,
       children: nextChildren,
-    };
+    });
   });
 }

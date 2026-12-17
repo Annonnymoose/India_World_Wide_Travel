@@ -5,8 +5,9 @@ import { getDocumentPath, isReservedEsSlug } from '@/lib/i18n';
 import {
   getFeaturedTours,
   getGuidePosts,
+  getKnownInternalPaths,
+  getNavTourCategories,
   getSiteSettings,
-  getTourCategories,
 } from '@/lib/queries';
 import {
   buildArticleJsonLd,
@@ -23,7 +24,7 @@ import type {
 export interface Props {
   guide: GuidePost;
   fallbackTours: TourPackage[];
-  categories: TourCategory[];
+  categories: Array<Pick<TourCategory, '_id' | 'title' | 'slug'>>;
   siteSettings: SiteSettings | null;
 }
 
@@ -31,9 +32,10 @@ export async function getStaticPaths() {
   const lang = 'es' as const;
   const [siteSettings, categories, allGuides, fallbackTours] = await Promise.all([
     getSiteSettings(lang),
-    getTourCategories(lang),
+    getNavTourCategories(lang),
     getGuidePosts(lang),
     getFeaturedTours(lang, 4),
+    getKnownInternalPaths(),
   ]);
 
   const seenSlugs = new Set<string>();

@@ -1,0 +1,275 @@
+---
+import type { Locale } from '@/types/sanity';
+
+export interface CustomSelectOption {
+  value: string;
+  label: string;
+  badge?: string;
+  disabled?: boolean;
+}
+
+export interface Props {
+  id: string;
+  name?: string;
+  label?: string;
+  labelSrOnly?: boolean;
+  labelClass?: string;
+  options: CustomSelectOption[];
+  value?: string;
+  placeholder?: string;
+  required?: boolean;
+  searchable?: boolean;
+  searchPlaceholder?: string;
+  variant?: 'form' | 'filter' | 'compact';
+  surface?: 'canvas' | 'card';
+  alpineModel?: string;
+  onChange?: string;
+  lang?: Locale;
+  class?: string;
+}
+
+const {
+  id,
+  name = '',
+  label,
+  labelSrOnly = false,
+  labelClass = '',
+  options = [],
+  value = '',
+  placeholder,
+  required = false,
+  searchable = false,
+  searchPlaceholder,
+  variant = 'form',
+  surface = 'canvas',
+  alpineModel = '',
+  onChange,
+  lang = 'en',
+  class: extraClass = '',
+} = Astro.props;
+
+const resolvedPlaceholder =
+  placeholder ??
+  (lang === 'es' ? 'Selecciona una opción…' : 'Select an option…');
+
+const resolvedSearchPlaceholder =
+  searchPlaceholder ??
+  (lang === 'es' ? 'Buscar opción…' : 'Filter options…');
+
+const noMatchesLabel =
+  lang === 'es' ? 'Sin coincidencias' : 'No matching options';
+
+const requiredErrorMsg =
+  lang === 'es' ? 'Por favor, selecciona una opción.' : 'Please select an option.';
+
+const normalizedOptions: CustomSelectOption[] = options.map((opt) => ({
+  value: String(opt.value ?? ''),
+  label: String(opt.label ?? ''),
+  ...(opt.badge ? { badge: String(opt.badge) } : {}),
+  ...(opt.disabled ? { disabled: true } : {}),
+}));
+
+const initialSelected = normalizedOptions.find((opt) => opt.value === value);
+const initialDisplayLabel = initialSelected?.label || resolvedPlaceholder;
+
+const triggerVariantClasses: Record<NonNullable<Props['variant']>, string> = {
+  form: 'rounded-lg px-3.5 py-2.5 text-sm',
+  filter: 'rounded-pill px-4 py-2.5 text-xs font-semibold',
+  compact: 'rounded-lg px-3 py-2 text-xs font-medium',
+};
+
+const surfaceClass = surface === 'card' ? 'bg-surface-card' : 'bg-surface-canvas';
+const defaultLabelClasses =
+  variant === 'form'
+    ? 'mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-primary'
+    : 'mb-1 block text-xs font-semibold text-ink-primary';
+---
+
+<div class:list={['relative w-full', extraClass]}>
+  {label && (
+    <label
+      for={id}
+      class:list={[
+        labelSrOnly ? 'sr-only' : labelClass || defaultLabelClasses,
+      ]}
+    >
+      {label}{required && !labelSrOnly ? ' *' : ''}
+    </label>
+  )}
+
+  <div
+    x-data="customSelect"
+    data-custom-select=""
+    data-select-id={id}
+    data-select-name={name}
+    data-options={JSON.stringify(normalizedOptions)}
+    data-initial-value={value}
+    data-placeholder={resolvedPlaceholder}
+    data-required={required ? 'true' : 'false'}
+    data-required-msg={requiredErrorMsg}
+    data-searchable={searchable ? 'true' : 'false'}
+    data-model={alpineModel}
+    @custom-select-change={onChange || undefined}
+    @custom-select-validate="validate()"
+    @click.outside="closeMenu(false)"
+    @keydown="handleKeydown($event)"
+    class="relative"
+  >
+    <!-- Synced hidden input for Web3Forms & native FormData submissions -->
+    <input
+      type="hidden"
+      name={name || undefined}
+      :value="selectedValue"
+      data-custom-select-input=""
+    />
+
+    <!-- Combobox Trigger Button -->
+    <button
+      type="button"
+      id={id}
+      data-custom-select-trigger=""
+      role="combobox"
+      aria-haspopup="listbox"
+      :aria-expanded="open.toString()"
+      aria-controls={`${id}-listbox`}
+      :aria-activedescendant="open && activeIndex >= 0 ? selectId + '-opt-' + activeIndex : null"
+      :aria-invalid="validationError ? 'true' : null"
+      :aria-describedby={`validationError ? '${id}-error' : null`}
+      @click="toggleMenu()"
+      :class="[
+        validationError
+          ? 'border-brand-primary ring-2 ring-brand-primary/20'
+          : open
+            ? 'border-brand-primary ring-2 ring-brand-primary/15'
+            : 'border-border-subtle hover:border-brand-primary/60',
+        selectedValue ? 'text-ink-primary' : 'text-ink-muted'
+      ]"
+      class:list={[
+        'flex w-full items-center justify-between gap-2.5 border text-left transition-colors duration-150 focus:outline-none focus-visible:border-brand-primary focus-visible:ring-2 focus-visible:ring-brand-primary/25',
+        surfaceClass,
+        triggerVariantClasses[variant],
+      ]}
+    >
+      <span class="min-w-0 flex-1 truncate" x-text="selectedLabel || placeholder">
+        {initialDisplayLabel}
+      </span>
+      <svg
+        class="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 motion-reduce:transition-none"
+        :class="open ? 'rotate-180 text-brand-primary' : ''"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+          clip-rule="evenodd"
+        />
+      </svg>
+    </button>
+
+    <!-- Dropdown Panel (auto-flips upward near viewport bottom) -->
+    <div
+      x-show="open"
+      x-cloak
+      x-transition:enter="transition ease-out duration-200 motion-reduce:transition-none"
+      x-transition:enter-start="opacity-0 scale-[0.98]"
+      x-transition:enter-end="opacity-100 scale-100"
+      x-transition:leave="transition ease-in duration-150 motion-reduce:transition-none"
+      x-transition:leave-start="opacity-100 scale-100"
+      x-transition:leave-end="opacity-0 scale-[0.98]"
+      :class="openUpward ? 'bottom-full mb-2 origin-bottom' : 'top-full mt-2 origin-top'"
+      class="absolute left-0 right-0 z-50 min-w-[210px] overflow-hidden rounded-card border border-border-subtle bg-surface-card shadow-warm-lg"
+    >
+      {searchable && (
+        <div class="border-b border-border-subtle bg-surface-canvas/70 p-2">
+          <input
+            type="search"
+            data-custom-select-search=""
+            x-model="searchQuery"
+            @input="onSearchInput()"
+            @click.stop
+            placeholder={resolvedSearchPlaceholder}
+            aria-label={resolvedSearchPlaceholder}
+            class="w-full rounded-lg border border-border-subtle bg-surface-card px-3 py-1.5 text-xs text-ink-primary placeholder:text-ink-muted/70 focus:border-brand-primary focus:outline-none"
+          />
+        </div>
+      )}
+
+      <ul
+        id={`${id}-listbox`}
+        role="listbox"
+        tabindex="-1"
+        data-custom-select-listbox=""
+        @wheel.stop
+        @touchmove.stop
+        class="max-h-60 overflow-y-auto overscroll-contain p-1.5"
+      >
+        <template x-for="(opt, idx) in filteredOptions" :key="opt.value + '::' + idx">
+          <li
+            :id="selectId + '-opt-' + idx"
+            role="option"
+            :aria-selected="(opt.value === selectedValue).toString()"
+            :aria-disabled="opt.disabled ? 'true' : null"
+            @mouseenter="if (!opt.disabled) activeIndex = idx"
+            @click="if (!opt.disabled) selectOption(opt)"
+            :class="[
+              opt.disabled
+                ? 'cursor-not-allowed opacity-45'
+                : 'cursor-pointer',
+              opt.value === selectedValue
+                ? 'bg-brand-primary/10 font-semibold text-brand-primary'
+                : activeIndex === idx
+                  ? 'bg-surface-muted/85 text-ink-primary'
+                  : 'text-ink-primary hover:bg-surface-muted/60'
+            ]"
+            class="flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm transition-colors duration-100"
+          >
+            <span class="min-w-0 flex-1 truncate" x-text="opt.label"></span>
+
+            <span class="flex shrink-0 items-center gap-2">
+              <template x-if="opt.badge">
+                <span
+                  class="rounded-pill bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-ink-muted"
+                  x-text="opt.badge"
+                ></span>
+              </template>
+
+              <svg
+                x-show="opt.value === selectedValue"
+                class="h-4 w-4 shrink-0 text-brand-primary"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </span>
+          </li>
+        </template>
+
+        <li
+          x-show="filteredOptions.length === 0"
+          x-cloak
+          class="px-3 py-3 text-center text-xs text-ink-muted"
+        >
+          {noMatchesLabel}
+        </li>
+      </ul>
+    </div>
+
+    <!-- Custom Required Validation Message -->
+    <p
+      x-show="validationError"
+      x-cloak
+      id={`${id}-error`}
+      role="alert"
+      x-text="validationError"
+      class="mt-1.5 text-xs font-medium text-brand-primary"
+    ></p>
+  </div>
+</div>

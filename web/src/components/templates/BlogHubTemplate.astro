@@ -1,6 +1,7 @@
 ---
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import SanityImage from '@/components/ui/SanityImage.astro';
+import Skeleton from '@/components/ui/Skeleton.astro';
 import {
   getDocumentPath,
   STATIC_HUB_ROUTES,
@@ -84,8 +85,8 @@ const presentTypes = Array.from(
       <button
         type="button"
         class="btn-primary shrink-0 self-start lg:self-auto"
+        data-enquiry-trigger
         data-enquiry-title={pageTitle}
-        @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
       >
         {t.enquireNow}
       </button>
@@ -104,7 +105,7 @@ const presentTypes = Array.from(
             id="blog-search-input"
             type="search"
             x-model="searchQuery"
-            @input="visibleLimit = pageSize; applyFilters()"
+            @input.debounce.180ms="visibleLimit = pageSize; applyFilters(true)"
             placeholder={t.blogSearchPlaceholder}
             class="w-full rounded-pill border border-border-subtle bg-surface-canvas px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 focus:border-brand-primary focus:outline-none"
           />
@@ -113,7 +114,7 @@ const presentTypes = Array.from(
         <div class="flex flex-wrap items-center gap-2 lg:col-span-5">
           <button
             type="button"
-            @click="activeType = 'all'; visibleLimit = pageSize; applyFilters()"
+            @click="activeType = 'all'; visibleLimit = pageSize; applyFilters(true)"
             :class="activeType === 'all' ? 'bg-brand-primary text-white border-brand-primary' : 'bg-surface-canvas text-ink-muted border-border-subtle hover:border-brand-primary hover:text-brand-primary'"
             class="rounded-pill border px-3 py-1.5 text-xs font-semibold transition-colors"
           >
@@ -123,7 +124,7 @@ const presentTypes = Array.from(
           {presentTypes.map((typeKey) => (
             <button
               type="button"
-              @click={`activeType = '${typeKey}'; visibleLimit = pageSize; applyFilters()`}
+              @click={`activeType = '${typeKey}'; visibleLimit = pageSize; applyFilters(true)`}
               :class={`activeType === '${typeKey}' ? 'bg-brand-primary text-white border-brand-primary' : 'bg-surface-canvas text-ink-muted border-border-subtle hover:border-brand-primary hover:text-brand-primary'`}
               class="rounded-pill border px-3 py-1.5 text-xs font-semibold transition-colors"
             >
@@ -141,8 +142,24 @@ const presentTypes = Array.from(
       </div>
     </div>
 
+    <!-- Skeleton Transition State During Filter Changes -->
+    <div
+      x-show="isFiltering"
+      x-cloak
+      aria-hidden="true"
+      class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+    >
+      {Array.from({ length: 3 }).map(() => (
+        <Skeleton variant="card" ratio="16:9" />
+      ))}
+    </div>
+
     <!-- Guides Grid (First 18 visible initially, client-side pagination reveals more) -->
-    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div
+      x-show="!isFiltering"
+      data-animate="stagger-grid"
+      class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+    >
       {guides.map((guide, idx) => {
         const href = getDocumentPath('guidePost', guide.slug, lang);
         const typeKey = (guide.guideType || 'planning').toLowerCase();
@@ -152,6 +169,7 @@ const presentTypes = Array.from(
 
         return (
           <article
+            data-animate-item=""
             data-guide-card=""
             data-guide-type={typeKey}
             data-search={searchHaystack}

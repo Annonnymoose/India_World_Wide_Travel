@@ -100,7 +100,7 @@ const presentCategories = Array.from(
               id="faq-search-input"
               type="search"
               x-model="searchQuery"
-              @input="applyFilters()"
+              @input.debounce.150ms="applyFilters()"
               placeholder={t.faqSearchPlaceholder}
               class="w-full rounded-pill border border-border-subtle bg-surface-canvas px-4 py-2.5 text-sm text-ink-primary placeholder:text-ink-muted/70 focus:border-brand-primary focus:outline-none"
             />
@@ -210,7 +210,7 @@ const presentCategories = Array.from(
       </div>
 
       <!-- Direct Help CTA -->
-      <div class="rounded-hero bg-surface-dark p-7 text-ink-inverse shadow-warm-md sm:p-9">
+      <div data-animate="scale-in" class="rounded-hero bg-surface-dark p-7 text-ink-inverse shadow-warm-md sm:p-9">
         <h2 class="font-serif text-heading-md text-ink-inverse">
           {lang === 'es' ? '¿Tienes otra pregunta sobre tu viaje?' : 'Still have a question for our team?'}
         </h2>
@@ -223,8 +223,8 @@ const presentCategories = Array.from(
           <button
             type="button"
             class="btn-primary"
+            data-enquiry-trigger
             data-enquiry-title={pageTitle}
-            @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
           >
             {t.enquireNow}
           </button>

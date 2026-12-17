@@ -92,7 +92,7 @@ const reviewLinks = siteSettings?.reviewLinks;
 
         <div class="rounded-card bg-surface-dark p-6 text-ink-inverse lg:col-span-4">
           <p class="text-xs font-semibold uppercase tracking-widest text-brand-accent">
-            {lang === 'es' ? 'Hospitalidad Personal' : '30+ Years Private Hosting'}
+            {lang === 'es' ? 'Hospitalidad Personal' : '10+ Years Private Hosting'}
           </p>
           <p class="mt-2 font-serif text-2xl font-semibold text-ink-inverse">
             {lang === 'es'
@@ -103,8 +103,8 @@ const reviewLinks = siteSettings?.reviewLinks;
             <button
               type="button"
               class="btn-primary w-full"
+              data-enquiry-trigger
               data-enquiry-title={pageTitle}
-              @click="$store.enquiry.open({ tourTitle: $el.dataset.enquiryTitle })"
             >
               {t.enquireNow}
             </button>
@@ -125,11 +125,11 @@ const reviewLinks = siteSettings?.reviewLinks;
 
 <section class="border-t border-border-subtle bg-surface-muted/50 py-14 lg:py-20">
   <div class="container">
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div data-animate="stagger-grid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {testimonials.map((review) => {
         const stars = Math.min(5, Math.max(1, Math.round(review.rating || 5)));
         return (
-          <blockquote class="card-surface flex flex-col justify-between p-6 lg:p-7">
+          <blockquote data-animate-item="" class="card-surface flex flex-col justify-between p-6 lg:p-7">
             <div>
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-0.5 text-brand-accent" aria-label={`${stars} out of 5 stars`}>

@@ -1,0 +1,132 @@
+---
+export interface Props {
+  variant?: 'image' | 'card' | 'text' | 'heading' | 'pill' | 'avatar';
+  ratio?: '16:9' | '4:3' | '16:10' | '1:1' | 'auto';
+  rounded?: 'none' | 'sm' | 'md' | 'lg' | 'card' | 'hero' | 'pill' | 'full';
+  lines?: number;
+  class?: string;
+  animate?: boolean;
+  dataSkeleton?: boolean;
+}
+
+const {
+  variant = 'text',
+  ratio = '16:10',
+  rounded,
+  lines = 3,
+  class: extraClass = '',
+  animate = true,
+  dataSkeleton = true,
+} = Astro.props;
+
+const RATIO_CLASS_MAP: Record<NonNullable<Props['ratio']>, string> = {
+  '16:9': 'aspect-video',
+  '4:3': 'aspect-[4/3]',
+  '16:10': 'aspect-[16/10]',
+  '1:1': 'aspect-square',
+  auto: 'aspect-auto',
+};
+
+const ROUNDED_MAP: Record<NonNullable<Props['rounded']>, string> = {
+  none: 'rounded-none',
+  sm: 'rounded',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  card: 'rounded-card',
+  hero: 'rounded-hero',
+  pill: 'rounded-pill',
+  full: 'rounded-full',
+};
+
+const DEFAULT_ROUNDED: Record<NonNullable<Props['variant']>, NonNullable<Props['rounded']>> = {
+  image: 'none',
+  card: 'card',
+  text: 'sm',
+  heading: 'md',
+  pill: 'pill',
+  avatar: 'full',
+};
+
+const resolvedRounded = ROUNDED_MAP[rounded ?? DEFAULT_ROUNDED[variant]];
+const shimmerClass = animate ? 'skeleton-shimmer' : 'bg-surface-muted';
+const aspectClass = RATIO_CLASS_MAP[ratio];
+const lineCount = Math.max(1, Math.min(8, lines));
+const skeletonAttr = dataSkeleton ? '' : undefined;
+---
+
+{variant === 'image' && (
+  <div
+    aria-hidden="true"
+    data-skeleton={skeletonAttr}
+    class:list={[
+      'h-full w-full bg-surface-muted',
+      aspectClass,
+      resolvedRounded,
+      shimmerClass,
+      extraClass,
+    ]}
+  />
+)}
+
+{variant === 'card' && (
+  <div
+    aria-hidden="true"
+    data-skeleton={skeletonAttr}
+    class:list={[
+      'overflow-hidden border border-border-subtle bg-surface-card shadow-warm-sm',
+      resolvedRounded,
+      extraClass,
+    ]}
+  >
+    <div class:list={['w-full bg-surface-muted', aspectClass === 'aspect-auto' ? 'aspect-[16/10]' : aspectClass, shimmerClass]} />
+    <div class="space-y-3 p-5">
+      <div class:list={['h-3 w-24 rounded-pill bg-surface-muted', shimmerClass]} />
+      <div class:list={['h-5 w-4/5 rounded-md bg-surface-muted', shimmerClass]} />
+      <div class:list={['h-3.5 w-full rounded bg-surface-muted', shimmerClass]} />
+      <div class:list={['h-3.5 w-2/3 rounded bg-surface-muted', shimmerClass]} />
+      <div class="flex items-center justify-between border-t border-border-subtle/70 pt-3">
+        <div class:list={['h-3.5 w-20 rounded bg-surface-muted', shimmerClass]} />
+        <div class:list={['h-7 w-24 rounded-pill bg-surface-muted', shimmerClass]} />
+      </div>
+    </div>
+  </div>
+)}
+
+{variant === 'heading' && (
+  <div
+    aria-hidden="true"
+    data-skeleton={skeletonAttr}
+    class:list={['h-7 w-3/4 bg-surface-muted', resolvedRounded, shimmerClass, extraClass]}
+  />
+)}
+
+{variant === 'pill' && (
+  <div
+    aria-hidden="true"
+    data-skeleton={skeletonAttr}
+    class:list={['h-6 w-24 bg-surface-muted', resolvedRounded, shimmerClass, extraClass]}
+  />
+)}
+
+{variant === 'avatar' && (
+  <div
+    aria-hidden="true"
+    data-skeleton={skeletonAttr}
+    class:list={['h-12 w-12 shrink-0 bg-surface-muted', resolvedRounded, shimmerClass, extraClass]}
+  />
+)}
+
+{variant === 'text' && (
+  <div aria-hidden="true" data-skeleton={skeletonAttr} class:list={['space-y-2.5', extraClass]}>
+    {Array.from({ length: lineCount }).map((_, idx) => (
+      <div
+        class:list={[
+          'h-3.5 bg-surface-muted',
+          resolvedRounded,
+          shimmerClass,
+          idx === lineCount - 1 && lineCount > 1 ? 'w-3/4' : 'w-full',
+        ]}
+      />
+    ))}
+  </div>
+)}
